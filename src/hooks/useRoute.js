@@ -1,0 +1,114 @@
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { isPractisableLakara } from '../data/verbs/lakaras.js'
+
+// Minimal History API routing: each page has a real URL, so the browser's back/forward buttons,
+// reloads and shared links work. No router dependency is needed for a handful of pages.
+const paths = {
+  home: '/',
+  topics: '/practice',
+  verbs: '/practice/verb-forms',
+  notes: '/notes',
+}
+
+const pageByPath = Object.fromEntries(Object.entries(paths).map(([page, path]) => [path, page]))
+
+function normalisePath(pathname) {
+  return pathname.length > 1 ? pathname.replace(/\/+$/u, '') : pathname
+}
+
+// The present-tense lesson holds the verb tables that practice links to.
+const VERB_TABLES_LESSON = 'lat-lakara'
+const LESSON_PATH = /^\/notes\/([a-z0-9-]+)$/u
+// A practice session for one लकार: /practice/verb-forms/lrt
+const PRACTICE_PATH = /^\/practice\/verb-forms\/([a-z]+)$/u
+
+export function routeFromLocation(location) {
+  const path = normalisePath(location.pathname)
+  const hash = location.hash.slice(1) || null
+  const lessonMatch = path.match(LESSON_PATH)
+  const practiceMatch = path.match(PRACTICE_PATH)
+  const lakara = practiceMatch && isPractisableLakara(practiceMatch[1]) ? practiceMatch[1] : null
+  // A tense without practice data yet falls back to the tense picker.
+  const page = lessonMatch ? 'notes' : lakara ? 'practice' : practiceMatch ? 'verbs' : pageByPath[path] ?? null
+  const verbId = page === 'notes' ? new URLSearchParams(location.search).get('verb') || null : null
+  // Older links (/notes?verb=gam) open the verb tables in the present-tense lesson.
+  const lessonId = lessonMatch?.[1] ?? (verbId ? VERB_TABLES_LESSON : null)
+  return { page: page ?? 'home', lessonId, verbId, lakara, hash, known: page !== null && (!practiceMatch || Boolean(lakara)) }
+}
+
+export function urlForRoute(page, { lessonId = null, verbId = null, lakara = null, hash = null } = {}) {
+  const lesson = page === 'notes' && (lessonId ?? (verbId ? VERB_TABLES_LESSON : null))
+  const practice = page === 'practice' && isPractisableLakara(lakara) ? `${paths.verbs}/${lakara}` : null
+  const path = lesson ? `${paths.notes}/${lesson}` : practice ?? paths[page] ?? '/'
+  const query = page === 'notes' && verbId ? `?verb=${encodeURIComponent(verbId)}` : ''
+  return `${path}${query}${hash ? `#${hash}` : ''}`
+}
+
+// Runs in a layout effect, after the new page is in the DOM but before it is painted, so the
+// reader never sees the old scroll position applied to the new page.
+function scrollForRoute(route, savedScrollY) {
+  if (typeof savedScrollY === 'number') {
+    window.scrollTo({ top: savedScrollY, behavior: 'instant' })
+    return
+  }
+  // A notes link to a specific verb scrolls to that verb itself (see VerbTables).
+  if (route.page === 'notes' && route.verbId) return
+  const target = route.hash ? document.getElementById(route.hash) : null
+  if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  else window.scrollTo({ top: 0, behavior: 'instant' })
+}
+
+export default function useRoute() {
+  const [route, setRoute] = useState(() => routeFromLocation(window.location))
+  const pendingScroll = useRef(null)
+  const currentRoute = useRef(route)
+
+  // Unknown paths fall back to the home page (or, for an unknown tense, the tense picker) with a clean URL.
+  useEffect(() => {
+    if (!route.known) window.history.replaceState(null, '', urlForRoute(route.page))
+    // Restore scroll positions ourselves: the page content changes after popstate, so the
+    // browser's own restoration would run against the wrong page.
+    if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual'
+  }, [route.known, route.page])
+
+  useEffect(() => {
+    function handlePopState(event) {
+      const nextRoute = routeFromLocation(window.location)
+      const previous = currentRoute.current
+      const samePage = previous.page === nextRoute.page && previous.lessonId === nextRoute.lessonId && previous.verbId === nextRoute.verbId && previous.lakara === nextRoute.lakara
+      // Moving between in-page anchors (e.g. the notes contents list) is left to the browser.
+      pendingScroll.current = samePage && typeof event.state?.scrollY !== 'number'
+        ? null
+        : { route: nextRoute, scrollY: event.state?.scrollY }
+      currentRoute.current = nextRoute
+      setRoute(nextRoute)
+    }
+    window.addEventListener('popstate', handlePopState)
+    return () => window.removeEventListener('popstate', handlePopState)
+  }, [])
+
+  // Scroll once the new page has rendered.
+  useLayoutEffect(() => {
+    if (!pendingScroll.current) return
+    const { route: scrolledRoute, scrollY } = pendingScroll.current
+    pendingScroll.current = null
+    scrollForRoute(scrolledRoute, scrollY)
+  }, [route])
+
+  const navigate = useCallback((page, options = {}) => {
+    const lessonId = page === 'notes' ? options.lessonId ?? (options.verbId ? VERB_TABLES_LESSON : null) : null
+    const lakara = page === 'practice' && isPractisableLakara(options.lakara) ? options.lakara : null
+    const nextRoute = { page: page === 'practice' && !lakara ? 'verbs' : page, lessonId, verbId: options.verbId ?? null, lakara, hash: options.hash ?? null, known: true }
+    const url = urlForRoute(nextRoute.page, options)
+    // Remember where the reader was, so Back returns to the same spot.
+    window.history.replaceState({ ...window.history.state, scrollY: window.scrollY }, '')
+    if (url !== `${window.location.pathname}${window.location.search}${window.location.hash}`) {
+      window.history.pushState({ scrollY: 0 }, '', url)
+    }
+    pendingScroll.current = { route: nextRoute }
+    currentRoute.current = nextRoute
+    setRoute(nextRoute)
+  }, [])
+
+  return [route, navigate]
+}

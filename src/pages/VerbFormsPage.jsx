@@ -1,0 +1,69 @@
+import { verbLakaras } from '../data/verbs/lakaras.js'
+
+function LakaraCard({ lakara, index, inProgress, onStart }) {
+  return (
+    <button type="button" className="topic-card topic-available lakara-card" onClick={() => onStart(lakara.id)}>
+      <span className="topic-topline">
+        <span className="topic-number">TENSE {String(index + 1).padStart(2, '0')}</span>
+        {inProgress && <span className="topic-status">In progress</span>}
+      </span>
+      <span className="topic-sanskrit" lang="sa">{lakara.label}</span>
+      <span className="topic-title">{lakara.english}</span>
+      <span className="topic-description">{lakara.description}</span>
+      <span className="lakara-example">
+        <span lang="sa">{lakara.example.subject} <strong>{lakara.example.form}</strong></span>
+        <span className="lakara-example-english">{lakara.example.english}</span>
+      </span>
+      <span className="topic-bottom">
+        <span className="topic-meta" lang="sa">{lakara.pada}</span>
+        <span className="card-cta">{inProgress ? 'Continue session' : 'Start practice'} <span aria-hidden="true">→</span></span>
+      </span>
+    </button>
+  )
+}
+
+// Choosing which लकार to practise. Tenses without practice data yet are listed as coming soon.
+export default function VerbFormsPage({ activeLakara, onNavigate }) {
+  const available = verbLakaras.filter((lakara) => lakara.available)
+  const upcoming = verbLakaras.filter((lakara) => !lakara.available)
+
+  return (
+    <main className="page-main section-wrap">
+      <div className="breadcrumb">
+        <button onClick={() => onNavigate('home')}>Home</button><span>/</span>
+        <button onClick={() => onNavigate('topics')}>Practice</button><span>/</span>
+        <span>Verb forms</span>
+      </div>
+      <div className="page-intro">
+        <div className="eyebrow"><span className="eyebrow-line" /> धातुरूपाणि · VERB FORMS</div>
+        <h1>Which tense<br /><em>would you like to practise?</em></h1>
+        <p>Each session has ten questions across every person and number.</p>
+      </div>
+      <div className="topic-grid lakara-grid">
+        {available.map((lakara, index) => (
+          <LakaraCard
+            key={lakara.id}
+            lakara={lakara}
+            index={index}
+            inProgress={activeLakara === lakara.id}
+            onStart={(id) => onNavigate('practice', { lakara: id })}
+          />
+        ))}
+      </div>
+      {upcoming.length > 0 && (
+        <div className="lakara-upcoming" aria-label="Tenses coming later">
+          <span className="lakara-upcoming-label">Coming later</span>
+          <ul>
+            {upcoming.map((lakara) => (
+              <li key={lakara.id}><span lang="sa">{lakara.label}</span> <span className="lakara-upcoming-english">{lakara.english}</span></li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <div className="selection-note">
+        <span className="note-check">i</span>
+        <span>New to the tenses? <button className="inline-link" onClick={() => onNavigate('notes', { lessonId: 'verbs-introduction' })}>Read the notes first</button>.</span>
+      </div>
+    </main>
+  )
+}

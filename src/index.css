@@ -1,0 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'DM Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+  color: #26332e;
+  background: #fbfaf7;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  /* Text colours. Every one meets WCAG AA (4.5:1) on the page and card backgrounds. */
+  --ink: #26332e;
+  --text-body: #3b4741;
+  --text-secondary: #4d5a52;
+  --text-muted: #5b675f;   /* the lightest colour for any text a reader needs */
+  --text-warm: #6a5d3e;    /* secondary text on the cream "answer shown" panels */
+  --text-accent: #a3532f;  /* small terracotta labels (lesson letters, step numbers) */
+  --text-placeholder: #66716a;
+  --muted: var(--text-muted);
+  /* Type scale. 12px is the floor, used only for short uppercase labels. */
+  --fs-label: 12px;
+  --fs-small: 13px;
+  --fs-body: 15px;
+  --fs-lead: 17px;
+  --green: #244d3c;
+  --green-dark: #193b2d;
+  --paper: #fbfaf7;
+  --line: #e7e7df;
+  --orange: #df906b;
+}
+
+* { box-sizing: border-box; }
+html { min-width: 320px; scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #e5a17b; outline-offset: 3px; }
+::selection { background: #dce8dc; color: var(--green-dark); }
