@@ -75,3 +75,26 @@ export function getLakara(id) {
 export function isPractisableLakara(id) {
   return practiceLakaraIds.includes(id)
 }
+
+// Mixed practice: one session drawing on every practisable लकार. It is a kind of session, not a
+// लकार, so it stays out of verbLakaras; a tense made available above joins it automatically.
+const mixedLakaras = verbLakaras.filter(({ available }) => available)
+
+export const mixedPractice = {
+  id: 'mixed',
+  label: mixedLakaras.map(({ short }) => short).join(' · '),
+  english: 'Mixed tenses',
+  tag: 'MIXED TENSES',
+  description: 'All the tenses in one session. Each question tells you which one to use.',
+  pada: 'परस्मैपदम्',
+  example: {
+    subject: mixedLakaras[0].example.subject,
+    form: mixedLakaras.map(({ example }) => example.form).join(' · '),
+  },
+}
+
+// What a practice URL or card can open: one लकार, or the mixed session.
+export function getPracticeSession(id) {
+  if (id === mixedPractice.id) return mixedPractice
+  return isPractisableLakara(id) ? getLakara(id) : null
+}

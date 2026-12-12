@@ -7,7 +7,7 @@ export default {
       id: 'usage',
       title: 'When to use लङ्',
       blocks: [
-        { type: 'text', text: 'Use लङ् for a completed action in the past:' },
+        { type: 'text', text: 'Use लङ् for an action in the past:' },
         {
           type: 'examples',
           label: 'लङ् examples',
@@ -60,16 +60,17 @@ export default {
       title: 'The endings',
       blocks: [
         { type: 'endings', lakara: 'lan', sample: 'पठ्' },
+        { type: 'text', text: 'The ending -स् is always written as a visarga (ः): अपठ + स् → ==अपठः==. As in लट्, the stem\'s अ merges with the अ of -अन् and -अम्, and becomes आ before -व and -म.' },
         { type: 'text', text: 'Compare them with the present: most past endings are shortened versions of the लट् endings.' },
         {
           type: 'table',
           head: ['', 'लट्', 'लङ्'],
           rows: [
             ['he / she', '==पठति== (!!-ति!!)', '==अपठत्== (!!-त्!!)'],
-            ['they', '==पठन्ति== (!!-न्ति!!)', '==अपठन्== (!!-न्!!)'],
-            ['you (one)', '==पठसि== (!!-सि!!)', '==अपठः== (!!-ः!!)'],
-            ['I', '==पठामि== (!!-आमि!!)', '==अपठम्== (!!-अम्!!)'],
-            ['we', '==पठामः== (!!-आमः!!)', '==अपठाम== (!!-आम!!)'],
+            ['they', '==पठन्ति== (!!-अन्ति!!)', '==अपठन्== (!!-अन्!!)'],
+            ['you (one)', '==पठसि== (!!-सि!!)', '==अपठः== (!!-स्!! → ः)'],
+            ['I', '==पठामि== (!!-मि!!)', '==अपठम्== (!!-अम्!!)'],
+            ['we', '==पठामः== (!!-मः!!)', '==अपठाम== (!!-म!!)'],
           ],
         },
         {
@@ -84,7 +85,7 @@ export default {
       id: 'tables',
       title: 'Complete tables',
       blocks: [
-        { type: 'text', text: 'All nineteen verbs from practice. Every अ-stem verb follows the same pattern; only कृ and क्री need separate learning, and इष् shows the augment before a vowel.' },
+        { type: 'text', text: 'Choose any of the nineteen verbs from practice. Every अ-stem verb follows the same pattern; only कृ and क्री are built differently, and इष् shows the augment before a vowel.' },
         { type: 'verbTables', lakara: 'lan' },
       ],
     },
@@ -116,7 +117,7 @@ export default {
           groups: [
             {
               title: 'Forgetting the augment अ',
-              explanation: 'Every लङ् form of these verbs begins with अ.',
+              explanation: 'Every लङ् form begins with the augment: अ, or आ merged into a first vowel (==ऐच्छत्==).',
               examples: [{ wrong: 'पठत्', subject: 'सः', person: 'prathama', number: 'singular', dhatu: 'पठ्', lakara: 'lan', english: 'He read.' }],
             },
             {
@@ -135,8 +136,8 @@ export default {
     },
   ],
   summary: [
-    'लङ् is the basic past tense: अ + present stem + past ending.',
-    'Endings: -त् -ताम् -अन् · -ः -तम् -त · -अम् -आव -आम.',
+    'लङ् is the basic past tense: अ + present stem + past ending. Before a vowel the augment is आ: ऐच्छत्.',
+    'Endings: -त् -ताम् -अन् · -स् (written ः) -तम् -त · -अम् -व -म.',
     'Special present stems carry over: अगच्छत्, अपश्यत्, अतिष्ठत्, अपिबत्.',
     'कृ: अकरोत्, अकुरुताम्, अकुर्वन् … अकरवम्, अकुर्व, अकुर्म.',
     'Watch the final letter: अपठत् (he read) vs अपठत (you all read).',

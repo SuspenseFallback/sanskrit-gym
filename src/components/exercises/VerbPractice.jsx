@@ -1,28 +1,28 @@
 import { useEffect, useRef, useState } from 'react'
-import { getLakara } from '../../data/verbs/lakaras.js'
+import { getLakara, getPracticeSession, mixedPractice } from '../../data/verbs/lakaras.js'
 import { matchAnswer, toDevanagariPreview, toItransPreview } from '../../utils/answerChecker.js'
-import { acceptedAnswers, createPracticeSession, getQuestionBank } from '../../utils/questionGenerator.js'
+import { acceptedAnswers, createSessionQuestions } from '../../utils/questionGenerator.js'
 import AnswerFeedback from './AnswerFeedback.jsx'
 import SanskritKeyboard from './SanskritKeyboard.jsx'
 
-function ExerciseBreadcrumb({ lakara, onNavigate }) {
+function ExerciseBreadcrumb({ session, onNavigate }) {
   return (
     <div className="breadcrumb">
       <button onClick={() => onNavigate('home')}>Home</button><span>/</span>
       <button onClick={() => onNavigate('topics')}>Practice</button><span>/</span>
       <button onClick={() => onNavigate('verbs')}>Verb forms</button><span>/</span>
-      <span lang="sa">{lakara.label}</span>
+      <span lang="sa">{session.label}</span>
     </div>
   )
 }
 
-function SessionSummary({ lakara, score, total, onRestart, onNavigate }) {
+function SessionSummary({ session, score, total, onRestart, onNavigate }) {
   return (
     <main className="page-main exercise-page section-wrap">
-      <ExerciseBreadcrumb lakara={lakara} onNavigate={onNavigate} />
+      <ExerciseBreadcrumb session={session} onNavigate={onNavigate} />
       <section className="exercise-panel score-panel" aria-live="polite">
         <div className="exercise-empty-icon" aria-hidden="true">✓</div>
-        <div className="eyebrow"><span className="eyebrow-line" /> <span lang="sa">{lakara.label}</span> · SESSION COMPLETE</div>
+        <div className="eyebrow"><span className="eyebrow-line" /> <span lang="sa">{session.label}</span> · SESSION COMPLETE</div>
         <h1 className="score-title">Well practised.</h1>
         <p className="score-result">You answered <strong>{score} out of {total}</strong> correctly.</p>
         <p>Every practice session is a step forward.</p>
@@ -41,10 +41,11 @@ function hasFinePointer() {
   return window.matchMedia?.('(pointer: fine)').matches ?? true
 }
 
-// A ten-question session for one लकार (see src/data/verbs/lakaras.js).
+// A ten-question session for one लकार, or for all of them mixed (see src/data/verbs/lakaras.js).
 export default function VerbPractice({ lakaraId = 'lat', onNavigate }) {
-  const lakara = getLakara(lakaraId)
-  const [questions, setQuestions] = useState(() => createPracticeSession(10, Math.random, getQuestionBank(lakaraId)))
+  const session = getPracticeSession(lakaraId)
+  const isMixed = lakaraId === mixedPractice.id
+  const [questions, setQuestions] = useState(() => createSessionQuestions(lakaraId))
   const [questionIndex, setQuestionIndex] = useState(0)
   const [answer, setAnswer] = useState('')
   // 'answering' | 'incorrect' | 'correct' | 'revealed'
@@ -78,9 +79,11 @@ export default function VerbPractice({ lakaraId = 'lat', onNavigate }) {
   }, [questionIndex])
 
   if (isComplete) {
-    return <SessionSummary lakara={lakara} score={score} total={questions.length} onRestart={restartSession} onNavigate={onNavigate} />
+    return <SessionSummary session={session} score={score} total={questions.length} onRestart={restartSession} onNavigate={onNavigate} />
   }
 
+  // In a mixed session the tense changes from question to question.
+  const lakara = getLakara(question.lakaraId)
   const trimmedAnswer = answer.trim()
   const isUnchangedWrongAnswer = status === 'incorrect' && trimmedAnswer === lastWrongAnswer
   const canSubmit = !isInputLocked && trimmedAnswer !== '' && !isUnchangedWrongAnswer
@@ -90,7 +93,7 @@ export default function VerbPractice({ lakaraId = 'lat', onNavigate }) {
   const isLastQuestion = questionIndex + 1 === questions.length
 
   function restartSession() {
-    setQuestions(createPracticeSession(10, Math.random, getQuestionBank(lakaraId)))
+    setQuestions(createSessionQuestions(lakaraId))
     setQuestionIndex(0)
     setMatchedForm('')
     setAnswer('')
@@ -152,18 +155,20 @@ export default function VerbPractice({ lakaraId = 'lat', onNavigate }) {
 
   return (
     <main className="page-main exercise-page section-wrap">
-      <ExerciseBreadcrumb lakara={lakara} onNavigate={onNavigate} />
+      <ExerciseBreadcrumb session={session} onNavigate={onNavigate} />
       <div className="exercise-heading">
         <div>
-          <div className="eyebrow"><span className="eyebrow-line" /> <span lang="sa">{lakara.label} · {lakara.pada}</span></div>
-          <h1>{lakara.english}.</h1>
-          <p>Complete the form of <span lang="sa">{question.dhatu}</span>.</p>
+          <div className="eyebrow"><span className="eyebrow-line" /> <span lang="sa">{session.label} · {session.pada}</span></div>
+          <h1>{session.english}.</h1>
+          <p>Complete the {isMixed && `${lakara.english.toLowerCase()} `}form of <span lang="sa">{question.dhatu}</span>.</p>
         </div>
         <span className="coming-pill"><span className="tag-dot" /> Question {questionIndex + 1} of {questions.length}</span>
       </div>
       <section className="exercise-panel practice-panel" aria-labelledby="exercise-prompt">
         <div className="exercise-panel-top">
-          <span className="tense-chip"><span lang="sa">{lakara.short}</span> {lakara.tag}</span>
+          {isMixed
+            ? <span className="tense-chip is-mixed">{session.tag}</span>
+            : <span className="tense-chip"><span lang="sa">{lakara.short}</span> {lakara.tag}</span>}
           <span className="score-badge" aria-live="polite">
             <span className="score-badge-icon" aria-hidden="true">✓</span>
             <strong>{score}</strong><span className="score-badge-total">/ {questions.length}</span>
@@ -203,6 +208,9 @@ export default function VerbPractice({ lakaraId = 'lat', onNavigate }) {
               <div className="question-dhatu" lang="sa">
                 <span>({question.dhatu})</span>
                 <span className="dhatu-transliteration" lang="en">{rootTransliteration}</span>
+                {/* The same subject and root have a different answer in each tense, so a mixed
+                    question names its tense right beside the root. */}
+                {isMixed && <span className="tense-chip question-tense" lang="en"><span lang="sa">{lakara.short}</span> {lakara.tag}</span>}
               </div>
               <div className="question-meaning" lang="en">{question.meaning}</div>
               {/* For noun subjects the person and number would give the answer away: recognising

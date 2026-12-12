@@ -9,9 +9,11 @@ const englishNumber = { singular: 'singular', dual: 'dual', plural: 'plural' }
 // The nine forms of one verb in one tense, laid out by पुरुष (rows) and वचन (columns). Each cell
 // shows the form, its ITRANS spelling, and how it is built (stem + ending).
 export default function ConjugationTable({ verb, lakara = 'lat' }) {
+  // Forms such as कथयिष्यन्ति need smaller type for three columns to fit on a phone.
+  const hasLongForms = Object.values(verb.forms).flat().some((form) => toItransPreview(form).length > 13)
   return (
     <div className="notes-table-scroll">
-      <table className="notes-table conjugation-table">
+      <table className={`notes-table conjugation-table ${hasLongForms ? 'has-long-forms' : ''}`}>
         <caption className="visually-hidden">{lakaras[lakara].label} forms of {verb.dhatu} ({verb.meaning})</caption>
         <thead>
           <tr>

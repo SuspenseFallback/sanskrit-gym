@@ -99,7 +99,7 @@ export default {
         {
           type: 'callout',
           title: 'Two sets of endings',
-          text: 'Every verb in these notes is **परस्मैपदम्**. Some verbs instead take a second set of endings, **आत्मनेपदम्** (for example वन्दते, "he salutes"). Those will get their own lesson.',
+          text: 'Every verb form in these notes is **परस्मैपदम्**. Some verbs instead take a second set of endings, **आत्मनेपदम्** (for example वन्दते, "he salutes"), and some, such as कृ, पच् and क्री, can take either. Those endings are not covered yet.',
         },
       ],
     },

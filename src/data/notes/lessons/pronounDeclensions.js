@@ -27,7 +27,7 @@ export default {
           type: 'callout',
           tone: 'advanced',
           title: 'The short forms',
-          text: 'Some cases of अस्मद् and युष्मद् also have short forms, shown under the main forms: मा, मे, नौ, नः; त्वा, ते, वाम्, वः. They are never used at the start of a sentence or directly after च ("and"). When in doubt, use the full form.',
+          text: 'Some cases of अस्मद् and युष्मद् also have short forms, shown under the main forms: मा, मे, नौ, नः; त्वा, ते, वाम्, वः. They are never used at the start of a sentence, or when joined by च ("and"), वा ("or") or एव ("only"): say मम च, not मे च. When in doubt, use the full form.',
         },
       ],
     },

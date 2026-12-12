@@ -22,7 +22,7 @@ function LessonNavButton({ lesson, direction, onOpenLesson }) {
 
 // Renders any lesson from the curriculum data with the same structure: header, contents,
 // sections, summary, and previous/next links.
-export default function LessonPage({ lesson, focusVerbId, onOpenLesson, onPractice }) {
+export default function LessonPage({ lesson, focusVerbId, onOpenLesson, practiceLabel, onPractice }) {
   const section = sectionOf(lesson)
   const { previous, next } = lessonNeighbours(lesson.id)
   const { content } = lesson
@@ -63,7 +63,7 @@ export default function LessonPage({ lesson, focusVerbId, onOpenLesson, onPracti
           {content.summary.map((point) => <li key={point}><RichText text={point} /></li>)}
         </ul>
         {lesson.practice && (
-          <button type="button" className="button-primary" onClick={onPractice}>Practise in the question screen <span aria-hidden="true">→</span></button>
+          <button type="button" className="button-primary" onClick={onPractice}>{practiceLabel} <span aria-hidden="true">→</span></button>
         )}
       </section>
 

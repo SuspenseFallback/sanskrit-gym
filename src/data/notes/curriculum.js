@@ -25,7 +25,7 @@ export const notesSections = [
 const lessonList = [
   { id: 'verbs-introduction', section: 'verbs', title: 'Introduction to Sanskrit verbs', sanskrit: 'धातवः', content: verbsIntroduction },
   { id: 'lat-lakara', section: 'verbs', title: 'Present tense', sanskrit: 'लट् लकारः', content: latLakara, practice: true },
-  { id: 'lan-lakara', section: 'verbs', title: 'Past tense', sanskrit: 'लङ् लकारः', content: lanLakara },
+  { id: 'lan-lakara', section: 'verbs', title: 'Past tense', sanskrit: 'लङ् लकारः', content: lanLakara, practice: true },
   { id: 'lrt-lakara', section: 'verbs', title: 'Future tense', sanskrit: 'लृट् लकारः', content: lrtLakara, practice: true },
   { id: 'conjugation-guide', section: 'verbs', title: 'Conjugation practice guide', sanskrit: 'रूपनिर्णयः', content: conjugationGuide, practice: true },
   { id: 'nouns-introduction', section: 'nouns', title: 'Introduction to Sanskrit nouns', sanskrit: 'शब्दाः', content: nounsIntroduction },

@@ -67,7 +67,7 @@ export const nounDeclensions = [
       saptami: ['फले', 'फलयोः', 'फलेषु'],
       sambodhana: ['फल', 'फले', 'फलानि'],
     },
-    note: 'From तृतीया onwards, neuter अ-nouns are identical to masculine ones (फलेन, बालकेन).',
+    note: 'From तृतीया to सप्तमी, neuter अ-nouns take the same endings as masculine ones (फलेन, बालकेन).',
   },
 ]
 

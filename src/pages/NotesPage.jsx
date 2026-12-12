@@ -59,11 +59,12 @@ export default function NotesPage({ lessonId, focusVerbId, onNavigate, practiceL
   }, [lesson])
 
   const openLesson = (id) => onNavigate('notes', { lessonId: id })
-  // The sidebar returns to the session in progress, or opens the tense picker.
-  const backToPractice = () => (practiceLakara ? onNavigate('practice', { lakara: practiceLakara }) : onNavigate('verbs'))
-  // A tense lesson practises its own tense; other lessons behave like the sidebar button.
+  // A tense lesson practises its own tense; other lessons open the tense picker.
   const lessonLakara = verbLakaras.find((lakara) => lakara.available && lakara.notesLessonId === lesson?.id)
-  const practiseLesson = () => (lessonLakara ? onNavigate('practice', { lakara: lessonLakara.id }) : backToPractice())
+  const practiseLesson = () => (lessonLakara ? onNavigate('practice', { lakara: lessonLakara.id }) : onNavigate('verbs'))
+  const practiseLabel = lessonLakara ? `Practise the ${lessonLakara.english.toLowerCase()}` : 'Practise verb forms'
+  // The sidebar button returns to a session in progress; without one it matches the lesson.
+  const backToPractice = () => onNavigate('practice', { lakara: practiceLakara })
 
   return (
     <NotesNavigationContext.Provider value={openLesson}>
@@ -79,11 +80,12 @@ export default function NotesPage({ lessonId, focusVerbId, onNavigate, practiceL
             onOpenLesson={openLesson}
             onOpenOverview={() => onNavigate('notes')}
             hasPracticeSession={Boolean(practiceLakara)}
-            onPractice={backToPractice}
+            practiceLabel={practiceLakara ? 'Back to practice' : practiseLabel}
+            onPractice={practiceLakara ? backToPractice : practiseLesson}
           />
           <div className="notes-content">
             {lesson
-              ? <LessonPage key={`${lesson.id}:${focusVerbId ?? ''}`} lesson={lesson} focusVerbId={focusVerbId} onOpenLesson={openLesson} onPractice={practiseLesson} />
+              ? <LessonPage key={`${lesson.id}:${focusVerbId ?? ''}`} lesson={lesson} focusVerbId={focusVerbId} onOpenLesson={openLesson} practiceLabel={lessonLakara && lessonLakara.id === practiceLakara ? 'Back to practice' : practiseLabel} onPractice={practiseLesson} />
               : <NotesOverview visited={visited} onOpenLesson={openLesson} missingLessonId={lessonId} />}
           </div>
         </div>

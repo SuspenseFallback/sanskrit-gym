@@ -58,7 +58,7 @@ export const sameVerbAcrossGenders = [
 export const nominativeEndingRows = [
   { type: 'अकारान्त पुंलिङ्गम्', example: 'बालक', forms: ['बालकः', 'बालकौ', 'बालकाः'], endings: ['-अः', '-औ', '-आः'] },
   { type: 'आकारान्त स्त्रीलिङ्गम्', example: 'बालिका', forms: ['बालिका', 'बालिके', 'बालिकाः'], endings: ['-आ', '-ए', '-आः'] },
-  { type: 'अकारान्त नपुंसकलिङ्गम्', example: 'फल', forms: ['फलम्', 'फले', 'फलानि'], endings: ['-म्', '-ए', '-आनि'] },
+  { type: 'अकारान्त नपुंसकलिङ्गम्', example: 'फल', forms: ['फलम्', 'फले', 'फलानि'], endings: ['-अम्', '-ए', '-आनि'] },
 ]
 
 export const workedExamples = [
@@ -127,7 +127,7 @@ export const commonMistakes = [
   {
     id: 'number',
     title: 'Using a singular verb with a plural subject',
-    explanation: 'Look at the subject\'s ending. The final visarga in छात्राः and बालिकाः marks the plural.',
+    explanation: 'Look at the subject\'s ending. The ending -आः in छात्राः and बालिकाः marks the plural; छात्रः, with a short अ, is singular.',
     examples: [
       { wrong: 'पठति', subject: 'छात्राः', person: 'prathama', number: 'plural', dhatu: 'पठ्', english: 'The students read.' },
       { wrong: 'लिखति', subject: 'बालिकाः', person: 'prathama', number: 'plural', dhatu: 'लिख्', english: 'The girls write.' },

@@ -79,7 +79,7 @@ export default {
           items: [
             'In every declension, तृतीया, चतुर्थी and पञ्चमी share one dual form (++बालकाभ्याम्++), and षष्ठी and सप्तमी share another (++बालकयोः++).',
             'चतुर्थी and पञ्चमी share the plural: ++बालकेभ्यः++.',
-            'Neuter nouns use the same form for प्रथमा and द्वितीया (++फलम्++, ++फले++, ++फलानि++), and from तृतीया on they match the masculine.',
+            'Neuter nouns use the same form for प्रथमा and द्वितीया (++फलम्++, ++फले++, ++फलानि++), and from तृतीया to सप्तमी they match the masculine.',
           ],
         },
         {
@@ -87,7 +87,7 @@ export default {
           tone: 'warning',
           title: 'Same spelling, different case',
           items: [
-            '++बालके++ is the locative singular of बालक ("in the boy"), but ++बालिके++ is the nominative dual of बालिका ("two girls").',
+            '++बालके++ is the locative singular of बालक ("in the boy"), but ++बालिके++ is the nominative or accusative dual of बालिका ("two girls"), or its vocative singular ("O girl!").',
             '++फले++ can be nominative/accusative dual or locative singular. Context and the verb decide.',
           ],
         },

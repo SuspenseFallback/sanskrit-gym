@@ -17,6 +17,12 @@ export default {
             { subject: 'सीता', middle: 'जलम्', person: 'prathama', number: 'singular', dhatu: 'पा', lakara: 'lrt', english: 'Sita will drink water.' },
           ],
         },
+        {
+          type: 'callout',
+          tone: 'advanced',
+          title: 'Which future?',
+          text: 'Traditional grammar has a second future, लुट्, for events **not of today** (अनद्यतन भविष्यत्), so a strict style would use it with श्वः, "tomorrow". लृट् is the general future and by far the more common one.',
+        },
       ],
     },
     {
@@ -51,8 +57,8 @@ export default {
           type: 'table',
           head: ['Group', 'Roots', 'Example'],
           rows: [
-            ['With इ (-इष्य-)', 'पठ्, लिख्, गम्, खाद्, क्रीड्, वद्, हस्, धाव्, कृ, पत्', '==वदिष्यति=='],
-            ['No इ (-स्य-)', 'पा, पच्, नम्, दृश्, स्था', '==पास्यति=='],
+            ['With इ (-इष्य-)', 'पठ्, लिख्, गम्, खाद्, क्रीड्, वद्, हस्, धाव्, कृ, पत्, इष्, कथ्', '==वदिष्यति=='],
+            ['No इ (-स्य- / -ष्य-)', 'पा, पच्, नम्, दृश्, स्था, क्री', '==पास्यति=='],
             ['Either', 'नृत्', '==नर्तिष्यति== or ==नर्त्स्यति=='],
           ],
         },
@@ -60,9 +66,10 @@ export default {
           type: 'callout',
           title: 'Sound changes before स्य',
           items: [
-            'पच् → ==पक्ष्यति==: च् becomes क्, and क् + स is written क्ष.',
-            'दृश् → ==द्रक्ष्यति==: the root becomes द्रश्, and श् + स is written क्ष.',
+            'पच् → ==पक्ष्यति==: च् becomes क्, and क् + स becomes क्ष.',
+            'दृश् → ==द्रक्ष्यति==: the root becomes द्रश्, and श् + स becomes क्ष.',
             'नम् → ==नंस्यति==: म् becomes the anusvāra ं before स.',
+            'क्री → ==क्रेष्यति==: ई is strengthened to ए, and स becomes ष after ए.',
           ],
         },
         {
@@ -85,7 +92,7 @@ export default {
       id: 'tables',
       title: 'Complete tables',
       blocks: [
-        { type: 'text', text: 'The badge shows whether each root takes इ. नृत् lists both correct forms.' },
+        { type: 'text', text: 'Choose a verb, or filter by whether the root takes इ. नृत् lists both correct forms.' },
         { type: 'verbTables', lakara: 'lrt' },
       ],
     },
@@ -125,7 +132,7 @@ export default {
             },
             {
               title: 'Forgetting to strengthen the vowel',
-              examples: [{ wrong: 'लिखिष्यामि', subject: 'अहम्', person: 'uttama', number: 'singular', dhatu: 'लिख्', lakara: 'lrt', english: 'I will write.' }],
+              examples: [{ wrong: 'नृतिष्यति', subject: 'बालिका', person: 'prathama', number: 'singular', dhatu: 'नृत्', lakara: 'lrt', english: 'The girl will dance.' }],
             },
             {
               title: 'Adding इ to a root that takes none',
@@ -140,6 +147,6 @@ export default {
     'लृट् = root + (इ)ष्य/स्य + the लट् endings.',
     'It starts from the root, so गम् → गमिष्यति and पा → पास्यति.',
     'Some roots take इ, some do not, and a few (नृत्) allow both: learn this with each root.',
-    'Watch the sound changes: पक्ष्यति, द्रक्ष्यति, नंस्यति.',
+    'Watch the sound changes: पक्ष्यति, द्रक्ष्यति, नंस्यति, क्रेष्यति.',
   ],
 }

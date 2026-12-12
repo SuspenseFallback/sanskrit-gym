@@ -3,6 +3,7 @@ import test from 'node:test'
 import { exampleNounForms, nounDeclensions, pronounDeclensions } from '../data/nouns/declensions.js'
 import { nounSubjects, pronounSubjects } from '../data/nouns/subjects.js'
 import { lessons, lessonsById, notesSections } from '../data/notes/curriculum.js'
+import { verbLakaras } from '../data/verbs/lakaras.js'
 import { lanParasmaipadaVerbs } from '../data/verbs/lanParasmaipada.js'
 import { latParasmaipadaVerbs } from '../data/verbs/latParasmaipada.js'
 import { lrtParasmaipadaVerbs } from '../data/verbs/lrtParasmaipada.js'
@@ -135,5 +136,24 @@ test('lessons do not repeat the same example sentence within themselves', () => 
       assert.ok(!seen.has(sentence), `${lesson.id} repeats "${sentence}"`)
       seen.add(sentence)
     }
+  }
+})
+
+test('lists that claim to cover every practice verb are complete', () => {
+  const groups = lessonsById.get('lrt-lakara').content.sections.find(({ id }) => id === 'it').blocks.find(({ type }) => type === 'table').rows
+  const rootsIn = (row) => row[1].split(', ').sort()
+  const rootsWith = (it) => lrtParasmaipadaVerbs.filter((verb) => verb.it === it)
+    .map(({ id }) => latParasmaipadaVerbs.find((verb) => verb.id === id).dhatu).sort()
+  assert.deepEqual(groups.map(rootsIn), ['set', 'anit', 'optional'].map(rootsWith))
+
+  const summary = lessonsById.get('lat-lakara').content.summary.join(' ')
+  for (const { dhatu, pattern } of latParasmaipadaVerbs) {
+    if (['special-stem', 'root-na', 'irregular'].includes(pattern)) assert.ok(summary.includes(dhatu), `लट् summary leaves out ${dhatu}`)
+  }
+})
+
+test('every tense that can be practised has a practice button in its lesson', () => {
+  for (const { notesLessonId, available } of verbLakaras) {
+    if (available) assert.ok(lessonsById.get(notesLessonId).practice, notesLessonId)
   }
 })

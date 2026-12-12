@@ -56,7 +56,7 @@ export default {
       id: 'stems',
       title: 'Regular and irregular stems',
       blocks: [
-        { type: 'text', text: 'The endings never change, but the stem does. Verbs fall into four groups:' },
+        { type: 'text', text: 'The endings never change, but the stem does. The verbs in these notes fall into six groups:' },
         { type: 'patternLegend' },
       ],
     },
@@ -64,7 +64,7 @@ export default {
       id: 'tables',
       title: 'Complete tables',
       blocks: [
-        { type: 'text', text: 'Open a verb to see all nine forms, each with its ITRANS spelling (what you type in practice) and how it is built.' },
+        { type: 'text', text: 'Choose a verb to see all nine forms, each with its ITRANS spelling (what you type in practice) and how it is built.' },
         { type: 'verbTables', lakara: 'lat' },
       ],
     },
@@ -92,7 +92,7 @@ export default {
     'लट् is the present: actions happening now, habits and general facts.',
     'Nine endings: -ति -तः -अन्ति · -सि -थः -थ · -मि -वः -मः.',
     'अ-stems: अ + अन्ति merge (पठन्ति), and अ becomes आ before म and व (पठामि).',
-    'Most stems are root + अ; गम्, दृश्, स्था and पा use special stems; कृ is irregular.',
+    'Most stems here are root + अ; गम्, दृश्, स्था, पा and इष् use special stems; क्री adds ना; कृ is irregular.',
     'The verb agrees with its subject in person and number, never in gender.',
   ],
 }

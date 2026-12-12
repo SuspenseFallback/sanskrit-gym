@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { isPractisableLakara } from '../data/verbs/lakaras.js'
+import { getPracticeSession } from '../data/verbs/lakaras.js'
 
 // Minimal History API routing: each page has a real URL, so the browser's back/forward buttons,
 // reloads and shared links work. No router dependency is needed for a handful of pages.
@@ -19,7 +19,7 @@ function normalisePath(pathname) {
 // The present-tense lesson holds the verb tables that practice links to.
 const VERB_TABLES_LESSON = 'lat-lakara'
 const LESSON_PATH = /^\/notes\/([a-z0-9-]+)$/u
-// A practice session for one लकार: /practice/verb-forms/lrt
+// A practice session for one लकार (/practice/verb-forms/lrt) or all of them (/practice/verb-forms/mixed)
 const PRACTICE_PATH = /^\/practice\/verb-forms\/([a-z]+)$/u
 
 export function routeFromLocation(location) {
@@ -27,7 +27,7 @@ export function routeFromLocation(location) {
   const hash = location.hash.slice(1) || null
   const lessonMatch = path.match(LESSON_PATH)
   const practiceMatch = path.match(PRACTICE_PATH)
-  const lakara = practiceMatch && isPractisableLakara(practiceMatch[1]) ? practiceMatch[1] : null
+  const lakara = practiceMatch && getPracticeSession(practiceMatch[1]) ? practiceMatch[1] : null
   // A tense without practice data yet falls back to the tense picker.
   const page = lessonMatch ? 'notes' : lakara ? 'practice' : practiceMatch ? 'verbs' : pageByPath[path] ?? null
   const verbId = page === 'notes' ? new URLSearchParams(location.search).get('verb') || null : null
@@ -38,7 +38,7 @@ export function routeFromLocation(location) {
 
 export function urlForRoute(page, { lessonId = null, verbId = null, lakara = null, hash = null } = {}) {
   const lesson = page === 'notes' && (lessonId ?? (verbId ? VERB_TABLES_LESSON : null))
-  const practice = page === 'practice' && isPractisableLakara(lakara) ? `${paths.verbs}/${lakara}` : null
+  const practice = page === 'practice' && getPracticeSession(lakara) ? `${paths.verbs}/${lakara}` : null
   const path = lesson ? `${paths.notes}/${lesson}` : practice ?? paths[page] ?? '/'
   const query = page === 'notes' && verbId ? `?verb=${encodeURIComponent(verbId)}` : ''
   return `${path}${query}${hash ? `#${hash}` : ''}`
@@ -97,7 +97,7 @@ export default function useRoute() {
 
   const navigate = useCallback((page, options = {}) => {
     const lessonId = page === 'notes' ? options.lessonId ?? (options.verbId ? VERB_TABLES_LESSON : null) : null
-    const lakara = page === 'practice' && isPractisableLakara(options.lakara) ? options.lakara : null
+    const lakara = page === 'practice' && getPracticeSession(options.lakara) ? options.lakara : null
     const nextRoute = { page: page === 'practice' && !lakara ? 'verbs' : page, lessonId, verbId: options.verbId ?? null, lakara, hash: options.hash ?? null, known: true }
     const url = urlForRoute(nextRoute.page, options)
     // Remember where the reader was, so Back returns to the same spot.

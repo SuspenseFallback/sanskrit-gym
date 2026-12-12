@@ -104,7 +104,8 @@ function PatternLegend() {
       <li><span className="pattern-badge is-regular">Root + य</span> <span><span lang="sa">दिवादि</span> roots add य: <span lang="sa">नृत् → नृत्य</span>.</span></li>
       <li><span className="pattern-badge is-regular">Root + अय</span> <span><span lang="sa">चुरादि</span> roots add अय: <span lang="sa">कथ् → कथय</span>.</span></li>
       <li><span className="pattern-badge is-special">Special stem</span> <span>The root is replaced by a different stem: <span lang="sa">गम् → गच्छ, दृश् → पश्य, स्था → तिष्ठ, पा → पिब, इष् → इच्छ</span>. The endings are still the regular ones.</span></li>
-      <li><span className="pattern-badge is-irregular">Irregular</span> <span><span lang="sa">कृ</span> and <span lang="sa">क्री</span> are not अ-stems at all. Their forms must be learnt individually.</span></li>
+      <li><span className="pattern-badge is-special">Root + ना</span> <span><span lang="sa">क्र्यादि</span> roots add ना, which becomes नी or न् before some endings: <span lang="sa">क्री → क्रीणाति, क्रीणीतः, क्रीणन्ति</span>. This is not an अ-stem.</span></li>
+      <li><span className="pattern-badge is-irregular">Irregular</span> <span><span lang="sa">कृ</span> is not an अ-stem either, and its stem changes unpredictably. Its forms must be learnt individually.</span></li>
     </ul>
   )
 }

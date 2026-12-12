@@ -1,10 +1,10 @@
-import { verbLakaras } from '../data/verbs/lakaras.js'
+import { mixedPractice, verbLakaras } from '../data/verbs/lakaras.js'
 
-function LakaraCard({ lakara, index, inProgress, onStart }) {
+function LakaraCard({ lakara, topline, className = '', inProgress, onStart }) {
   return (
-    <button type="button" className="topic-card topic-available lakara-card" onClick={() => onStart(lakara.id)}>
+    <button type="button" className={`topic-card topic-available ${className}`} onClick={() => onStart(lakara.id)}>
       <span className="topic-topline">
-        <span className="topic-number">TENSE {String(index + 1).padStart(2, '0')}</span>
+        <span className="topic-number">{topline}</span>
         {inProgress && <span className="topic-status">In progress</span>}
       </span>
       <span className="topic-sanskrit" lang="sa">{lakara.label}</span>
@@ -12,7 +12,7 @@ function LakaraCard({ lakara, index, inProgress, onStart }) {
       <span className="topic-description">{lakara.description}</span>
       <span className="lakara-example">
         <span lang="sa">{lakara.example.subject} <strong>{lakara.example.form}</strong></span>
-        <span className="lakara-example-english">{lakara.example.english}</span>
+        {lakara.example.english && <span className="lakara-example-english">{lakara.example.english}</span>}
       </span>
       <span className="topic-bottom">
         <span className="topic-meta" lang="sa">{lakara.pada}</span>
@@ -44,11 +44,18 @@ export default function VerbFormsPage({ activeLakara, onNavigate }) {
           <LakaraCard
             key={lakara.id}
             lakara={lakara}
-            index={index}
+            topline={`TENSE ${String(index + 1).padStart(2, '0')}`}
             inProgress={activeLakara === lakara.id}
             onStart={(id) => onNavigate('practice', { lakara: id })}
           />
         ))}
+        <LakaraCard
+          lakara={mixedPractice}
+          topline="ALL TENSES"
+          className="mixed-card"
+          inProgress={activeLakara === mixedPractice.id}
+          onStart={(id) => onNavigate('practice', { lakara: id })}
+        />
       </div>
       {upcoming.length > 0 && (
         <div className="lakara-upcoming" aria-label="Tenses coming later">

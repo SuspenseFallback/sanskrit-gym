@@ -47,7 +47,7 @@ export default {
       id: 'te',
       title: 'Three meanings of ते',
       blocks: [
-        { type: 'text', text: '++ते++ is the masculine plural, the feminine dual and the neuter dual. The verb tells you which:' },
+        { type: 'text', text: '++ते++ is the masculine plural, the feminine dual and the neuter dual. A plural verb means the masculine plural; with a dual verb, the noun beside it or the context shows whether it is feminine or neuter:' },
         { type: 'examples', label: 'ते', items: [
           { sa: '++ते++ ==पठन्ति==।', english: 'They (three or more men) read.' },
           { sa: '++ते++ बालिके ==पठतः==।', english: 'Those two girls read.' },
@@ -88,7 +88,7 @@ export default {
   summary: [
     'अस्मद्: अहम् आवाम् वयम् · युष्मद्: त्वम् युवाम् यूयम्, with no gender.',
     'तद्: सः तौ ते (m.) · सा ते ताः (f.) · तत् ते तानि (n.).',
-    'ते has three meanings; the verb\'s number tells them apart.',
+    'ते has three meanings; a plural verb means "they" (m.), a dual verb means "those two" (f. or n.).',
     'तद् also means "that"; भवान् ("you, sir") takes a third-person verb.',
   ],
 }

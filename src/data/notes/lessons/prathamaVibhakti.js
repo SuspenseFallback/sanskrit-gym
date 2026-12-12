@@ -86,7 +86,7 @@ export default {
           groups: [
             {
               title: 'Reading -ए as singular',
-              explanation: 'For आ-nouns and neuter अ-nouns, -ए marks the dual.',
+              explanation: 'In the nominative of आ-nouns and neuter अ-nouns, -ए marks the dual.',
               examples: [{ wrong: 'पठति', subject: 'बालिके', person: 'prathama', number: 'dual', dhatu: 'पठ्', english: 'Two girls read.' }],
             },
             {

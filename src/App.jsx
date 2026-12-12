@@ -4,7 +4,7 @@ import useRoute from './hooks/useRoute.js'
 import VerbPractice from './components/exercises/VerbPractice.jsx'
 import NotesPage from './pages/NotesPage.jsx'
 import VerbFormsPage from './pages/VerbFormsPage.jsx'
-import { getLakara } from './data/verbs/lakaras.js'
+import { getPracticeSession } from './data/verbs/lakaras.js'
 import SanskritGloss from './components/common/SanskritGloss.jsx'
 
 const topics = [
@@ -13,7 +13,7 @@ const topics = [
     number: '01',
     title: 'Verb forms',
     sanskrit: 'धातुरूपाणि',
-    description: 'Practise the present (लट्), past (लङ्) and future (लृट्) tenses across person and number.',
+    description: 'Practise the present (लट्), past (लङ्) and future (लृट्) tenses across person and number, one at a time or mixed.',
     action: 'Choose a tense',
     available: true,
   },
@@ -168,7 +168,7 @@ function App() {
 
   useEffect(() => {
     // The Notes section titles each lesson itself.
-    if (page === 'practice') document.title = `${getLakara(lakara)?.english ?? 'Verb forms'} practice — SanskritGym`
+    if (page === 'practice') document.title = `${getPracticeSession(lakara)?.english ?? 'Verb forms'} practice — SanskritGym`
     else if (page !== 'notes') document.title = pageTitles[page] ?? pageTitles.home
   }, [page, lakara])
 

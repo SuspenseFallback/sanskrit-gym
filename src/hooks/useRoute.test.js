@@ -44,3 +44,8 @@ test('each practisable लकार has its own session URL; the bare path is th
   assert.deepEqual(at('/practice/verb-forms/lot'), { page: 'verbs', lessonId: null, verbId: null, lakara: null, hash: null, known: false })
   assert.equal(urlForRoute('practice', { lakara: 'lot' }), '/')
 })
+
+test('mixed practice has its own session URL', () => {
+  assert.equal(urlForRoute('practice', { lakara: 'mixed' }), '/practice/verb-forms/mixed')
+  assert.deepEqual(at('/practice/verb-forms/mixed'), { page: 'practice', lessonId: null, verbId: null, lakara: 'mixed', hash: null, known: true })
+})

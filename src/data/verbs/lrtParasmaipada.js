@@ -103,7 +103,7 @@ export const lrtParasmaipadaVerbs = [
     id: 'pach',
     futureStem: 'पक्ष्य',
     it: 'anit',
-    note: 'No इ: च् becomes क् before स्य, and क् + स्य is written क्ष्य.',
+    note: 'No इ: च् becomes क् before स्य, and क् + स्य becomes क्ष्य.',
     forms: {
       prathama: ['पक्ष्यति', 'पक्ष्यतः', 'पक्ष्यन्ति'],
       madhyama: ['पक्ष्यसि', 'पक्ष्यथः', 'पक्ष्यथ'],
@@ -141,7 +141,7 @@ export const lrtParasmaipadaVerbs = [
     id: 'drsh',
     futureStem: 'द्रक्ष्य',
     it: 'anit',
-    note: 'दृश् becomes द्रश् before स्य, and श् + स्य is written क्ष्य: द्रक्ष्यति.',
+    note: 'दृश् becomes द्रश् before स्य, and श् + स्य becomes क्ष्य: द्रक्ष्यति.',
     forms: {
       prathama: ['द्रक्ष्यति', 'द्रक्ष्यतः', 'द्रक्ष्यन्ति'],
       madhyama: ['द्रक्ष्यसि', 'द्रक्ष्यथः', 'द्रक्ष्यथ'],
@@ -195,7 +195,7 @@ export const lrtParasmaipadaVerbs = [
     id: 'kath',
     futureStem: 'कथयिष्य',
     it: 'set',
-    note: 'चुरादि roots keep अय in the future and always take इ: कथय + इष्य.',
+    note: 'चुरादि roots keep अय in the future and always take इ; the final अ of कथय drops: कथय् + इष्य.',
     forms: {
       prathama: ['कथयिष्यति', 'कथयिष्यतः', 'कथयिष्यन्ति'],
       madhyama: ['कथयिष्यसि', 'कथयिष्यथः', 'कथयिष्यथ'],

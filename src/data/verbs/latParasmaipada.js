@@ -6,7 +6,8 @@
 //   root-ya       दिवादि root + य (नृत् -> नृत्य)
 //   root-aya      चुरादि root + अय (कथ् -> कथय)
 //   special-stem  the root is replaced by a different stem (गम् -> गच्छ, दृश् -> पश्य, स्था -> तिष्ठ, पा -> पिब, इष् -> इच्छ)
-//   irregular     not an अ-stem; forms are listed with an explicit breakdown (कृ, क्री)
+//   root-na       क्र्यादि root + ना/नी/न्; not an अ-stem, listed with an explicit breakdown (क्री)
+//   irregular     not an अ-stem; forms are listed with an explicit breakdown (कृ)
 //
 // `subjects` lists the kinds of subject the verb is paired with in questions, so that generated
 // sentences stay sensible (e.g. an elephant does not write). Categories are defined in
@@ -77,7 +78,7 @@ export const latParasmaipadaVerbs = [
     dhatu: 'पा',
     meaning: 'to drink',
     gana: 'भ्वादिः',
-    stemNote: 'In लट् the root पा is replaced by the stem पिब, which is why the verb is often listed as पिब्.',
+    stemNote: 'In लट् the root पा is replaced by the stem पिब, which is why some lists give the verb as पिब्.',
     forms: {
       prathama: ['पिबति', 'पिबतः', 'पिबन्ति'],
       madhyama: ['पिबसि', 'पिबथः', 'पिबथ'],
@@ -292,7 +293,7 @@ export const latParasmaipadaVerbs = [
   },
   {
     id: 'kri',
-    pattern: 'irregular',
+    pattern: 'root-na',
     // क्री (क्र्यादि) adds ना to the root: क्रीणा before singular endings, क्रीणी before other
     // endings beginning with a consonant, क्रीण् before a vowel. न becomes ण after र (णत्वम्).
     breakdown: {
@@ -315,7 +316,7 @@ export const latParasmaipadaVerbs = [
     dhatu: 'क्री',
     meaning: 'to buy',
     gana: 'क्र्यादिः',
-    stemNote: 'क्र्यादि roots are not अ-stems. क्री uses क्रीणा in the singular, क्रीणी before other consonant endings and क्रीण् before a vowel.',
+    stemNote: 'क्र्यादि roots add ना, so they are not अ-stems. क्री uses क्रीणा in the singular, क्रीणी before other consonant endings and क्रीण् before a vowel.',
     forms: {
       prathama: ['क्रीणाति', 'क्रीणीतः', 'क्रीणन्ति'],
       madhyama: ['क्रीणासि', 'क्रीणीथः', 'क्रीणीथ'],

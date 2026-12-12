@@ -1,6 +1,6 @@
 import { numbers, persons } from '../data/grammar.js'
 import { nounSubjects, pronounSubjects } from '../data/nouns/subjects.js'
-import { getLakara, isPractisableLakara } from '../data/verbs/lakaras.js'
+import { getLakara, isPractisableLakara, mixedPractice, practiceLakaraIds } from '../data/verbs/lakaras.js'
 import { verbsForLakara } from './formBreakdown.js'
 
 const NUMBER_INDEX = { singular: 0, dual: 1, plural: 2 }
@@ -88,4 +88,30 @@ export function createPracticeSession(length = 10, random = Math.random, bank = 
   }
 
   return session
+}
+
+function shuffle(items, random) {
+  const shuffled = [...items]
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const other = Math.floor(random() * (index + 1));
+    [shuffled[index], shuffled[other]] = [shuffled[other], shuffled[index]]
+  }
+  return shuffled
+}
+
+// Shares the questions out evenly between the tenses (4 + 3 + 3 for ten questions, with the
+// extra one going to a random tense), then mixes the order.
+function createMixedSession(length, random) {
+  const lakaraIds = shuffle(practiceLakaraIds, random)
+  const questions = lakaraIds.flatMap((lakaraId, index) => {
+    const share = Math.floor(length / lakaraIds.length) + (index < length % lakaraIds.length ? 1 : 0)
+    return createPracticeSession(share, random, getQuestionBank(lakaraId))
+  })
+  return shuffle(questions, random)
+}
+
+// The questions for a session id: one लकार, or 'mixed' (see getPracticeSession in lakaras.js).
+export function createSessionQuestions(sessionId, length = 10, random = Math.random) {
+  if (sessionId === mixedPractice.id) return createMixedSession(length, random)
+  return createPracticeSession(length, random, getQuestionBank(sessionId))
 }

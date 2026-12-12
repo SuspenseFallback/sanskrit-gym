@@ -3,7 +3,7 @@ import { lessons, lessonsById, notesSections } from '../../data/notes/curriculum
 
 // The lesson list shown beside every Notes page. On narrow screens it collapses behind a
 // button that names the current lesson.
-export default function NotesSidebar({ currentLessonId, visited, onOpenLesson, onOpenOverview, hasPracticeSession, onPractice }) {
+export default function NotesSidebar({ currentLessonId, visited, onOpenLesson, onOpenOverview, practiceLabel, hasPracticeSession, onPractice }) {
   const [isOpen, setIsOpen] = useState(false)
   const current = currentLessonId ? lessonsById.get(currentLessonId) : null
   const visitedCount = lessons.filter(({ id }) => visited.has(id)).length
@@ -71,8 +71,8 @@ export default function NotesSidebar({ currentLessonId, visited, onOpenLesson, o
         <div className="notes-progress-bar" aria-hidden="true"><span style={{ width: `${(visitedCount / lessons.length) * 100}%` }} /></div>
       </div>
 
-      <button className="button-primary notes-practice-button" type="button" onClick={onPractice}>
-        {hasPracticeSession ? 'Back to practice' : 'Practise verb forms'} <span aria-hidden="true">→</span>
+      <button className={`button-primary notes-practice-button ${hasPracticeSession ? 'is-return' : ''}`} type="button" onClick={onPractice}>
+        {practiceLabel} <span aria-hidden="true">→</span>
       </button>
     </aside>
   )

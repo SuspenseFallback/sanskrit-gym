@@ -52,13 +52,13 @@ export default {
     },
     {
       id: 'plural-only',
-      title: 'Words used only in the plural',
+      title: 'Words that are normally plural',
       blocks: [
         {
           type: 'callout',
           tone: 'advanced',
           title: 'Grammatically plural, meaning singular',
-          items: ['दाराः "wife" (masculine, always plural).', 'प्राणाः "life, breath" (masculine plural).', 'आपः "water" (feminine, normally plural; the singular जलम् is a different word).'],
+          items: ['दाराः "wife" (masculine, always plural).', 'प्राणाः "life" (masculine; plural in this sense, while the singular प्राणः is "breath").', 'आपः "water" (feminine, normally plural; the singular जलम् is a different word).'],
         },
       ],
     },
@@ -71,6 +71,6 @@ export default {
   summary: [
     'एकवचनम् (one), द्विवचनम् (exactly two), बहुवचनम् (three or more).',
     'Nouns, pronouns and verbs all change with number.',
-    'The verb agrees with the number of its subject; two subjects joined by च take the dual.',
+    'The verb agrees with the number of its subject; two singular subjects joined by च take the dual.',
   ],
 }

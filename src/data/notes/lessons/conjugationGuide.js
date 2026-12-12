@@ -28,7 +28,7 @@ export default {
     },
     {
       id: 'root',
-      title: 'Step 1–4: finding the root and stem',
+      title: 'Steps 3 and 4: number, root and stem',
       blocks: [
         { type: 'text', text: 'Practice prompts give the root, but in reading you see the form. Some forms hide their root:' },
         {
@@ -39,6 +39,7 @@ export default {
             ['==पश्यति==', 'दृश्', 'special present stem पश्य'],
             ['==तिष्ठति==', 'स्था', 'special present stem तिष्ठ'],
             ['==पिबति==', 'पा', 'special present stem पिब'],
+            ['==इच्छति==', 'इष्', 'special present stem इच्छ'],
             ['==करोति== / ==कुर्वन्ति==', 'कृ', 'irregular'],
             ['==द्रक्ष्यति==', 'दृश्', 'future stem द्रक्ष्य'],
           ],
@@ -82,7 +83,7 @@ export default {
             },
             {
               subject: 'त्वम्', dhatu: 'स्था', person: 'madhyama', number: 'singular', lakara: 'lan', english: 'You stood.',
-              steps: ['त्वम् is मध्यमपुरुषः, एकवचनम्.', 'स्था uses the present stem तिष्ठ, and the past adds अ: अतिष्ठ.', 'मध्यम एकवचन in the past: -ः.'],
+              steps: ['त्वम् is मध्यमपुरुषः, एकवचनम्.', 'स्था uses the present stem तिष्ठ, and the past adds अ: अतिष्ठ.', 'मध्यम एकवचन in the past: -स्, which becomes ः.'],
             },
             {
               subject: 'गजौ', dhatu: 'पा', person: 'prathama', number: 'dual', lakara: 'lrt', english: 'The two elephants will drink.',

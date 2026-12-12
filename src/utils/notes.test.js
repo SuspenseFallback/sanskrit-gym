@@ -66,8 +66,9 @@ test('every verb has a pattern, and only कृ and क्री lack an अ-ste
   assert.deepEqual(Object.entries(patterns).filter(([, pattern]) => pattern === 'special-stem').map(([root]) => root), ['गम्', 'पा', 'दृश्', 'स्था', 'इष्'])
   assert.equal(patterns['नृत्'], 'root-ya')
   assert.equal(patterns['कथ्'], 'root-aya')
-  assert.deepEqual(Object.entries(patterns).filter(([, pattern]) => pattern === 'irregular').map(([root]) => root), ['कृ', 'क्री'])
-  assert.ok(latParasmaipadaVerbs.every(({ pattern, stem, breakdown }) => (pattern === 'irregular' ? breakdown && !stem : stem && /[क-ह]$/u.test(stem))))
+  assert.deepEqual(Object.entries(patterns).filter(([, pattern]) => pattern === 'irregular').map(([root]) => root), ['कृ'])
+  assert.equal(patterns['क्री'], 'root-na')
+  assert.ok(latParasmaipadaVerbs.every(({ pattern, stem, breakdown }) => (['irregular', 'root-na'].includes(pattern) ? breakdown && !stem : stem && /[क-ह]$/u.test(stem))))
 })
 
 test('every notes example resolves to a verified form that agrees with its subject', () => {
