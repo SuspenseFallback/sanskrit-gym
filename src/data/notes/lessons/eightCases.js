@@ -71,8 +71,8 @@ export default {
       id: 'tables',
       title: 'Complete declensions',
       blocks: [
-        { type: 'text', text: 'All 24 forms of each model noun. The first table is open; tap the others to expand them.' },
-        { type: 'declensions', ids: ['balaka', 'balika', 'phala'] },
+        { type: 'text', text: 'All 24 forms of each model noun, with राम and रमा to show the change from न to ण. The first table is open; tap the others to expand them.' },
+        { type: 'declensions', ids: ['balaka', 'rama', 'balika', 'ramaa', 'phala'] },
         {
           type: 'callout',
           title: 'Patterns that save effort',

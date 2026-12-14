@@ -1,0 +1,100 @@
+// अकारान्त पुंलिङ्गम् — masculine nouns ending in अ, every form written out in full.
+// Each row is [एकवचनम्, द्विवचनम्, बहुवचनम्]. राम is the reference noun.
+//
+// राम, नर and वृक्ष change न to ण in two forms (रामेण, रामाणाम्) because of their र or ष; बालक,
+// देव and गज do not. See declensionRules.js for the rule, which tests check these tables against.
+
+export const aMasculineNouns = [
+  {
+    id: 'rama',
+    stem: 'राम',
+    meaning: 'Rama',
+    forms: {
+      prathama: ['रामः', 'रामौ', 'रामाः'],
+      dvitiya: ['रामम्', 'रामौ', 'रामान्'],
+      tritiya: ['रामेण', 'रामाभ्याम्', 'रामैः'],
+      chaturthi: ['रामाय', 'रामाभ्याम्', 'रामेभ्यः'],
+      panchami: ['रामात्', 'रामाभ्याम्', 'रामेभ्यः'],
+      shashthi: ['रामस्य', 'रामयोः', 'रामाणाम्'],
+      saptami: ['रामे', 'रामयोः', 'रामेषु'],
+      sambodhana: ['राम', 'रामौ', 'रामाः'],
+    },
+    note: 'राम takes the same endings as बालक, but its र turns न into ण in two forms: ++रामेण++ and ++रामाणाम्++. The final न् of ++रामान्++ does not change.',
+  },
+  {
+    id: 'balaka',
+    stem: 'बालक',
+    meaning: 'boy',
+    forms: {
+      prathama: ['बालकः', 'बालकौ', 'बालकाः'],
+      dvitiya: ['बालकम्', 'बालकौ', 'बालकान्'],
+      tritiya: ['बालकेन', 'बालकाभ्याम्', 'बालकैः'],
+      chaturthi: ['बालकाय', 'बालकाभ्याम्', 'बालकेभ्यः'],
+      panchami: ['बालकात्', 'बालकाभ्याम्', 'बालकेभ्यः'],
+      shashthi: ['बालकस्य', 'बालकयोः', 'बालकानाम्'],
+      saptami: ['बालके', 'बालकयोः', 'बालकेषु'],
+      sambodhana: ['बालक', 'बालकौ', 'बालकाः'],
+    },
+    note: 'Nouns like राम and वृक्ष follow this model, but an earlier र, ऋ or ष can turn न into ण: रामेण, रामाणाम्.',
+  },
+  {
+    id: 'deva',
+    stem: 'देव',
+    meaning: 'god',
+    forms: {
+      prathama: ['देवः', 'देवौ', 'देवाः'],
+      dvitiya: ['देवम्', 'देवौ', 'देवान्'],
+      tritiya: ['देवेन', 'देवाभ्याम्', 'देवैः'],
+      chaturthi: ['देवाय', 'देवाभ्याम्', 'देवेभ्यः'],
+      panchami: ['देवात्', 'देवाभ्याम्', 'देवेभ्यः'],
+      shashthi: ['देवस्य', 'देवयोः', 'देवानाम्'],
+      saptami: ['देवे', 'देवयोः', 'देवेषु'],
+      sambodhana: ['देव', 'देवौ', 'देवाः'],
+    },
+  },
+  {
+    id: 'nara',
+    stem: 'नर',
+    meaning: 'man',
+    forms: {
+      prathama: ['नरः', 'नरौ', 'नराः'],
+      dvitiya: ['नरम्', 'नरौ', 'नरान्'],
+      tritiya: ['नरेण', 'नराभ्याम्', 'नरैः'],
+      chaturthi: ['नराय', 'नराभ्याम्', 'नरेभ्यः'],
+      panchami: ['नरात्', 'नराभ्याम्', 'नरेभ्यः'],
+      shashthi: ['नरस्य', 'नरयोः', 'नराणाम्'],
+      saptami: ['नरे', 'नरयोः', 'नरेषु'],
+      sambodhana: ['नर', 'नरौ', 'नराः'],
+    },
+  },
+  {
+    id: 'gaja',
+    stem: 'गज',
+    meaning: 'elephant',
+    forms: {
+      prathama: ['गजः', 'गजौ', 'गजाः'],
+      dvitiya: ['गजम्', 'गजौ', 'गजान्'],
+      tritiya: ['गजेन', 'गजाभ्याम्', 'गजैः'],
+      chaturthi: ['गजाय', 'गजाभ्याम्', 'गजेभ्यः'],
+      panchami: ['गजात्', 'गजाभ्याम्', 'गजेभ्यः'],
+      shashthi: ['गजस्य', 'गजयोः', 'गजानाम्'],
+      saptami: ['गजे', 'गजयोः', 'गजेषु'],
+      sambodhana: ['गज', 'गजौ', 'गजाः'],
+    },
+  },
+  {
+    id: 'vrksha',
+    stem: 'वृक्ष',
+    meaning: 'tree',
+    forms: {
+      prathama: ['वृक्षः', 'वृक्षौ', 'वृक्षाः'],
+      dvitiya: ['वृक्षम्', 'वृक्षौ', 'वृक्षान्'],
+      tritiya: ['वृक्षेण', 'वृक्षाभ्याम्', 'वृक्षैः'],
+      chaturthi: ['वृक्षाय', 'वृक्षाभ्याम्', 'वृक्षेभ्यः'],
+      panchami: ['वृक्षात्', 'वृक्षाभ्याम्', 'वृक्षेभ्यः'],
+      shashthi: ['वृक्षस्य', 'वृक्षयोः', 'वृक्षाणाम्'],
+      saptami: ['वृक्षे', 'वृक्षयोः', 'वृक्षेषु'],
+      sambodhana: ['वृक्ष', 'वृक्षौ', 'वृक्षाः'],
+    },
+  },
+].map((noun) => ({ ...noun, gender: 'पुंलिङ्गम्', type: 'अकारान्त पुंलिङ्गम्' }))

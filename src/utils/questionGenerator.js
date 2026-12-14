@@ -90,7 +90,7 @@ export function createPracticeSession(length = 10, random = Math.random, bank = 
   return session
 }
 
-function shuffle(items, random) {
+export function shuffle(items, random) {
   const shuffled = [...items]
   for (let index = shuffled.length - 1; index > 0; index -= 1) {
     const other = Math.floor(random() * (index + 1));

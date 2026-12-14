@@ -101,7 +101,7 @@ test('noun declensions are complete and internally consistent', () => {
     assert.deepEqual(Object.keys(noun.forms), caseKeys, noun.id)
     assert.ok(Object.values(noun.forms).every((row) => row.length === 3 && row.every(Boolean)), noun.id)
   }
-  const [balaka, balika, phala] = nounDeclensions
+  const [balaka, balika, phala] = ['balaka', 'balika', 'phala'].map((id) => nounDeclensions.find((noun) => noun.id === id))
   // Nominative forms agree with the subject data used in practice.
   for (const model of [balaka, balika, phala]) {
     const subject = nounSubjects.find(({ stem }) => stem === model.stem)

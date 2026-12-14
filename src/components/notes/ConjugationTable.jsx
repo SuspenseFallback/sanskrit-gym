@@ -1,6 +1,7 @@
 import { numberKeys, numbers, personKeys, persons } from '../../data/grammar.js'
 import { toItransPreview } from '../../utils/answerChecker.js'
 import { formBreakdown, lakaras } from '../../utils/formBreakdown.js'
+import ItransText from './ItransText.jsx'
 
 const englishPerson = { prathama: '3rd person', madhyama: '2nd person', uttama: '1st person' }
 const pronounHints = { prathama: 'सः · तौ · ते', madhyama: 'त्वम् · युवाम् · यूयम्', uttama: 'अहम् · आवाम् · वयम्' }
@@ -41,7 +42,7 @@ export default function ConjugationTable({ verb, lakara = 'lat' }) {
                 return (
                   <td key={form}>
                     <span className="conjugation-form" lang="sa">{form}</span>
-                    <span className="conjugation-itrans">{toItransPreview(form)}</span>
+                    <span className="conjugation-itrans"><ItransText text={toItransPreview(form)} /></span>
                     {alternative && <span className="conjugation-alternative">or <span lang="sa">{alternative}</span></span>}
                     {breakdown && (
                       <span className="conjugation-breakdown" lang="sa">

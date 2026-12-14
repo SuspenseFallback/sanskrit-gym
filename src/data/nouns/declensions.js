@@ -1,3 +1,7 @@
+import { aaFeminineNouns } from './aaFeminine.js'
+import { aMasculineNouns } from './aMasculine.js'
+import { aNeuterNouns } from './aNeuter.js'
+
 // शब्दरूपाणि — complete declensions of model nouns and pronouns, written out in full.
 // Each row is [एकवचनम्, द्विवचनम्, बहुवचनम्]. Nouns used in the notes follow one of these models.
 
@@ -15,60 +19,9 @@ export const cases = [
 export const caseKeys = cases.map(({ key }) => key)
 
 export const nounDeclensions = [
-  {
-    id: 'balaka',
-    stem: 'बालक',
-    meaning: 'boy',
-    gender: 'पुंलिङ्गम्',
-    type: 'अकारान्त पुंलिङ्गम्',
-    forms: {
-      prathama: ['बालकः', 'बालकौ', 'बालकाः'],
-      dvitiya: ['बालकम्', 'बालकौ', 'बालकान्'],
-      tritiya: ['बालकेन', 'बालकाभ्याम्', 'बालकैः'],
-      chaturthi: ['बालकाय', 'बालकाभ्याम्', 'बालकेभ्यः'],
-      panchami: ['बालकात्', 'बालकाभ्याम्', 'बालकेभ्यः'],
-      shashthi: ['बालकस्य', 'बालकयोः', 'बालकानाम्'],
-      saptami: ['बालके', 'बालकयोः', 'बालकेषु'],
-      sambodhana: ['बालक', 'बालकौ', 'बालकाः'],
-    },
-    note: 'Nouns like राम and वृक्ष follow this model, but an earlier र, ऋ or ष can turn न into ण: रामेण, रामाणाम्.',
-  },
-  {
-    id: 'balika',
-    stem: 'बालिका',
-    meaning: 'girl',
-    gender: 'स्त्रीलिङ्गम्',
-    type: 'आकारान्त स्त्रीलिङ्गम्',
-    forms: {
-      prathama: ['बालिका', 'बालिके', 'बालिकाः'],
-      dvitiya: ['बालिकाम्', 'बालिके', 'बालिकाः'],
-      tritiya: ['बालिकया', 'बालिकाभ्याम्', 'बालिकाभिः'],
-      chaturthi: ['बालिकायै', 'बालिकाभ्याम्', 'बालिकाभ्यः'],
-      panchami: ['बालिकायाः', 'बालिकाभ्याम्', 'बालिकाभ्यः'],
-      shashthi: ['बालिकायाः', 'बालिकयोः', 'बालिकानाम्'],
-      saptami: ['बालिकायाम्', 'बालिकयोः', 'बालिकासु'],
-      sambodhana: ['बालिके', 'बालिके', 'बालिकाः'],
-    },
-    note: 'लता, माला, सीता, रमा and कन्या follow this model.',
-  },
-  {
-    id: 'phala',
-    stem: 'फल',
-    meaning: 'fruit',
-    gender: 'नपुंसकलिङ्गम्',
-    type: 'अकारान्त नपुंसकलिङ्गम्',
-    forms: {
-      prathama: ['फलम्', 'फले', 'फलानि'],
-      dvitiya: ['फलम्', 'फले', 'फलानि'],
-      tritiya: ['फलेन', 'फलाभ्याम्', 'फलैः'],
-      chaturthi: ['फलाय', 'फलाभ्याम्', 'फलेभ्यः'],
-      panchami: ['फलात्', 'फलाभ्याम्', 'फलेभ्यः'],
-      shashthi: ['फलस्य', 'फलयोः', 'फलानाम्'],
-      saptami: ['फले', 'फलयोः', 'फलेषु'],
-      sambodhana: ['फल', 'फले', 'फलानि'],
-    },
-    note: 'From तृतीया to सप्तमी, neuter अ-nouns take the same endings as masculine ones (फलेन, बालकेन).',
-  },
+  ...aMasculineNouns,
+  ...aaFeminineNouns,
+  ...aNeuterNouns,
 ]
 
 // Pronouns have no vocative. `shortForms` are the optional enclitic forms of अस्मद् and

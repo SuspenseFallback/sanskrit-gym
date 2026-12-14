@@ -114,6 +114,22 @@ button.topic-card:hover .card-cta { background: var(--green-dark); }
 .lakara-example { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 18px; padding: 10px 12px; border-radius: 6px; background: #f5f6f0; color: #4f6c58; font: 500 16px/1.4 'Noto Sans Devanagari', sans-serif; }
 .lakara-example strong { color: var(--green); font-weight: 700; }
 .lakara-example-english { color: var(--text-muted); font: italic 13px 'Manrope', sans-serif; }
+.noun-gender { margin-top: 30px; }
+.noun-gender h2 { margin: 0 0 12px; color: var(--text-secondary); font: 700 16px/1.4 'Manrope', sans-serif; }
+.noun-gender h2 [lang="sa"] { margin-right: 4px; color: var(--ink); font: 700 20px/1.4 'Noto Sans Devanagari', sans-serif; }
+.noun-gender .lakara-upcoming { justify-content: flex-start; margin-top: 12px; }
+.noun-gender .lakara-upcoming ul { justify-content: flex-start; }
+.noun-class-card .topic-sanskrit { margin-bottom: 0; }
+.noun-choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 0; border: 0; }
+.noun-choices legend { margin-bottom: 8px; padding: 0; color: var(--text-secondary); font-size: var(--fs-small); font-weight: 700; }
+.noun-choice { position: relative; display: inline-flex; align-items: baseline; gap: 7px; min-height: 44px; padding: 8px 14px; border: 1px solid #d3dcd2; border-radius: 6px; background: #fff; cursor: pointer; transition: background .15s, border-color .15s; }
+.noun-choice:hover { border-color: #9fb8a3; background: #f1f5ef; }
+.noun-choice input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.noun-choice:has(input:checked) { border-color: var(--green); background: #e4f0e3; box-shadow: inset 0 0 0 1px var(--green); }
+.noun-choice:has(input:focus-visible) { outline: 3px solid #e5a17b; outline-offset: 2px; }
+.noun-choice-stem { color: var(--green); font: 700 18px/1.5 'Noto Sans Devanagari', sans-serif; }
+.noun-choice-meaning { color: var(--text-muted); font-size: 13px; }
+.noun-start { align-self: flex-start; min-height: 44px; }
 .lakara-upcoming { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px; margin-top: 22px; color: var(--text-muted); font-size: 13px; }
 .lakara-upcoming-label { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
 .lakara-upcoming ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
@@ -180,6 +196,16 @@ button.topic-card:hover .card-cta { background: var(--green-dark); }
 .question-grammar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; color: var(--text-secondary); font: 600 15px/1.5 'Noto Sans Devanagari', 'DM Sans', sans-serif; }
 .question-grammar span { color: #d89575; }
 .answer-preview { display: block; width: 100%; height: 44px; margin-top: 8px; overflow: hidden; color: var(--green); font: 600 23px/44px 'Noto Sans Devanagari', sans-serif; text-align: center; white-space: nowrap; text-overflow: ellipsis; }
+.answer-note { display: grid; place-items: center; width: 100%; height: 44px; margin: 8px 0 0; color: var(--text-secondary); font-size: 14px; line-height: 1.4; text-align: center; }
+/* Noun declension questions: word, case and number side by side, with the answer below. */
+.noun-prompt { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 12px; border: 1px solid #dde5da; border-radius: 8px; background: #f5f8f3; }
+.noun-prompt > div { min-width: 0; padding: 10px 4px 11px; }
+.noun-prompt > div + div { border-left: 1px solid #dde5da; }
+.noun-prompt dt { color: var(--text-muted); font: 600 14px/1.5 'Noto Sans Devanagari', sans-serif; }
+.noun-prompt dd { margin: 0; }
+.noun-prompt-value { display: block; color: var(--green); font: 700 21px/1.6 'Noto Sans Devanagari', sans-serif; }
+.noun-prompt small { display: block; text-transform: capitalize; color: var(--text-muted); font-size: 13px; line-height: 1.4; }
+.answer-form .noun-answer input.inline-answer-input { width: min(300px, 100%); }
 .answer-preview-placeholder { color: var(--text-placeholder); font: 400 13px/1.5 'DM Sans', sans-serif; }
 
 /* Fixed height so feedback never pushes the action buttons around. */
@@ -259,6 +285,7 @@ button.topic-card:hover .card-cta { background: var(--green-dark); }
 
 /* Notes page */
 .notes-page { padding-bottom: 72px; }
+.notes-page > .breadcrumb { margin-bottom: 16px; }
 .notes-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); align-items: start; gap: 48px; }
 .notes-sidebar { position: sticky; top: 20px; display: grid; gap: 12px; max-height: calc(100vh - 40px); }
 .notes-sidebar-toggle { display: none; }
@@ -277,9 +304,9 @@ button.topic-card:hover .card-cta { background: var(--green-dark); }
 .notes-nav-number { color: var(--text-muted); font-size: 12px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
 .notes-nav-title { display: grid; min-width: 0; line-height: 1.3; }
 .notes-nav-title [lang="sa"] { font: 600 14px/1.45 'Noto Sans Devanagari', sans-serif; }
-.notes-nav-title small { overflow: hidden; color: var(--text-muted); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
-.notes-nav-visited { color: #47784f; font-size: 12px; font-weight: 700; text-align: center; }
-.notes-nav-link.is-active .notes-nav-visited { color: #cfe3d2; }
+.notes-nav-title small { color: var(--text-muted); font-size: 12px; }
+.notes-nav-read { color: #47784f; font-size: 12px; font-weight: 700; text-align: center; }
+.notes-nav-link.is-active .notes-nav-read { color: #cfe3d2; }
 .notes-progress-text { margin: 12px 8px 6px; color: var(--text-muted); font-size: 13px; }
 .notes-progress-bar { height: 4px; margin: 0 8px 4px; border-radius: 3px; background: #edf0eb; }
 .notes-progress-bar span { display: block; height: 100%; border-radius: 3px; background: #79937e; transition: width .3s; }
@@ -291,7 +318,7 @@ button.topic-card:hover .card-cta { background: var(--green-dark); }
 .lesson-title-en { color: var(--ink); font: 700 20px/1.3 'Manrope', sans-serif; letter-spacing: -.5px; }
 .notes-overview-title { color: var(--ink); font: 700 clamp(30px, 4vw, 42px)/1.2 'Manrope', sans-serif; letter-spacing: -1.6px; }
 .lesson-intro { max-width: 640px; color: #56635a; font-size: 16px; line-height: 1.7; }
-.lesson-contents { display: grid; gap: 8px; margin-top: 6px; }
+.lesson-contents { display: grid; gap: 8px; margin-top: 6px; scroll-margin-top: 16px; }
 .lesson-contents ol { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .lesson-contents a { display: inline-block; padding: 4px 10px; border: 1px solid #e3e7df; border-radius: 30px; background: #fff; color: #4e5d53; font-size: 13px; text-decoration: none; }
 .lesson-contents a:hover { border-color: #b9cbb9; background: #f1f5ef; color: var(--green); }
@@ -299,7 +326,27 @@ button.topic-card:hover .card-cta { background: var(--green-dark); }
 .lesson-summary h2 { margin: 0 0 10px; color: var(--ink); font: 700 20px/1.3 'Manrope', sans-serif; }
 .lesson-summary ul { margin: 0 0 4px; padding-left: 20px; }
 .lesson-summary li + li { margin-top: 4px; }
-.lesson-summary .button-primary { margin-top: 14px; }
+.quick-check { margin-top: 30px; scroll-margin-top: 16px; }
+.quick-check h2 { margin: 0 0 12px; color: var(--ink); font: 700 20px/1.3 'Manrope', sans-serif; }
+.quick-check ol { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.check-question { padding: 14px 18px; border: 1px solid #e6e8e1; border-radius: 8px; background: #fffefa; }
+.notes-content .check-prompt { margin: 0 0 10px; color: var(--ink); font-size: 16px; font-weight: 700; }
+.check-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.check-option { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 6px 16px; border: 1px solid #d3dcd2; border-radius: 6px; background: #fff; color: var(--green); font-size: 15px; font-weight: 600; transition: background .15s, border-color .15s; }
+.check-option [lang="sa"] { font-size: 17px; }
+.check-option:hover:not([aria-disabled="true"]) { border-color: #9fb8a3; background: #f1f5ef; }
+.check-option[aria-disabled="true"] { cursor: default; }
+.check-option.is-right { border-color: #47784f; background: #e4f0e3; color: #2c5735; }
+.check-option.is-wrong { border-color: #e3b5af; background: #fcefed; color: #8f2a22; }
+.notes-content .check-feedback { margin: 10px 0 0; color: #8f2a22; font-size: 14px; line-height: 1.6; }
+.notes-content .check-feedback:empty { margin: 0; }
+.check-feedback.is-right { color: var(--text-body); }
+.check-feedback.is-right > strong:first-child { color: #2c5735; }
+.lesson-finish { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.lesson-finish button { min-height: 44px; }
+.lesson-read-button.is-read { border-color: #a9c6ac; background: #e9f1e7; color: #2c5735; }
+.back-to-contents { position: fixed; right: max(18px, calc((100vw - 1120px) / 2)); bottom: 18px; z-index: 5; min-height: 40px; padding: 8px 16px; border: 1px solid #c3d0c3; border-radius: 30px; background: #fffefa; box-shadow: 0 4px 14px rgb(38 51 46 / 16%); color: var(--green); font-size: 14px; font-weight: 700; }
+.back-to-contents:hover { background: #f1f5ef; }
 .lesson-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
 .lesson-nav-button { display: grid; gap: 3px; padding: 14px 16px; border: 1px solid #e3e7df; border-radius: 8px; background: #fffefa; color: var(--green); text-decoration: none; transition: border-color .15s, background .15s; }
 .lesson-nav-button:hover { border-color: #b9cbb9; background: #f1f5ef; }
@@ -384,7 +431,8 @@ button.topic-card:hover .card-cta { background: var(--green-dark); }
 .endings-example { display: block; color: var(--text-muted); font: 500 14px/1.5 'Noto Sans Devanagari', sans-serif; }
 
 .pattern-legend { display: grid; gap: 10px; margin: 0 0 18px; padding: 0; list-style: none; }
-.pattern-legend li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.pattern-legend li { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: baseline; gap: 12px; }
+.pattern-legend .pattern-badge { justify-self: start; }
 .pattern-badge { display: inline-flex; flex-shrink: 0; align-items: center; padding: 3px 8px; border-radius: 30px; font-size: 12px; font-weight: 700; line-height: 1.3; white-space: nowrap; }
 .pattern-badge.is-regular { background: #e9f1e7; color: #315d39; }
 .pattern-badge.is-special { background: #fbeedd; color: #8a5414; }
@@ -503,7 +551,8 @@ button.topic-card:hover .card-cta { background: var(--green-dark); }
   .notes-table th, .notes-table td { padding: 8px 6px; }
   .notes-table .table-example, .declension-form { font-size: 15px; }
   .notes-table caption { padding: 8px 8px 0; }
-  .conjugation-itrans { overflow-wrap: anywhere; }
+  /* Spellings wrap between syllables (see ItransText), never inside one. */
+  .conjugation-itrans { overflow-wrap: normal; }
   .declension-table tbody th { width: 64px; }
   .declension-table tbody th small { font-size: 12px; overflow-wrap: anywhere; }
   .declension-table td { padding-left: 3px; padding-right: 3px; }

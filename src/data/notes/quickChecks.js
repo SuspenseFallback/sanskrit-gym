@@ -1,0 +1,74 @@
+// Three short questions at the end of each lesson, keyed by lesson id.
+//
+// `answer` is the text of the correct option. Where the answer is a Sanskrit form, `verb` or
+// `noun` says which cell of the verified paradigms it comes from; tests check that the answer is
+// that form and that no other option is.
+//   verb: [root, person, number, lakara]      noun: [declension id, case, number]
+
+export const quickChecks = {
+  'verbs-introduction': [
+    { prompt: 'What is a धातु?', options: ['A verb root', 'A verb ending', 'A tense'], answer: 'A verb root', why: 'A धातु carries the basic meaning; it needs an ending before it can be used.' },
+    { prompt: 'Which लकारः is the past tense in these notes?', options: ['लट्', 'लृट्', 'लङ्'], answer: 'लङ्', why: 'लट् is the present, लङ् the past and लृट् the future.' },
+    { prompt: 'प्रथमपुरुषः is which person in English?', options: ['First person', 'Third person', 'Second person'], answer: 'Third person', why: 'प्रथम means "first", but प्रथमपुरुषः covers he, she, it and they.' },
+  ],
+  'lat-lakara': [
+    { prompt: 'वयम् ______ (पठ्)', options: ['पठामि', 'पठामः', 'पठावः'], answer: 'पठामः', verb: ['पठ्', 'uttama', 'plural', 'lat'], why: 'वयम् is उत्तमपुरुषः, बहुवचनम्, so the ending is -मः.' },
+    { prompt: 'Which present stem does गम् use?', options: ['गम', 'गमिष्य', 'गच्छ'], answer: 'गच्छ', why: 'गम् is replaced by गच्छ in the present: ==गच्छति==.' },
+    { prompt: 'बालिके ______ (लिख्)', options: ['लिखतः', 'लिखति', 'लिखन्ति'], answer: 'लिखतः', verb: ['लिख्', 'prathama', 'dual', 'lat'], why: 'The subject बालिके means "two girls", so the verb is dual: -तः.' },
+  ],
+  'lan-lakara': [
+    { prompt: 'Which form means "he read"?', options: ['अपठत', 'पठति', 'अपठत्'], answer: 'अपठत्', verb: ['पठ्', 'prathama', 'singular', 'lan'], why: 'The final ् matters: ==अपठत== means "you (all) read".' },
+    { prompt: 'What is the past of इच्छति?', options: ['अइच्छत्', 'ऐच्छत्', 'इच्छत्'], answer: 'ऐच्छत्', verb: ['इष्', 'prathama', 'singular', 'lan'], why: 'Before a vowel the augment is आ, and आ + इ becomes ऐ.' },
+    { prompt: 'ते ______ (गम्), "they went"', options: ['अगच्छन्', 'अगच्छन्ति', 'अगच्छत्'], answer: 'अगच्छन्', verb: ['गम्', 'prathama', 'plural', 'lan'], why: 'The past ending is -अन्, not the present -अन्ति.' },
+  ],
+  'lrt-lakara': [
+    { prompt: 'Which form means "he will drink"?', options: ['पिबति', 'पास्यति', 'पिबिष्यति'], answer: 'पास्यति', verb: ['पा', 'prathama', 'singular', 'lrt'], why: 'The future is built on the root पा, not on the present stem पिब.' },
+    { prompt: 'Which of these roots takes no connecting इ?', options: ['पच्', 'पठ्', 'गम्'], answer: 'पच्', why: 'पच् adds स्य directly: ==पक्ष्यति==. Compare ==पठिष्यति== and ==गमिष्यति==.' },
+    { prompt: 'त्वम् ______ (दृश्), "you will see"', options: ['पश्यिष्यसि', 'द्रक्ष्यति', 'द्रक्ष्यसि'], answer: 'द्रक्ष्यसि', verb: ['दृश्', 'madhyama', 'singular', 'lrt'], why: 'The future stem is द्रक्ष्य, and त्वम् takes -सि.' },
+  ],
+  'conjugation-guide': [
+    { prompt: 'What do you look for first?', options: ['The tense', 'The subject', 'The ending'], answer: 'The subject', why: 'The subject gives you the person and the number, and those decide the ending.' },
+    { prompt: 'What is the root of तिष्ठन्ति?', options: ['दृश्', 'पा', 'स्था'], answer: 'स्था', why: 'तिष्ठ is the special present stem of स्था.' },
+    { prompt: 'आवाम् ______ (गम्), "we two went"', options: ['अगच्छाव', 'अगच्छाम', 'अगच्छताम्'], answer: 'अगच्छाव', verb: ['गम्', 'uttama', 'dual', 'lan'], why: 'आवाम् is उत्तमपुरुषः, द्विवचनम्: -व, with अ becoming आ before it.' },
+  ],
+  'nouns-introduction': [
+    { prompt: 'How many forms are there in a full noun table?', options: ['8', '9', '24'], answer: '24', why: 'Eight cases × three numbers = 24 forms.' },
+    { prompt: 'What shows a noun\'s role in a Sanskrit sentence?', options: ['Its case ending', 'Its place in the sentence', 'Its gender'], answer: 'Its case ending', why: 'English relies on word order; Sanskrit uses the विभक्तिः.' },
+    { prompt: 'Which model noun does कन्या follow?', options: ['बालक', 'बालिका', 'फल'], answer: 'बालिका', why: 'Both are feminine nouns ending in आ.' },
+  ],
+  'prathama-vibhakti': [
+    { prompt: 'In the nominative, how many fruits is फले?', options: ['One', 'Three or more', 'Exactly two'], answer: 'Exactly two', why: 'The nominative forms are ++फलम्++, ++फले++, ++फलानि++.' },
+    { prompt: 'What is the nominative plural of पुष्प?', options: ['पुष्पाणि', 'पुष्पानि', 'पुष्पाः'], answer: 'पुष्पाणि', why: 'पुष्प is neuter, and the earlier ष turns न into ण.' },
+    { prompt: 'Which form means "girls" (three or more), as the subject?', options: ['बालिका', 'बालिकाः', 'बालिके'], answer: 'बालिकाः', noun: ['balika', 'prathama', 'plural'], why: 'Only the visarga separates the plural ++बालिकाः++ from the singular ++बालिका++.' },
+  ],
+  'eight-cases': [
+    { prompt: 'Which form means "with the boy"?', options: ['बालकस्य', 'बालकाय', 'बालकेन'], answer: 'बालकेन', noun: ['balaka', 'tritiya', 'singular'], why: 'तृतीया (the instrumental) means "with" or "by means of".' },
+    { prompt: 'रामः ______ गच्छति, "Rama goes to the forest"', options: ['वनम्', 'वनस्य', 'वनात्'], answer: 'वनम्', why: 'The place someone goes to is in द्वितीया.' },
+    { prompt: 'पत्रम् ______ पतति, "A leaf falls from the tree"', options: ['वृक्षम्', 'वृक्षात्', 'वृक्षस्य'], answer: 'वृक्षात्', why: 'पञ्चमी (the ablative) means "from".' },
+  ],
+  'personal-pronouns': [
+    { prompt: 'Which pronoun means "you two"?', options: ['यूयम्', 'त्वम्', 'युवाम्'], answer: 'युवाम्', noun: ['yushmad', 'prathama', 'dual'], why: 'त्वम् is one, युवाम् exactly two, यूयम् three or more.' },
+    { prompt: 'Who reads in ते पठन्ति?', options: ['Three or more people', 'Two girls', 'You'], answer: 'Three or more people', why: 'The verb is plural, so ते is the masculine plural "they".' },
+    { prompt: '______ बालिका, "that girl"', options: ['सः', 'सा', 'तत्'], answer: 'सा', noun: ['tad-f', 'prathama', 'singular'], why: 'तद् takes the gender of its noun, and बालिका is feminine.' },
+  ],
+  'pronoun-declensions': [
+    { prompt: 'Which form means "my"?', options: ['मया', 'मम', 'माम्'], answer: 'मम', noun: ['asmad', 'shashthi', 'singular'], why: 'षष्ठी (the genitive) shows possession.' },
+    { prompt: 'Which form means "to him" or "for him"?', options: ['तस्मै', 'तस्मात्', 'तस्मिन्'], answer: 'तस्मै', noun: ['tad-m', 'chaturthi', 'singular'], why: 'The pronoun dative ends in -स्मै, unlike the noun ++बालकाय++.' },
+    { prompt: 'Which case do pronouns not have?', options: ['Genitive', 'Locative', 'Vocative'], answer: 'Vocative', why: 'Pronouns have seven cases, with no सम्बोधनम्.' },
+  ],
+  gender: [
+    { prompt: 'What is the gender of दाराः, "wife"?', options: ['Feminine', 'Neuter', 'Masculine'], answer: 'Masculine', why: 'Grammatical gender belongs to the word, not to the person it names.' },
+    { prompt: '______ फलम्, "that fruit"', options: ['तत्', 'सः', 'सा'], answer: 'तत्', noun: ['tad-n', 'prathama', 'singular'], why: 'फलम् is neuter, so तद् is neuter too.' },
+    { prompt: 'Does a लट् verb change with the gender of its subject?', options: ['Yes', 'No', 'Only in the plural'], answer: 'No', why: 'It shows only person and number.' },
+  ],
+  number: [
+    { prompt: 'From how many does बहुवचनम् begin?', options: ['Two', 'Three', 'Four'], answer: 'Three', why: 'Exactly two is always द्विवचनम्.' },
+    { prompt: 'रामः सीता च ______ (गम्)', options: ['गच्छतः', 'गच्छति', 'गच्छन्ति'], answer: 'गच्छतः', verb: ['गम्', 'prathama', 'dual', 'lat'], why: 'Two singular subjects joined by च make a dual.' },
+    { prompt: 'What is the dual of अहम्?', options: ['वयम्', 'युवाम्', 'आवाम्'], answer: 'आवाम्', noun: ['asmad', 'prathama', 'dual'], why: 'अहम् is "I", आवाम् "we two", वयम् "we".' },
+  ],
+  person: [
+    { prompt: 'Which person in English is उत्तमपुरुषः?', options: ['First person', 'Second person', 'Third person'], answer: 'First person', why: 'उत्तमपुरुषः is "I" and "we".' },
+    { prompt: 'भवान् ______ (पठ्), "you read, sir"', options: ['पठसि', 'पठामि', 'पठति'], answer: 'पठति', verb: ['पठ्', 'prathama', 'singular', 'lat'], why: 'भवान् means "you" but takes a प्रथमपुरुष verb.' },
+    { prompt: 'त्वम् अहम् च ______ (गम्)', options: ['गच्छथः', 'गच्छावः', 'गच्छतः'], answer: 'गच्छावः', verb: ['गम्', 'uttama', 'dual', 'lat'], why: 'If one of the subjects is "I", the verb is उत्तमपुरुषः.' },
+  ],
+}

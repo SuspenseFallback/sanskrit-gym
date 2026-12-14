@@ -1,6 +1,7 @@
 import { numberKeys, numbers } from '../../data/grammar.js'
 import { cases, nounDeclensions, pronounDeclensions } from '../../data/nouns/declensions.js'
 import { toItransPreview } from '../../utils/answerChecker.js'
+import ItransText from './ItransText.jsx'
 import RichText from './RichText.jsx'
 
 const allDeclensions = new Map([...nounDeclensions, ...pronounDeclensions].map((entry) => [entry.id, entry]))
@@ -29,7 +30,7 @@ function DeclensionTable({ entry, onlyCases }) {
               {entry.forms[caseInfo.key].map((form, index) => (
                 <td key={`${caseInfo.key}-${index}`}>
                   <span className="declension-form" lang="sa">{caseInfo.key === 'sambodhana' ? `हे ${form}` : form}</span>
-                  <span className="conjugation-itrans">{toItransPreview(form)}</span>
+                  <span className="conjugation-itrans"><ItransText text={toItransPreview(form)} /></span>
                   {entry.shortForms?.[caseInfo.key] && (
                     <span className="declension-short">short: <span lang="sa">{entry.shortForms[caseInfo.key][index]}</span></span>
                   )}
