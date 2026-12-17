@@ -35,7 +35,7 @@ export default {
             ['नपुंसकलिङ्गम्', 'neuter', '++फलम्++ — fruit'],
           ],
         },
-        { type: 'text', text: 'More in [Lesson 11 (gender)](lesson:gender).' },
+        { type: 'text', text: 'More in [Lesson 14 (gender)](lesson:gender).' },
       ],
     },
     {
@@ -52,7 +52,7 @@ export default {
             ['बहुवचनम्', 'three or more', '++बालकाः++ — boys'],
           ],
         },
-        { type: 'text', text: 'More in [Lesson 12 (number)](lesson:number).' },
+        { type: 'text', text: 'More in [Lesson 15 (number)](lesson:number).' },
       ],
     },
     {
@@ -88,7 +88,7 @@ export default {
             ['अकारान्त नपुंसकलिङ्गम्', 'फल', 'पुस्तक, गृह, जल, पुष्प, वन, पत्र'],
           ],
         },
-        { type: 'text', text: 'These three types cover every noun in practice. Their nominative forms are in [Lesson 7](lesson:prathama-vibhakti), and all eight cases are in [Lesson 8](lesson:eight-cases).' },
+        { type: 'text', text: 'These three types cover every noun in practice, and each has its own lesson: [Lesson 9](lesson:akaranta-pumlinga) (masculine), [Lesson 10](lesson:akaranta-strilinga) (feminine) and [Lesson 11](lesson:akaranta-napumsakalinga) (neuter). Their nominative forms are in [Lesson 7](lesson:prathama-vibhakti), and all eight cases are in [Lesson 8](lesson:eight-cases).' },
       ],
     },
   ],

@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { exampleNounForms, nounDeclensions, pronounDeclensions } from '../data/nouns/declensions.js'
+import Sanscript from 'sanscript'
+import { natvaTrigger } from '../data/nouns/declensionRules.js'
+import { cases, exampleNounForms, nounDeclensions, pronounDeclensions } from '../data/nouns/declensions.js'
+import { nounClasses } from '../data/nouns/nounClasses.js'
+import { nounEndings } from '../data/nouns/nounEndings.js'
 import { nounSubjects, pronounSubjects } from '../data/nouns/subjects.js'
 import { lessons, lessonsById, notesSections } from '../data/notes/curriculum.js'
 import { verbLakaras } from '../data/verbs/lakaras.js'
@@ -54,10 +58,10 @@ function* lessonExamples(lesson) {
   }
 }
 
-test('the curriculum has 13 lessons in four sections, each with content', () => {
-  assert.equal(lessons.length, 13)
+test('the curriculum has 16 lessons in four sections, each with content', () => {
+  assert.equal(lessons.length, 16)
   assert.deepEqual(notesSections.map(({ id }) => id), ['verbs', 'nouns', 'pronouns', 'foundations'])
-  assert.equal(new Set(lessons.map(({ id }) => id)).size, 13)
+  assert.equal(new Set(lessons.map(({ id }) => id)).size, 16)
   for (const lesson of lessons) {
     assert.ok(notesSections.some(({ id }) => id === lesson.section), lesson.id)
     assert.ok(lesson.content.intro && lesson.content.summary.length >= 3, `${lesson.id} intro/summary`)
@@ -75,6 +79,9 @@ test('lesson links point to real lessons', () => {
     for (const text of lessonStrings(lesson)) {
       for (const part of parseRichText(text).filter(({ type }) => type === 'link')) {
         assert.ok(lessonsById.has(part.lessonId), `${lesson.id} links to missing lesson ${part.lessonId}`)
+        // "Lesson 11" in a link must be that lesson's current number.
+        const written = part.text.match(/Lesson (\d+)/u)?.[1]
+        if (written) assert.equal(Number(written), lessonsById.get(part.lessonId).number, `${lesson.id}: ${part.text}`)
       }
     }
   }
@@ -156,4 +163,87 @@ test('every tense that can be practised has a practice button in its lesson', ()
   for (const { notesLessonId, available } of verbLakaras) {
     if (available) assert.ok(lessonsById.get(notesLessonId).practice, notesLessonId)
   }
+})
+
+const joinEnding = (stem, ending) => {
+  // राम + एन → rām + ena, in IAST so that consonant and vowel simply join.
+  const base = Sanscript.t(stem, 'devanagari', 'iast').replace(/[aā]$/u, '')
+  return Sanscript.t(base + Sanscript.t(ending, 'devanagari', 'iast'), 'iast', 'devanagari')
+}
+
+test('the endings taught in the notes build every form of every noun in the class', () => {
+  const classes = nounClasses.filter(({ available }) => available)
+  assert.deepEqual(Object.keys(nounEndings).sort(), classes.map(({ id }) => id).sort())
+  for (const { id, nouns } of classes) {
+    for (const noun of nouns) {
+      for (const [caseKey, forms] of Object.entries(noun.forms)) {
+        forms.forEach((form, index) => {
+          const joined = joinEnding(noun.stem, nounEndings[id][caseKey][index])
+          // न् inside the ending becomes ण् when the stem requires it; a final न् never does.
+          const expected = natvaTrigger(noun.stem) ? noun.stem.slice(0, -1) + joined.slice(noun.stem.length - 1).replace(/न(?!्$)/u, 'ण') : joined
+          assert.equal(form, expected, `${noun.id} ${caseKey}`)
+        })
+      }
+    }
+  }
+})
+
+test('every noun class in practice has its own lesson, covering all its nouns', () => {
+  for (const { id, available, notes, nouns } of nounClasses) {
+    if (!available) continue
+    const lesson = lessonsById.get(notes.lessonId)
+    assert.ok(lesson.practice, id)
+    assert.ok(lesson.content.sections.some((section) => `section-${section.id}` === notes.hash), id)
+    const tables = lesson.content.sections.flatMap(({ blocks }) => blocks).find(({ type }) => type === 'declensions')
+    assert.deepEqual(tables.ids, nouns.map((noun) => noun.id))
+    // The न → ण table lists exactly the nouns that change, with the right cause.
+    const natva = lesson.content.sections.find((section) => section.id === 'natva').blocks.find(({ type }) => type === 'table')
+    assert.deepEqual(natva.rows.map(([stem, cause]) => [stem, cause]).sort(), nouns.map(({ stem }) => [stem, natvaTrigger(stem) ?? 'none']).sort())
+  }
+})
+
+test('"Forms that repeat" lists every repeated form of the model noun, in every place it is used', () => {
+  const numberNames = ['singular', 'dual', 'plural']
+  const places = (text) => text.replace('; also ', ' | ').split(' | ').flatMap((part) => {
+    const number = numberNames.find((name) => part.includes(name))
+    return cases.filter(({ label }) => part.includes(label)).map(({ key }) => `${key} ${number}`)
+  }).sort()
+  for (const { available, notes, nouns: [model] } of nounClasses) {
+    if (!available) continue
+    const cells = new Map()
+    for (const [caseKey, forms] of Object.entries(model.forms)) {
+      forms.forEach((form, index) => cells.set(form, [...(cells.get(form) ?? []), `${caseKey} ${numberNames[index]}`]))
+    }
+    const repeated = new Map([...cells].filter(([, used]) => used.length > 1).map(([form, used]) => [form, used.sort()]))
+    const table = lessonsById.get(notes.lessonId).content.sections.find(({ id }) => id === 'shared').blocks.find(({ type }) => type === 'table')
+    assert.deepEqual(new Map(table.rows.map(([form, where]) => [markedForms(form)[0].form, places(where)])), repeated, model.stem)
+  }
+})
+
+test('worked declensions give the form their prompt asks for, and wrong examples contain a wrong form', () => {
+  const nouns = nounClasses.flatMap((nounClass) => nounClass.nouns)
+  let worked = 0
+  for (const lesson of lessons) {
+    for (const example of lessonExamples(lesson)) {
+      const asked = example.prompt?.match(/^(\S+) — (\S+), (\S+)$/u)
+      if (asked) {
+        const noun = nouns.find(({ stem }) => stem === asked[1])
+        const caseKey = cases.find(({ label }) => label === asked[2]).key
+        const index = ['एकवचनम्', 'द्विवचनम्', 'बहुवचनम्'].indexOf(asked[3])
+        assert.equal(markedForms(example.sa)[0].form, noun.forms[caseKey][index], example.prompt)
+        worked += 1
+      }
+      if (example.wrongSa) assert.notEqual(example.wrongSa, resolveExample(example).sanskrit.replace('।', ''), example.wrongSa)
+    }
+  }
+  assert.equal(worked, 9)
+})
+
+test('neuter nouns differ from masculine ones exactly where the lesson says', () => {
+  const rows = lessonsById.get('akaranta-napumsakalinga').content.sections.find(({ id }) => id === 'compare').blocks.find(({ type }) => type === 'table').rows
+  const [balaka, phala] = ['balaka', 'phala'].map((id) => nounDeclensions.find((noun) => noun.id === id))
+  const differing = cases.flatMap(({ key, label }) => ['singular', 'dual', 'plural']
+    .map((number, index) => [`${label} ${number}`, balaka.forms[key][index], phala.forms[key][index]])
+    .filter(([, masculine, neuter]) => masculine.slice('बालक'.length) !== neuter.slice('फल'.length)))
+  assert.deepEqual(rows.map(([place, ...forms]) => [place, ...forms.map((form) => markedForms(form)[0].form)]), differing)
 })

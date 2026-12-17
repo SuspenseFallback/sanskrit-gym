@@ -1,4 +1,4 @@
-// Lesson 12 — वचनम् (grammatical number).
+// Lesson 15 — वचनम् (grammatical number).
 import { agreementExamples, commonMistakes, dualPronounExamples, numberExamples } from '../latLakaraNotes.js'
 
 export default {

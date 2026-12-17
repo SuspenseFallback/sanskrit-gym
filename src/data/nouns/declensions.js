@@ -128,6 +128,7 @@ export const exampleNounForms = [
   { form: 'जलम्', stem: 'जल', model: 'phala', case: 'dvitiya', number: 'singular' },
   { form: 'राम', stem: 'राम', model: 'balaka', case: 'sambodhana', number: 'singular' },
   { form: 'लक्ष्मणः', stem: 'लक्ष्मण', model: 'balaka', case: 'prathama', number: 'singular' },
+  { form: 'अर्जुनेन', stem: 'अर्जुन', model: 'balaka', case: 'tritiya', number: 'singular' },
   { form: 'ह्यः', indeclinable: true, meaning: 'yesterday' },
   { form: 'श्वः', indeclinable: true, meaning: 'tomorrow' },
   { form: 'प्रतिदिनम्', indeclinable: true, meaning: 'every day' },

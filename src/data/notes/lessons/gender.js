@@ -1,4 +1,4 @@
-// Lesson 11 — लिङ्गम् (grammatical gender).
+// Lesson 14 — लिङ्गम् (grammatical gender).
 import { sameVerbAcrossGenders } from '../latLakaraNotes.js'
 
 export default {

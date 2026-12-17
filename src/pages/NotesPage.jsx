@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { lessons, lessonsById, notesSections } from '../data/notes/curriculum.js'
+import { getNounSession, nounClasses } from '../data/nouns/nounClasses.js'
 import { verbLakaras } from '../data/verbs/lakaras.js'
 import useReadLessons from '../hooks/useReadLessons.js'
 import LessonPage from '../components/notes/LessonPage.jsx'
@@ -16,7 +17,7 @@ function NotesOverview({ readLessons, onOpenLesson, missingLessonId }) {
       <header className="lesson-header">
         <div className="eyebrow"><span className="eyebrow-line" /> NOTES · <span lang="sa">व्याकरणम्</span></div>
         <h1 className="notes-overview-title">Sanskrit grammar notes</h1>
-        <p className="lesson-intro">A short textbook to read alongside practice: thirteen lessons on verbs, nouns, pronouns and the grammar that connects them. Each lesson has explanations, tables, examples and a summary.</p>
+        <p className="lesson-intro">A short textbook to read alongside practice: {lessons.length} lessons on verbs, nouns, pronouns and the grammar that connects them. Each lesson has explanations, tables, examples and a summary.</p>
         {missingLessonId && <p className="notes-missing" role="status">There is no lesson called "{missingLessonId}". Choose one below.</p>}
         <button type="button" className="button-primary" onClick={() => onOpenLesson(nextLesson.id)}>
           {action} lesson {nextLesson.number}: <span lang="sa">{nextLesson.sanskrit}</span> <span aria-hidden="true">→</span>
@@ -57,11 +58,22 @@ export default function NotesPage({ lessonId, focusVerbId, onNavigate, session }
 
   const openLesson = (id) => onNavigate('notes', { lessonId: id })
   const practiceLakara = session?.page === 'practice' ? session.id : null
-  // A tense lesson practises its own tense; other lessons open the noun or tense picker.
+  const practiceNounClass = session?.page === 'noun-practice' ? getNounSession(session.id).nounClass : null
+  // A tense or declension lesson practises its own forms; other lessons open the noun or tense picker.
   const lessonLakara = verbLakaras.find((lakara) => lakara.available && lakara.notesLessonId === lesson?.id)
+  const lessonNounClass = nounClasses.find((nounClass) => nounClass.available && nounClass.notes.lessonId === lesson?.id)
   const isNounLesson = lesson?.section === 'nouns'
-  const practiseLesson = () => (lessonLakara ? onNavigate('practice', { lakara: lessonLakara.id }) : onNavigate(isNounLesson ? 'nouns' : 'verbs'))
-  const practiseLabel = lessonLakara ? `Practise the ${lessonLakara.english.toLowerCase()}` : isNounLesson ? 'Practise noun forms' : 'Practise verb forms'
+  // This lesson's forms are already being practised, so its button returns to that session.
+  const isPractisingLesson = Boolean((lessonLakara && lessonLakara.id === practiceLakara) || (lessonNounClass && lessonNounClass === practiceNounClass))
+  const practiseLesson = () => {
+    if (isPractisingLesson) backToPractice()
+    else if (lessonLakara) onNavigate('practice', { lakara: lessonLakara.id })
+    else if (lessonNounClass) onNavigate('noun-practice', { nounSession: lessonNounClass.id })
+    else onNavigate(isNounLesson ? 'nouns' : 'verbs')
+  }
+  const practiseLabel = lessonLakara ? `Practise the ${lessonLakara.english.toLowerCase()}`
+    : lessonNounClass ? 'Practise these nouns'
+      : isNounLesson ? 'Practise noun forms' : 'Practise verb forms'
   // The sidebar button returns to a session in progress; without one it matches the lesson.
   const backToPractice = () => onNavigate(session.page, session.page === 'practice' ? { lakara: session.id } : { nounSession: session.id })
 
@@ -84,7 +96,7 @@ export default function NotesPage({ lessonId, focusVerbId, onNavigate, session }
           />
           <div className="notes-content">
             {lesson
-              ? <LessonPage key={`${lesson.id}:${focusVerbId ?? ''}`} lesson={lesson} focusVerbId={focusVerbId} onOpenLesson={openLesson} practiceLabel={lessonLakara && lessonLakara.id === practiceLakara ? 'Back to practice' : practiseLabel} onPractice={practiseLesson} isRead={readLessons.has(lesson.id)} onToggleRead={() => toggleRead(lesson.id)} />
+              ? <LessonPage key={`${lesson.id}:${focusVerbId ?? ''}`} lesson={lesson} focusVerbId={focusVerbId} onOpenLesson={openLesson} practiceLabel={isPractisingLesson ? 'Back to practice' : practiseLabel} onPractice={practiseLesson} isRead={readLessons.has(lesson.id)} onToggleRead={() => toggleRead(lesson.id)} />
               : <NotesOverview readLessons={readLessons} onOpenLesson={openLesson} missingLessonId={lessonId} />}
           </div>
         </div>

@@ -45,7 +45,7 @@ export default function NounPractice({ sessionId, onNavigate }) {
       renderChip={() => <span className="tense-chip"><span lang="sa">{nounClass.short}</span> {nounClass.genderEnglish.toUpperCase()}</span>}
       renderPrompt={(question, input) => <NounPrompt question={question} input={input} />}
       inputHint={() => nounClass.inputHint}
-      notesLink={() => ({ target: notes, label: 'declension tables' })}
+      notesLink={() => ({ target: notes, label: <span lang="sa">{nounClass.label}</span> })}
       onNavigate={onNavigate}
     />
   )

@@ -46,6 +46,21 @@ export const quickChecks = {
     { prompt: 'रामः ______ गच्छति, "Rama goes to the forest"', options: ['वनम्', 'वनस्य', 'वनात्'], answer: 'वनम्', why: 'The place someone goes to is in द्वितीया.' },
     { prompt: 'पत्रम् ______ पतति, "A leaf falls from the tree"', options: ['वृक्षम्', 'वृक्षात्', 'वृक्षस्य'], answer: 'वृक्षात्', why: 'पञ्चमी (the ablative) means "from".' },
   ],
+  'akaranta-pumlinga': [
+    { prompt: 'राम — तृतीया, एकवचनम्', options: ['रामेन', 'रामेण', 'रामया'], answer: 'रामेण', noun: ['rama', 'tritiya', 'singular'], why: 'The ending is -एन, and the र् in राम turns न् into ण्.' },
+    { prompt: 'गज — षष्ठी, बहुवचनम्', options: ['गजानाम्', 'गजाणाम्', 'गजान्'], answer: 'गजानाम्', noun: ['gaja', 'shashthi', 'plural'], why: 'गज has no र्, ऋ or ष्, so न् stays as it is.' },
+    { prompt: 'Which cases share the dual रामाभ्याम्?', options: ['षष्ठी and सप्तमी', 'प्रथमा and द्वितीया', 'तृतीया, चतुर्थी and पञ्चमी'], answer: 'तृतीया, चतुर्थी and पञ्चमी', why: 'The other two dual forms are ++रामौ++ and ++रामयोः++.' },
+  ],
+  'akaranta-strilinga': [
+    { prompt: 'रमा — द्वितीया, एकवचनम्', options: ['रमाम्', 'रमम्', 'रमाः'], answer: 'रमाम्', noun: ['ramaa', 'dvitiya', 'singular'], why: 'The आ stays long before म्.' },
+    { prompt: 'माला — तृतीया, एकवचनम्', options: ['मालेन', 'मालाया', 'मालया'], answer: 'मालया', noun: ['mala', 'tritiya', 'singular'], why: 'The ending is -अया, with a short अ. -एन is for masculine and neuter nouns.' },
+    { prompt: 'How do you call out to a girl (बालिका)?', options: ['हे बालिका', 'हे बालिके', 'हे बालिकाः'], answer: 'हे बालिके', why: 'सम्बोधनम् singular of a feminine आ-noun ends in -ए: ++बालिके++.' },
+  ],
+  'akaranta-napumsakalinga': [
+    { prompt: 'पुष्प — द्वितीया, बहुवचनम्', options: ['पुष्पान्', 'पुष्पानि', 'पुष्पाणि'], answer: 'पुष्पाणि', noun: ['pushpa', 'dvitiya', 'plural'], why: 'द्वितीया is the same as प्रथमा in the neuter, and ष् turns न् into ण्.' },
+    { prompt: 'फल — पञ्चमी, एकवचनम्', options: ['फलात्', 'फलस्य', 'फलाय'], answer: 'फलात्', noun: ['phala', 'panchami', 'singular'], why: 'From तृतीया to सप्तमी the endings are the masculine ones, as in ++रामात्++.' },
+    { prompt: 'Which of these can फले be?', options: ['प्रथमा plural', 'सप्तमी singular', 'तृतीया singular'], answer: 'सप्तमी singular', why: '++फले++ is सप्तमी singular, and also the dual of प्रथमा, द्वितीया and सम्बोधनम्.' },
+  ],
   'personal-pronouns': [
     { prompt: 'Which pronoun means "you two"?', options: ['यूयम्', 'त्वम्', 'युवाम्'], answer: 'युवाम्', noun: ['yushmad', 'prathama', 'dual'], why: 'त्वम् is one, युवाम् exactly two, यूयम् three or more.' },
     { prompt: 'Who reads in ते पठन्ति?', options: ['Three or more people', 'Two girls', 'You'], answer: 'Three or more people', why: 'The verb is plural, so ते is the masculine plural "they".' },
