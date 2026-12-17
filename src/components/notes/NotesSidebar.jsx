@@ -1,12 +1,23 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { lessons, lessonsById, notesSections } from '../../data/notes/curriculum.js'
 
 // The lesson list shown beside every Notes page. On narrow screens it collapses behind a
 // button that names the current lesson.
 export default function NotesSidebar({ currentLessonId, readLessons, onOpenLesson, onOpenOverview, practiceLabel, hasPracticeSession, onPractice }) {
   const [isOpen, setIsOpen] = useState(false)
+  const panelRef = useRef(null)
   const current = currentLessonId ? lessonsById.get(currentLessonId) : null
   const readCount = lessons.filter(({ id }) => readLessons.has(id)).length
+
+  // Keep the current lesson visible in the list, which scrolls separately from the page.
+  useEffect(() => {
+    const panel = panelRef.current
+    const link = panel.querySelector('.notes-nav-link.is-active')
+    if (!link) return
+    const top = link.getBoundingClientRect().top - panel.getBoundingClientRect().top + panel.scrollTop
+    const isVisible = top >= panel.scrollTop && top + link.offsetHeight <= panel.scrollTop + panel.clientHeight
+    if (!isVisible) panel.scrollTop = top - (panel.clientHeight - link.offsetHeight) / 2
+  }, [currentLessonId, isOpen])
 
   function open(lessonId) {
     setIsOpen(false)
@@ -29,7 +40,7 @@ export default function NotesSidebar({ currentLessonId, readLessons, onOpenLesso
         <span className="notes-sidebar-toggle-icon" aria-hidden="true">{isOpen ? '−' : '+'}</span>
       </button>
 
-      <div className="notes-sidebar-panel" id="notes-lesson-list">
+      <div className="notes-sidebar-panel" ref={panelRef} id="notes-lesson-list">
         <button type="button" className={`notes-overview-link ${current ? '' : 'is-active'}`} aria-current={current ? undefined : 'page'} onClick={() => { setIsOpen(false); onOpenOverview() }}>
           Notes overview
         </button>
