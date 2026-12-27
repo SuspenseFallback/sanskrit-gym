@@ -1,8 +1,12 @@
+import { useState } from 'react'
+import LengthSelect from '../components/common/LengthSelect.jsx'
+import RecentSessions from '../components/exercises/RecentSessions.jsx'
+import { DEFAULT_LENGTH } from '../data/practiceLengths.js'
 import { mixedPractice, verbLakaras } from '../data/verbs/lakaras.js'
 
-function LakaraCard({ lakara, topline, className = '', inProgress, onStart }) {
+function LakaraCard({ lakara, topline, className = '', inProgress, onSelect }) {
   return (
-    <button type="button" className={`topic-card topic-available ${className}`} onClick={() => onStart(lakara.id)}>
+    <button type="button" className={`topic-card topic-available ${className}`} onClick={onSelect}>
       <span className="topic-topline">
         <span className="topic-number">{topline}</span>
         {inProgress && <span className="topic-status">In progress</span>}
@@ -23,7 +27,11 @@ function LakaraCard({ lakara, topline, className = '', inProgress, onStart }) {
 }
 
 // Choosing which लकार to practise. Tenses without practice data yet are listed as coming soon.
-export default function VerbFormsPage({ activeLakara, onNavigate }) {
+// `activeSession` is the verb session in progress, if any.
+export default function VerbFormsPage({ activeSession, records, currentId, onNavigate, onStart, onContinue }) {
+  const [length, setLength] = useState(activeSession?.length ?? DEFAULT_LENGTH)
+  const isInProgress = (id) => activeSession?.id === id && activeSession?.length === length
+  const select = (id) => (isInProgress(id) ? onContinue() : onStart('practice', id, length))
   const available = verbLakaras.filter((lakara) => lakara.available)
   const upcoming = verbLakaras.filter((lakara) => !lakara.available)
 
@@ -37,7 +45,8 @@ export default function VerbFormsPage({ activeLakara, onNavigate }) {
       <div className="page-intro">
         <div className="eyebrow"><span className="eyebrow-line" /> धातुरूपाणि · VERB FORMS</div>
         <h1>Which tense<br /><em>would you like to practise?</em></h1>
-        <p>Each session has ten questions across every person and number.</p>
+        <p>Questions range across every person and number.</p>
+        <LengthSelect value={length} onChange={setLength} />
       </div>
       <div className="topic-grid lakara-grid">
         {available.map((lakara, index) => (
@@ -45,18 +54,19 @@ export default function VerbFormsPage({ activeLakara, onNavigate }) {
             key={lakara.id}
             lakara={lakara}
             topline={`TENSE ${String(index + 1).padStart(2, '0')}`}
-            inProgress={activeLakara === lakara.id}
-            onStart={(id) => onNavigate('practice', { lakara: id })}
+            inProgress={isInProgress(lakara.id)}
+            onSelect={() => select(lakara.id)}
           />
         ))}
         <LakaraCard
           lakara={mixedPractice}
           topline="ALL TENSES"
           className="mixed-card"
-          inProgress={activeLakara === mixedPractice.id}
-          onStart={(id) => onNavigate('practice', { lakara: id })}
+          inProgress={isInProgress(mixedPractice.id)}
+          onSelect={() => select(mixedPractice.id)}
         />
       </div>
+      <RecentSessions page="practice" records={records} currentId={currentId} onNavigate={onNavigate} onStart={onStart} onContinue={onContinue} />
       {upcoming.length > 0 && (
         <div className="lakara-upcoming" aria-label="Tenses coming later">
           <span className="lakara-upcoming-label">Coming later</span>

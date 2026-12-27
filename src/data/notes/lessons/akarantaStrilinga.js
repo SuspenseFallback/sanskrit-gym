@@ -1,4 +1,4 @@
-// Lesson 10 — आकारान्त स्त्रीलिङ्गम् (feminine nouns in आ, like रमा).
+// आकारान्त स्त्रीलिङ्गम् (feminine nouns in आ, like रमा).
 import { aaFeminineNouns } from '../../nouns/aaFeminine.js'
 import { endingsNote, endingsTable } from '../nounLessonBlocks.js'
 
@@ -104,7 +104,7 @@ export default {
       id: 'natva',
       title: 'When न becomes ण',
       blocks: [
-        { type: 'text', text: 'Only one feminine ending has a न that can change: -आनाम् in षष्ठी plural. An earlier र्, ऋ or ष् turns it into ण, as explained in [Lesson 9](lesson:akaranta-pumlinga).' },
+        { type: 'text', text: 'Only one feminine ending has a न that can change: -आनाम् in षष्ठी plural. An earlier र्, ऋ or ष् turns it into ण, as explained in [Lesson 12](lesson:akaranta-pumlinga).' },
         {
           type: 'table',
           head: ['Noun', 'Cause', 'षष्ठी plural'],

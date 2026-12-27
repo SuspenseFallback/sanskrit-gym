@@ -1,8 +1,8 @@
-import { getNounSession } from '../../data/nouns/nounClasses.js'
+import { getNounSession, nounClassOf, nounSessionLabel, nounSessionTitle } from '../../data/nouns/nounClasses.js'
 import { createNounQuestions } from '../../utils/nounQuestionGenerator.js'
 import PracticeSession from './PracticeSession.jsx'
 
-const picker = { page: 'nouns', title: 'Noun forms', change: 'Change noun', chooseAnother: 'Choose another noun' }
+const picker = { page: 'nouns', title: 'Noun forms', change: 'Change nouns', chooseAnother: 'Choose other nouns' }
 
 // The word, case and number are all the information the answer depends on, so all three are
 // always shown, each under its own label.
@@ -16,7 +16,7 @@ function NounPrompt({ question, input }) {
         </div>
         <div>
           <dt lang="sa">विभक्तिः</dt>
-          <dd><span className="noun-prompt-value" lang="sa">{question.caseLabel}</span><small>{question.caseEnglish}</small></dd>
+          <dd><span className="noun-prompt-value" lang="sa">{question.caseLabel}</span>{question.caseOrdinal && <small className="noun-prompt-ordinal">{question.caseOrdinal} case</small>}<small>{question.caseEnglish}</small></dd>
         </div>
         <div>
           <dt lang="sa">वचनम्</dt>
@@ -28,25 +28,26 @@ function NounPrompt({ question, input }) {
   )
 }
 
-// A ten-question declension session for one noun, or for every noun of its class
-// (see src/data/nouns/nounClasses.js).
-export default function NounPractice({ sessionId, onNavigate }) {
-  const { nounClass, noun } = getNounSession(sessionId)
-  const { notes } = nounClass
+// A declension session for any mix of nouns (see src/data/nouns/nounClasses.js). When several
+// classes are combined, the chip, typing hint and notes link follow the class of each question.
+export default function NounPractice({ sessionId, ...sessionProps }) {
+  const session = getNounSession(sessionId)
+  const label = nounSessionLabel(session)
+  const classOf = (question) => nounClassOf(question.nounId)
 
   return (
     <PracticeSession
-      createQuestions={() => createNounQuestions(sessionId)}
-      label={noun ? `${nounClass.label} · ${noun.stem}` : nounClass.label}
-      eyebrow={`शब्दरूपाणि · ${nounClass.label}`}
-      title={nounClass.english}
+      createQuestions={(count, asked) => createNounQuestions(sessionId, count, Math.random, asked)}
+      label={label}
+      eyebrow={`शब्दरूपाणि · ${label}`}
+      title={nounSessionTitle(session)}
       picker={picker}
       describe={(question) => <>Give the form of <span lang="sa">{question.stem}</span> in this case and number.</>}
-      renderChip={() => <span className="tense-chip"><span lang="sa">{nounClass.short}</span> {nounClass.genderEnglish.toUpperCase()}</span>}
+      renderChip={(question) => <span className="tense-chip"><span lang="sa">{classOf(question).short}</span> {classOf(question).genderEnglish.toUpperCase()}</span>}
       renderPrompt={(question, input) => <NounPrompt question={question} input={input} />}
-      inputHint={() => nounClass.inputHint}
-      notesLink={() => ({ target: notes, label: <span lang="sa">{nounClass.label}</span> })}
-      onNavigate={onNavigate}
+      inputHint={(question) => classOf(question).inputHint}
+      notesLink={(question) => ({ target: classOf(question).notes, label: <span lang="sa">{classOf(question).label}</span> })}
+      {...sessionProps}
     />
   )
 }

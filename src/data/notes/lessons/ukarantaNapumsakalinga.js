@@ -1,4 +1,4 @@
-// Lesson 16 — उकारान्त नपुंसकलिङ्गम् (neuter nouns in उ, like मधु).
+// उकारान्त नपुंसकलिङ्गम् (neuter nouns in उ, like मधु).
 import { uNeuterNouns } from '../../nouns/uNeuter.js'
 import { endingsNote, endingsTable } from '../nounLessonBlocks.js'
 
@@ -106,7 +106,7 @@ export default {
       id: 'natva',
       title: 'When न becomes ण',
       blocks: [
-        { type: 'text', text: 'Most endings here have a न, so the change is common in this type. The rule is explained in [Lesson 9](lesson:akaranta-pumlinga).' },
+        { type: 'text', text: 'Most endings here have a न, so the change is common in this type. The rule is explained in [Lesson 12](lesson:akaranta-pumlinga).' },
         {
           type: 'table',
           head: ['Noun', 'Cause', 'प्रथमा dual', 'प्रथमा plural', 'चतुर्थी singular'],

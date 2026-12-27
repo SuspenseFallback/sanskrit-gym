@@ -11,14 +11,15 @@ import { uNeuterNouns } from './uNeuter.js'
 // Each row is [एकवचनम्, द्विवचनम्, बहुवचनम्]. Nouns used in the notes follow one of these models.
 // Where a noun has two equally correct forms (मत्यै / मतये), the second is in `alternativeForms`.
 
+// सम्बोधनम् has no number: it is traditionally treated as a use of प्रथमा, not as an eighth विभक्तिः.
 export const cases = [
-  { key: 'prathama', label: 'प्रथमा', english: 'Nominative', role: 'the subject' },
-  { key: 'dvitiya', label: 'द्वितीया', english: 'Accusative', role: 'the object; "to" a place' },
-  { key: 'tritiya', label: 'तृतीया', english: 'Instrumental', role: '"with" / "by means of"' },
-  { key: 'chaturthi', label: 'चतुर्थी', english: 'Dative', role: '"to" / "for" someone or something' },
-  { key: 'panchami', label: 'पञ्चमी', english: 'Ablative', role: '"from"' },
-  { key: 'shashthi', label: 'षष्ठी', english: 'Genitive', role: '"of" / possession' },
-  { key: 'saptami', label: 'सप्तमी', english: 'Locative', role: '"in" / "on" / "at"' },
+  { key: 'prathama', label: 'प्रथमा', ordinal: '1st', english: 'Nominative', role: 'the subject' },
+  { key: 'dvitiya', label: 'द्वितीया', ordinal: '2nd', english: 'Accusative', role: 'the object; "to" a place' },
+  { key: 'tritiya', label: 'तृतीया', ordinal: '3rd', english: 'Instrumental', role: '"with" / "by means of"' },
+  { key: 'chaturthi', label: 'चतुर्थी', ordinal: '4th', english: 'Dative', role: '"to" / "for" someone or something' },
+  { key: 'panchami', label: 'पञ्चमी', ordinal: '5th', english: 'Ablative', role: '"from"' },
+  { key: 'shashthi', label: 'षष्ठी', ordinal: '6th', english: 'Genitive', role: '"of" / possession' },
+  { key: 'saptami', label: 'सप्तमी', ordinal: '7th', english: 'Locative', role: '"in" / "on" / "at"' },
   { key: 'sambodhana', label: 'सम्बोधनम्', english: 'Vocative', role: 'addressing someone' },
 ]
 

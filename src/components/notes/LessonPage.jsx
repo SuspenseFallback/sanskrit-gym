@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { lessonNeighbours, lessons, sectionOf } from '../../data/notes/curriculum.js'
+import { lessons, lessonsById, sectionOf } from '../../data/notes/curriculum.js'
+import { pathStepsById, stepsAfter } from '../../data/notes/learningPath.js'
 import { quickChecks } from '../../data/notes/quickChecks.js'
 import LessonBlocks from './LessonBlocks.jsx'
 import QuickCheck from './QuickCheck.jsx'
@@ -9,17 +10,25 @@ function sectionAnchor(sectionId) {
   return `section-${sectionId}`
 }
 
-function LessonNavButton({ lesson, direction, onOpenLesson }) {
-  if (!lesson) return <span className="lesson-nav-spacer" />
+// Links to the lessons before or after this one on the learning path.
+function PathLinks({ title, lessonIds, onOpenLesson }) {
+  if (!lessonIds.length) return null
   return (
-    <a
-      href={`/notes/${lesson.id}`}
-      className={`lesson-nav-button is-${direction}`}
-      onClick={(event) => { event.preventDefault(); onOpenLesson(lesson.id) }}
-    >
-      <span className="lesson-nav-direction">{direction === 'previous' ? '← Previous' : 'Next →'}</span>
-      <span className="lesson-nav-title"><span lang="sa">{lesson.sanskrit}</span> · {lesson.title}</span>
-    </a>
+    <div className="lesson-path-links">
+      <h2>{title}</h2>
+      <ul>
+        {lessonIds.map((id) => {
+          const lesson = lessonsById.get(id)
+          return (
+            <li key={id}>
+              <a href={`/notes/${id}`} className="lesson-nav-button" onClick={(event) => { event.preventDefault(); onOpenLesson(id) }}>
+                <span className="lesson-nav-title"><span lang="sa">{lesson.sanskrit}</span> · {lesson.title}</span>
+              </a>
+            </li>
+          )
+        })}
+      </ul>
+    </div>
   )
 }
 
@@ -45,10 +54,10 @@ function BackToContents({ contentsRef }) {
 }
 
 // Renders any lesson from the curriculum data with the same structure: header, contents,
-// sections, summary, quick check, and previous/next links.
-export default function LessonPage({ lesson, focusVerbId, onOpenLesson, practiceLabel, onPractice, isRead, onToggleRead }) {
+// sections, summary, quick check, and where to go next on the learning path.
+export default function LessonPage({ lesson, focusVerbId, onOpenLesson, onOpenPath, practiceLabel, onPractice, isRead, onToggleRead }) {
   const section = sectionOf(lesson)
-  const { previous, next } = lessonNeighbours(lesson.id)
+  const nextIds = stepsAfter(lesson.id).map(({ id }) => id)
   const { content } = lesson
   const contentsRef = useRef(null)
 
@@ -101,9 +110,11 @@ export default function LessonPage({ lesson, focusVerbId, onOpenLesson, practice
         )}
       </div>
 
-      <nav className="lesson-nav" aria-label="Previous and next lessons">
-        <LessonNavButton lesson={previous} direction="previous" onOpenLesson={onOpenLesson} />
-        <LessonNavButton lesson={next} direction="next" onOpenLesson={onOpenLesson} />
+      <nav className="lesson-nav" aria-label="Where to go next">
+        <PathLinks title={nextIds.length > 1 ? 'Next, in any order' : 'Next'} lessonIds={nextIds} onOpenLesson={onOpenLesson} />
+        {!nextIds.length && <p className="lesson-path-end">This is the end of a branch. See the learning path for what else is ready to learn.</p>}
+        <PathLinks title="Builds on" lessonIds={pathStepsById.get(lesson.id).after} onOpenLesson={onOpenLesson} />
+        <button type="button" className="inline-link" onClick={onOpenPath}>See the whole learning path</button>
       </nav>
       <BackToContents contentsRef={contentsRef} />
     </article>

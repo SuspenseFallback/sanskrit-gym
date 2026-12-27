@@ -1,4 +1,4 @@
-// Lesson 9 — अकारान्त पुंलिङ्गम् (masculine nouns in अ, like राम).
+// अकारान्त पुंलिङ्गम् (masculine nouns in अ, like राम).
 import { aMasculineNouns } from '../../nouns/aMasculine.js'
 import { endingsNote, endingsTable } from '../nounLessonBlocks.js'
 

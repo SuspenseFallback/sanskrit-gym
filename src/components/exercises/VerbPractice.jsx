@@ -34,15 +34,15 @@ function VerbPrompt({ question, isMixed, input }) {
   )
 }
 
-// A ten-question session for one लकार, or for all of them mixed (see src/data/verbs/lakaras.js).
+// A session for one लकार, or for all of them mixed (see src/data/verbs/lakaras.js).
 // In a mixed session the tense changes from question to question.
-export default function VerbPractice({ lakaraId = 'lat', onNavigate }) {
+export default function VerbPractice({ lakaraId, ...sessionProps }) {
   const session = getPracticeSession(lakaraId)
   const isMixed = lakaraId === mixedPractice.id
 
   return (
     <PracticeSession
-      createQuestions={() => createSessionQuestions(lakaraId)}
+      createQuestions={(count, asked) => createSessionQuestions(lakaraId, count, Math.random, asked)}
       label={session.label}
       eyebrow={`${session.label} · ${session.pada}`}
       title={session.english}
@@ -60,7 +60,7 @@ export default function VerbPractice({ lakaraId = 'lat', onNavigate }) {
           label: <><span lang="sa">{question.dhatu}</span> in <span lang="sa">{lakara.short}</span></>,
         }
       }}
-      onNavigate={onNavigate}
+      {...sessionProps}
     />
   )
 }

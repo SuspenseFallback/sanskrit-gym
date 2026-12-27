@@ -1,52 +1,69 @@
 import { useState } from 'react'
-import { numbers, numberKeys } from '../data/grammar.js'
-import { cases } from '../data/nouns/declensions.js'
-import { getNounSession, nounClasses, nounGenders, nounSessionId } from '../data/nouns/nounClasses.js'
+import RecentSessions from '../components/exercises/RecentSessions.jsx'
+import StudyPlan from '../components/exercises/StudyPlan.jsx'
+import { DEFAULT_LENGTH } from '../data/practiceLengths.js'
+import { getNounSession, nounClasses, nounGenders, nounSelectionId } from '../data/nouns/nounClasses.js'
 
-// The sample question on a card: तृतीया, द्विवचनम्.
-const exampleCase = cases.find(({ key }) => key === 'tritiya')
-const exampleNumber = 'dual'
+const allNounIds = nounClasses.flatMap(({ nouns }) => nouns.map(({ id }) => id))
 
-// One noun class: choose a word (or all of them), then begin.
-function NounClassCard({ nounClass, activeSession, onStart }) {
-  const active = getNounSession(activeSession)
-  const [nounId, setNounId] = useState(active?.nounClass.id === nounClass.id ? active.noun?.id ?? null : nounClass.nouns[0].id)
-  const sessionId = nounSessionId(nounClass.id, nounId)
-  const inProgress = activeSession === sessionId
-  const exampleNoun = nounClass.nouns.find(({ id }) => id === nounId) ?? nounClass.nouns[0]
-  const choices = [...nounClass.nouns, { id: null, stem: 'सर्वे', meaning: 'all words, mixed' }]
+// One noun class: tick the whole type, or single words of it.
+function NounClassCard({ nounClass, chosen, onToggle }) {
+  const chosenCount = nounClass.nouns.filter(({ id }) => chosen.has(id)).length
+  const isWhole = chosenCount === nounClass.nouns.length
 
   return (
-    <article className="topic-card noun-class-card">
-      <span className="topic-topline">
-        <span className="topic-number">MODEL NOUN <span lang="sa">{nounClass.model}</span></span>
-        {inProgress && <span className="topic-status">In progress</span>}
-      </span>
-      <h3 className="topic-sanskrit" lang="sa">{nounClass.label}</h3>
-      <span className="topic-title">{nounClass.english}</span>
-      <span className="topic-description">{nounClass.description}</span>
+    <article className={`noun-class-card ${chosenCount ? 'has-choice' : ''}`}>
+      <div className="noun-class-top">
+        <h3>
+          <label className="noun-class-toggle">
+            <input
+              type="checkbox"
+              checked={isWhole}
+              ref={(input) => { if (input) input.indeterminate = chosenCount > 0 && !isWhole }}
+              onChange={() => onToggle(nounClass.nouns.map(({ id }) => id), !isWhole)}
+            />
+            <span className="noun-class-name" lang="sa">{nounClass.label}</span>
+            <span className="noun-class-iast" lang="sa-Latn">{nounClass.transliteration}</span>
+          </label>
+        </h3>
+        {chosenCount > 0 && <span className="noun-class-count">{chosenCount} of {nounClass.nouns.length}</span>}
+      </div>
       <fieldset className="noun-choices">
-        <legend>Choose a word</legend>
-        {choices.map((noun) => (
-          <label key={noun.id ?? 'all'} className="noun-choice">
-            <input type="radio" name={`noun-${nounClass.id}`} checked={nounId === noun.id} onChange={() => setNounId(noun.id)} />
+        <legend className="visually-hidden">Words of this type</legend>
+        {nounClass.nouns.map((noun) => (
+          <label key={noun.id} className="noun-choice">
+            <input type="checkbox" checked={chosen.has(noun.id)} onChange={() => onToggle([noun.id], !chosen.has(noun.id))} />
             <span className="noun-choice-stem" lang="sa">{noun.stem}</span>
             <span className="noun-choice-meaning">{noun.meaning}</span>
           </label>
         ))}
       </fieldset>
-      <span className="lakara-example">
-        <span lang="sa">{exampleNoun.stem} · {exampleCase.label} · {numbers[exampleNumber].label} → <strong>{exampleNoun.forms[exampleCase.key][numberKeys.indexOf(exampleNumber)]}</strong></span>
-      </span>
-      <button type="button" className="button-primary noun-start" onClick={() => onStart(sessionId)}>
-        {inProgress ? 'Continue session' : 'Start practice'} <span aria-hidden="true">→</span>
-      </button>
     </article>
   )
 }
 
-// Choosing which noun declension to practise, by gender and then by stem ending.
-export default function NounFormsPage({ activeSession, onNavigate }) {
+// Choosing which noun declensions to practise: any mix of types and single words. `activeSession`
+// is the noun session in progress, if any; its choices are ticked to begin with. Whether to include
+// सम्बोधनम् starts out as in the latest noun session.
+export default function NounFormsPage({ activeSession, records, currentId, onNavigate, onStart, onContinue }) {
+  const [chosen, setChosen] = useState(() => new Set(getNounSession(activeSession?.id)?.nouns.map(({ id }) => id)))
+  const [length, setLength] = useState(activeSession?.length ?? DEFAULT_LENGTH)
+  const [hasSambodhana, setHasSambodhana] = useState(() => {
+    const latestId = activeSession?.id ?? records.find(({ page }) => page === 'noun-practice')?.sessionId
+    return getNounSession(latestId)?.hasSambodhana ?? true
+  })
+  const selectionId = nounSelectionId(chosen, hasSambodhana)
+  const session = getNounSession(selectionId)
+  const isInProgress = selectionId !== null && selectionId === activeSession?.id && length === activeSession?.length
+
+  function toggle(nounIds, isChosen) {
+    setChosen((current) => {
+      const next = new Set(current)
+      nounIds.forEach((id) => (isChosen ? next.add(id) : next.delete(id)))
+      return next
+    })
+  }
+
   return (
     <main className="page-main section-wrap">
       <div className="breadcrumb">
@@ -57,28 +74,54 @@ export default function NounFormsPage({ activeSession, onNavigate }) {
       <div className="page-intro">
         <div className="eyebrow"><span className="eyebrow-line" /> <span lang="sa">शब्दरूपाणि</span> · NOUN DECLENSIONS</div>
         <h1>Which nouns<br /><em>would you like to practise?</em></h1>
-        <p>Each session has ten questions covering all eight cases and all three numbers.</p>
+        <p>Tick any mix of types and words, then check your session and start.</p>
       </div>
-      {nounGenders.map((gender) => {
-        const classes = nounClasses.filter((nounClass) => nounClass.gender === gender.key)
-        const upcoming = classes.filter(({ available }) => !available)
-        return (
-          <section className="noun-gender" key={gender.key} aria-labelledby={`gender-${gender.key}`}>
-            <h2 id={`gender-${gender.key}`}><span lang="sa">{gender.label}</span> {gender.english}</h2>
-            {classes.filter(({ available }) => available).map((nounClass) => (
-              <NounClassCard key={nounClass.id} nounClass={nounClass} activeSession={activeSession} onStart={(sessionId) => onNavigate('noun-practice', { nounSession: sessionId })} />
-            ))}
-            {upcoming.length > 0 && (
-              <div className="lakara-upcoming">
-                <span className="lakara-upcoming-label">Coming later</span>
-                <ul>
-                  {upcoming.map((nounClass) => <li key={nounClass.id}><span lang="sa">{nounClass.short} ({nounClass.model})</span></li>)}
-                </ul>
-              </div>
-            )}
-          </section>
-        )
-      })}
+      <div className="noun-picker">
+        <div className="noun-picker-list">
+          {nounGenders.map((gender) => {
+            const classes = nounClasses.filter((nounClass) => nounClass.gender === gender.key)
+            const upcoming = classes.filter(({ available }) => !available)
+            return (
+              <section className="noun-gender" key={gender.key} aria-labelledby={`gender-${gender.key}`}>
+                <h2 id={`gender-${gender.key}`}><span lang="sa">{gender.label}</span> <span>{gender.english}</span></h2>
+                {classes.filter(({ available }) => available).map((nounClass) => (
+                  <NounClassCard key={nounClass.id} nounClass={nounClass} chosen={chosen} onToggle={toggle} />
+                ))}
+                {upcoming.length > 0 && (
+                  <div className="lakara-upcoming">
+                    <span className="lakara-upcoming-label">Coming later</span>
+                    <ul>
+                      {upcoming.map((nounClass) => <li key={nounClass.id}><span lang="sa">{nounClass.short} ({nounClass.model})</span></li>)}
+                    </ul>
+                  </div>
+                )}
+              </section>
+            )
+          })}
+          {/* On narrow screens the session details come after the list, so this bar stays in view. */}
+          {session && (
+            <a className="study-plan-jump" href="#study-plan" onClick={(event) => { event.preventDefault(); document.getElementById('study-plan').scrollIntoView({ behavior: 'smooth' }) }}>
+              <span>{session.nouns.length} {session.nouns.length === 1 ? 'word' : 'words'} chosen</span>
+              <span>Your session <span aria-hidden="true">↓</span></span>
+            </a>
+          )}
+        </div>
+        <div className="noun-picker-side">
+          <StudyPlan
+            session={session}
+            length={length}
+            onLengthChange={setLength}
+            hasSambodhana={hasSambodhana}
+            onSambodhanaChange={setHasSambodhana}
+            isInProgress={isInProgress}
+            onStart={() => onStart('noun-practice', selectionId, length)}
+            onContinue={onContinue}
+            onSelectAll={() => setChosen(new Set(allNounIds))}
+            onClear={() => setChosen(new Set())}
+          />
+          <RecentSessions page="noun-practice" records={records} currentId={currentId} onNavigate={onNavigate} onStart={onStart} onContinue={onContinue} />
+        </div>
+      </div>
       <div className="selection-note">
         <span className="note-check">i</span>
         <span>New to the cases? <button className="inline-link" onClick={() => onNavigate('notes', { lessonId: 'eight-cases' })}>Read the notes first</button>.</span>

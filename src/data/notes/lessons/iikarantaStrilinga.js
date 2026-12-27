@@ -1,4 +1,4 @@
-// Lesson 14 — ईकारान्त स्त्रीलिङ्गम् (feminine nouns in ई, like नदी).
+// ईकारान्त स्त्रीलिङ्गम् (feminine nouns in ई, like नदी).
 import { iiFeminineNouns } from '../../nouns/iiFeminine.js'
 import { endingsNote, endingsTable } from '../nounLessonBlocks.js'
 
@@ -94,7 +94,7 @@ export default {
       id: 'natva',
       title: 'When न becomes ण',
       blocks: [
-        { type: 'text', text: 'Only षष्ठी plural, -ईनाम्, has a न that can change. The rule is explained in [Lesson 9](lesson:akaranta-pumlinga). In पृथिवी, the थ् comes between the ऋ and the न्, so nothing changes.' },
+        { type: 'text', text: 'Only षष्ठी plural, -ईनाम्, has a न that can change. The rule is explained in [Lesson 12](lesson:akaranta-pumlinga). In पृथिवी, the थ् comes between the ऋ and the न्, so nothing changes.' },
         {
           type: 'table',
           head: ['Noun', 'Cause', 'षष्ठी plural'],

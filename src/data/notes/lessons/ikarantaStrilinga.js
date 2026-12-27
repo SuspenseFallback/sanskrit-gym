@@ -1,4 +1,4 @@
-// Lesson 15 — इकारान्त स्त्रीलिङ्गम् (feminine nouns in इ, like मति).
+// इकारान्त स्त्रीलिङ्गम् (feminine nouns in इ, like मति).
 import { iFeminineNouns } from '../../nouns/iFeminine.js'
 import { endingsNote, endingsTable } from '../nounLessonBlocks.js'
 
@@ -115,7 +115,7 @@ export default {
       id: 'natva',
       title: 'When न becomes ण',
       blocks: [
-        { type: 'text', text: 'Only षष्ठी plural, -ईनाम्, has a न that can change. The rule is explained in [Lesson 9](lesson:akaranta-pumlinga). In कीर्ति, the त् comes between the र् and the न्, so nothing changes.' },
+        { type: 'text', text: 'Only षष्ठी plural, -ईनाम्, has a न that can change. The rule is explained in [Lesson 12](lesson:akaranta-pumlinga). In कीर्ति, the त् comes between the र् and the न्, so nothing changes.' },
         {
           type: 'table',
           head: ['Noun', 'Cause', 'षष्ठी plural'],

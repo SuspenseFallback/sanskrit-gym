@@ -1,4 +1,4 @@
-// Lesson 3 — लङ् लकारः (past tense).
+// लङ् लकारः (past tense).
 
 export default {
   intro: 'लङ् is the past tense most learners meet first. It reuses the present stem from लट्, adds the past marker अ in front, and uses a shorter set of endings.',

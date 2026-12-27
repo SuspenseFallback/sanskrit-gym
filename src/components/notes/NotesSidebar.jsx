@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { lessons, lessonsById, notesSections } from '../../data/notes/curriculum.js'
 
-// The lesson list shown beside every Notes page. On narrow screens it collapses behind a
+// The lesson list shown beside every lesson. On narrow screens it collapses behind a
 // button that names the current lesson.
 export default function NotesSidebar({ currentLessonId, readLessons, onOpenLesson, onOpenOverview, practiceLabel, hasPracticeSession, onPractice }) {
   const [isOpen, setIsOpen] = useState(false)
   const panelRef = useRef(null)
-  const current = currentLessonId ? lessonsById.get(currentLessonId) : null
+  const current = lessonsById.get(currentLessonId)
   const readCount = lessons.filter(({ id }) => readLessons.has(id)).length
 
   // Keep the current lesson visible in the list, which scrolls separately from the page.
@@ -35,14 +35,14 @@ export default function NotesSidebar({ currentLessonId, readLessons, onOpenLesso
       >
         <span className="notes-sidebar-toggle-label">Lessons</span>
         <span className="notes-sidebar-toggle-current">
-          {current ? <>{current.number}. <span lang="sa">{current.sanskrit}</span> · {current.title}</> : 'Overview'}
+          {current.number}. <span lang="sa">{current.sanskrit}</span> · {current.title}
         </span>
         <span className="notes-sidebar-toggle-icon" aria-hidden="true">{isOpen ? '−' : '+'}</span>
       </button>
 
       <div className="notes-sidebar-panel" ref={panelRef} id="notes-lesson-list">
-        <button type="button" className={`notes-overview-link ${current ? '' : 'is-active'}`} aria-current={current ? undefined : 'page'} onClick={() => { setIsOpen(false); onOpenOverview() }}>
-          Notes overview
+        <button type="button" className="notes-overview-link" onClick={() => { setIsOpen(false); onOpenOverview() }}>
+          <span aria-hidden="true">←</span> Learning path
         </button>
         <nav aria-label="Lessons">
           {notesSections.map((section) => (

@@ -1,4 +1,4 @@
-// Lesson 6 — Introduction to Sanskrit nouns.
+// Introduction to Sanskrit nouns.
 import { cases } from '../../nouns/declensions.js'
 
 export default {
@@ -35,7 +35,7 @@ export default {
             ['नपुंसकलिङ्गम्', 'neuter', '++फलम्++ — fruit'],
           ],
         },
-        { type: 'text', text: 'More in [Lesson 19 (gender)](lesson:gender).' },
+        { type: 'text', text: 'More in [Lesson 9 (gender)](lesson:gender).' },
       ],
     },
     {
@@ -52,7 +52,7 @@ export default {
             ['बहुवचनम्', 'three or more', '++बालकाः++ — boys'],
           ],
         },
-        { type: 'text', text: 'More in [Lesson 20 (number)](lesson:number).' },
+        { type: 'text', text: 'More in [Lesson 2 (number)](lesson:number).' },
       ],
     },
     {
@@ -93,7 +93,7 @@ export default {
             ['उकारान्त नपुंसकलिङ्गम्', 'मधु', 'वस्तु, अश्रु, जानु, दारु, तालु'],
           ],
         },
-        { type: 'text', text: 'These eight types cover every noun in practice, and each has its own lesson: [Lesson 9](lesson:akaranta-pumlinga) (राम), [Lesson 10](lesson:akaranta-strilinga) (रमा), [Lesson 11](lesson:akaranta-napumsakalinga) (फल), [Lesson 12](lesson:ikaranta-pumlinga) (हरि), [Lesson 13](lesson:ukaranta-pumlinga) (गुरु), [Lesson 14](lesson:iikaranta-strilinga) (नदी), [Lesson 15](lesson:ikaranta-strilinga) (मति) and [Lesson 16](lesson:ukaranta-napumsakalinga) (मधु). The nominative is in [Lesson 7](lesson:prathama-vibhakti), and all eight cases are in [Lesson 8](lesson:eight-cases).' },
+        { type: 'text', text: 'These eight types cover every noun in practice, and each has its own lesson: [Lesson 12](lesson:akaranta-pumlinga) (राम), [Lesson 13](lesson:akaranta-strilinga) (रमा), [Lesson 14](lesson:akaranta-napumsakalinga) (फल), [Lesson 15](lesson:ikaranta-pumlinga) (हरि), [Lesson 16](lesson:ukaranta-pumlinga) (गुरु), [Lesson 17](lesson:ukaranta-napumsakalinga) (मधु), [Lesson 18](lesson:iikaranta-strilinga) (नदी) and [Lesson 19](lesson:ikaranta-strilinga) (मति). The nominative is in [Lesson 10](lesson:prathama-vibhakti), and all eight cases are in [Lesson 11](lesson:eight-cases).' },
       ],
     },
   ],

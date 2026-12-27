@@ -1,4 +1,4 @@
-// Lesson 12 — इकारान्त पुंलिङ्गम् (masculine nouns in इ, like हरि).
+// इकारान्त पुंलिङ्गम् (masculine nouns in इ, like हरि).
 import { iMasculineNouns } from '../../nouns/iMasculine.js'
 import { endingsNote, endingsTable } from '../nounLessonBlocks.js'
 
@@ -106,7 +106,7 @@ export default {
       id: 'natva',
       title: 'When न becomes ण',
       blocks: [
-        { type: 'text', text: 'Two endings have a न that can change: -इना in तृतीया singular and -ईनाम् in षष्ठी plural. The rule is explained in [Lesson 9](lesson:akaranta-pumlinga). The final न् of ++हरीन्++ never changes.' },
+        { type: 'text', text: 'Two endings have a न that can change: -इना in तृतीया singular and -ईनाम् in षष्ठी plural. The rule is explained in [Lesson 12](lesson:akaranta-pumlinga). The final न् of ++हरीन्++ never changes.' },
         {
           type: 'table',
           head: ['Noun', 'Cause', 'तृतीया singular', 'षष्ठी plural'],

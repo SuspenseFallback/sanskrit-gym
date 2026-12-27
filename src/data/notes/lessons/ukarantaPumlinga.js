@@ -1,4 +1,4 @@
-// Lesson 13 — उकारान्त पुंलिङ्गम् (masculine nouns in उ, like गुरु).
+// उकारान्त पुंलिङ्गम् (masculine nouns in उ, like गुरु).
 import { uMasculineNouns } from '../../nouns/uMasculine.js'
 import { endingsNote, endingsTable } from '../nounLessonBlocks.js'
 
@@ -9,7 +9,7 @@ export default {
       id: 'which',
       title: 'Which nouns follow गुरु',
       blocks: [
-        { type: 'text', text: 'उकारान्त means "ending in उ". These nouns are masculine and their stem ends in short उ. Some neuter nouns also end in उ, and they follow मधु instead: see [Lesson 16](lesson:ukaranta-napumsakalinga).' },
+        { type: 'text', text: 'उकारान्त means "ending in उ". These nouns are masculine and their stem ends in short उ. Some neuter nouns also end in उ, and they follow मधु instead: see [Lesson 17](lesson:ukaranta-napumsakalinga).' },
         {
           type: 'table',
           head: ['Stem', 'Meaning', 'Nominative'],
@@ -94,7 +94,7 @@ export default {
       id: 'natva',
       title: 'When न becomes ण',
       blocks: [
-        { type: 'text', text: 'Two endings have a न that can change: -उना in तृतीया singular and -ऊनाम् in षष्ठी plural. The rule is explained in [Lesson 9](lesson:akaranta-pumlinga).' },
+        { type: 'text', text: 'Two endings have a न that can change: -उना in तृतीया singular and -ऊनाम् in षष्ठी plural. The rule is explained in [Lesson 12](lesson:akaranta-pumlinga).' },
         {
           type: 'table',
           head: ['Noun', 'Cause', 'तृतीया singular', 'षष्ठी plural'],

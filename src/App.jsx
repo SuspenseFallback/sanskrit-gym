@@ -5,8 +5,11 @@ import VerbPractice from './components/exercises/VerbPractice.jsx'
 import NounPractice from './components/exercises/NounPractice.jsx'
 import NotesPage from './pages/NotesPage.jsx'
 import NounFormsPage from './pages/NounFormsPage.jsx'
+import RecentPage from './pages/RecentPage.jsx'
 import VerbFormsPage from './pages/VerbFormsPage.jsx'
-import { getNounSession } from './data/nouns/nounClasses.js'
+import useRecentPractices from './hooks/useRecentPractices.js'
+import { DEFAULT_LENGTH } from './data/practiceLengths.js'
+import { getNounSession, nounSessionTitle } from './data/nouns/nounClasses.js'
 import { getPracticeSession } from './data/verbs/lakaras.js'
 import SanskritGloss from './components/common/SanskritGloss.jsx'
 
@@ -27,8 +30,8 @@ const topics = [
     kind: 'DECLENSION',
     title: 'Noun forms',
     sanskrit: 'शब्दरूपाणि',
-    description: 'Practise the endings of nouns in all three genders, across eight cases (विभक्तयः) and three numbers.',
-    action: 'Choose a noun',
+    description: 'Practise the endings of nouns in all three genders, across eight cases (विभक्तयः) and three numbers. Combine any types you like.',
+    action: 'Choose nouns',
     available: true,
   },
 ]
@@ -50,6 +53,7 @@ function Header({ page, onNavigate }) {
         <nav className="main-nav" aria-label="Main navigation">
           <button className={page === 'home' ? 'nav-link nav-home active' : 'nav-link nav-home'} onClick={() => onNavigate('home')}>Home</button>
           <button className={['topics', 'verbs', 'practice', 'nouns', 'noun-practice'].includes(page) ? 'nav-link active' : 'nav-link'} onClick={() => onNavigate('topics')}>Practice</button>
+          <button className={page === 'recent' ? 'nav-link nav-recent active' : 'nav-link nav-recent'} onClick={() => onNavigate('recent')}>Recent</button>
           <button className={page === 'notes' ? 'nav-link active' : 'nav-link'} onClick={() => onNavigate('notes')}>Notes</button>
           <a className="nav-link nav-muted" href="/#how-it-works" onClick={(event) => { event.preventDefault(); onNavigate('home', { hash: 'how-it-works' }) }}>How it works</a>
         </nav>
@@ -149,6 +153,7 @@ function ExerciseSelectionPage({ onNavigate }) {
         <div className="breadcrumb"><button onClick={() => onNavigate('home')}>Home</button><span>/</span><span>Practice</span></div>
         <div className="page-intro"><div className="eyebrow"><span className="eyebrow-line" /> YOUR LEARNING PATH</div><h1>What would you<br /><em>like to practise?</em></h1><p>Choose a grammar topic to find your next small step.</p></div>
         <TopicGrid onSelect={onNavigate} />
+        <div className="selection-note"><span className="note-check">↺</span><span>Practised before? See your <button className="inline-link" onClick={() => onNavigate('recent')}>recent practices</button>.</span></div>
         <div className="selection-note"><span className="note-check">i</span><span>New to these topics? Read the notes on <button className="inline-link" onClick={() => onNavigate('notes', { lessonId: 'verbs-introduction' })}>verbs</button> or <button className="inline-link" onClick={() => onNavigate('notes', { lessonId: 'nouns-introduction' })}>nouns</button> first.</span></div>
         <div className="selection-note"><span className="note-check">i</span><span>More topics will find their place here as SanskritGym grows.</span></div>
       </main>
@@ -162,28 +167,38 @@ const pageTitles = {
   topics: 'Practice — SanskritGym',
   verbs: 'Verb forms — SanskritGym',
   nouns: 'Noun forms — SanskritGym',
+  recent: 'Recent practices — SanskritGym',
 }
 
-// The practice session a route shows, if any: { page, id }.
-function sessionOfRoute({ page, lakara, nounSession }) {
-  if (page === 'practice') return { page, id: lakara }
-  if (page === 'noun-practice') return { page, id: nounSession }
+// The practice session a route shows, if any: { page, id, length }.
+function sessionOfRoute({ page, lakara, nounSession, length }) {
+  if (page === 'practice') return { page, id: lakara, length }
+  if (page === 'noun-practice') return { page, id: nounSession, length }
   return null
 }
 
 function sessionTitle({ page, id }) {
-  return page === 'practice' ? getPracticeSession(id).english : getNounSession(id).nounClass.english
+  return page === 'practice' ? getPracticeSession(id).english : nounSessionTitle(getNounSession(id))
 }
+
+const isSameSession = (a, b) => a.page === b?.page && a.id === b.id && a.length === b.length
+
+// Tells the sessions of this visit apart from those of earlier ones in the saved records.
+const visitId = Date.now().toString(36)
+const recordId = (session) => `${visitId}-${session.run}`
 
 function App() {
   const [route, navigate] = useRoute()
   const { page, lessonId, verbId: notesFocusVerbId } = route
   const routeSession = sessionOfRoute(route)
   // Once started, the practice session stays mounted (just hidden) so learners can check the
-  // notes mid-session, or go Back, and return to the same question. Choosing another लकार or
-  // noun starts a new session for it.
-  const [session, setSession] = useState(routeSession)
-  if (routeSession && (routeSession.page !== session?.page || routeSession.id !== session.id)) setSession(routeSession)
+  // notes mid-session, or go Back, and return to the same question. Choosing something
+  // else, or starting again, begins a new session: `run` counts them.
+  const [session, setSession] = useState(routeSession && { ...routeSession, run: 1 })
+  if (routeSession && !isSameSession(routeSession, session)) setSession({ ...routeSession, run: (session?.run ?? 0) + 1 })
+  const [records, saveRecord] = useRecentPractices()
+  const isFinished = Boolean(session) && records.some(({ id, finished }) => id === recordId(session) && finished)
+  const activeSession = isFinished ? null : session
   const sessionName = routeSession ? sessionTitle(routeSession) : null
 
   useEffect(() => {
@@ -192,19 +207,40 @@ function App() {
     else if (page !== 'notes') document.title = pageTitles[page] ?? pageTitles.home
   }, [page, sessionName])
 
+  function openSession({ page: sessionPage, id, length }) {
+    navigate(sessionPage, { [sessionPage === 'practice' ? 'lakara' : 'nounSession']: id, length })
+  }
+
+  // Always a new session, even with the same settings as the last one.
+  function startSession(sessionPage, id, length = DEFAULT_LENGTH) {
+    const next = { page: sessionPage, id, length }
+    setSession({ ...next, run: (session?.run ?? 0) + 1 })
+    openSession(next)
+  }
+
+  const sessionProps = session && {
+    length: session.length,
+    onNavigate: navigate,
+    onRestart: () => startSession(session.page, session.id, session.length),
+    onProgress: (progress) => saveRecord({ id: recordId(session), page: session.page, sessionId: session.id, length: session.length, ...progress }),
+  }
+  const recordProps = { records, currentId: session ? recordId(session) : null }
+  const pickerProps = { onNavigate: navigate, onStart: startSession, onContinue: () => openSession(session) }
+
   return (
     <div className="app-shell">
       <Header page={page} onNavigate={navigate} />
       {page === 'home' && <HomePage onNavigate={navigate} />}
       {page === 'topics' && <ExerciseSelectionPage onNavigate={navigate} />}
-      {page === 'verbs' && <><VerbFormsPage activeLakara={session?.page === 'practice' ? session.id : null} onNavigate={navigate} /><Footer onNavigate={navigate} /></>}
-      {page === 'nouns' && <><NounFormsPage activeSession={session?.page === 'noun-practice' ? session.id : null} onNavigate={navigate} /><Footer onNavigate={navigate} /></>}
-      {page === 'notes' && <><NotesPage lessonId={lessonId} focusVerbId={notesFocusVerbId} onNavigate={navigate} session={session} /><Footer onNavigate={navigate} /></>}
+      {page === 'verbs' && <><VerbFormsPage activeSession={activeSession?.page === 'practice' ? activeSession : null} {...recordProps} {...pickerProps} /><Footer onNavigate={navigate} /></>}
+      {page === 'nouns' && <><NounFormsPage activeSession={activeSession?.page === 'noun-practice' ? activeSession : null} {...recordProps} {...pickerProps} /><Footer onNavigate={navigate} /></>}
+      {page === 'recent' && <><RecentPage {...recordProps} {...pickerProps} /><Footer onNavigate={navigate} /></>}
+      {page === 'notes' && <><NotesPage lessonId={lessonId} focusVerbId={notesFocusVerbId} session={activeSession} {...pickerProps} /><Footer onNavigate={navigate} /></>}
       {session && (
         <div hidden={!routeSession}>
           {session.page === 'practice'
-            ? <VerbPractice key={session.id} lakaraId={session.id} onNavigate={navigate} />
-            : <NounPractice key={session.id} sessionId={session.id} onNavigate={navigate} />}
+            ? <VerbPractice key={session.run} lakaraId={session.id} {...sessionProps} />
+            : <NounPractice key={session.run} sessionId={session.id} {...sessionProps} />}
         </div>
       )}
       {routeSession && <Footer onNavigate={navigate} />}

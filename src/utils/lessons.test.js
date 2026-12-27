@@ -60,7 +60,7 @@ function* lessonExamples(lesson) {
 
 test('the curriculum has 21 lessons in four sections, each with content', () => {
   assert.equal(lessons.length, 21)
-  assert.deepEqual(notesSections.map(({ id }) => id), ['verbs', 'nouns', 'pronouns', 'foundations'])
+  assert.deepEqual(notesSections.map(({ id }) => id), ['start', 'verbs', 'nouns', 'pronouns'])
   assert.equal(new Set(lessons.map(({ id }) => id)).size, 21)
   for (const lesson of lessons) {
     assert.ok(notesSections.some(({ id }) => id === lesson.section), lesson.id)
@@ -77,6 +77,8 @@ test('the curriculum has 21 lessons in four sections, each with content', () => 
 test('lesson links point to real lessons', () => {
   for (const lesson of lessons) {
     for (const text of lessonStrings(lesson)) {
+      // A number outside a link would not be checked, so it could go out of date unnoticed.
+      assert.doesNotMatch(text.replace(/\[[^\]]*\]\(lesson:[a-z-]+\)/gu, ''), /Lesson \d/u, lesson.id)
       for (const part of parseRichText(text).filter(({ type }) => type === 'link')) {
         assert.ok(lessonsById.has(part.lessonId), `${lesson.id} links to missing lesson ${part.lessonId}`)
         // "Lesson 11" in a link must be that lesson's current number.

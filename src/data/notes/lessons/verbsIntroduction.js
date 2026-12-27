@@ -1,4 +1,4 @@
-// Lesson 1 — Introduction to Sanskrit verbs.
+// Introduction to Sanskrit verbs.
 import { introExamples } from '../latLakaraNotes.js'
 
 export default {
@@ -19,7 +19,7 @@ export default {
             ['कृ', 'to do', '==करोति== — he/she does'],
           ],
         },
-        { type: 'callout', title: 'The root is not always visible', text: 'गम् appears as गच्छ- in the present tense, and कृ as करो-. Lesson 2 explains these special stems.' },
+        { type: 'callout', title: 'The root is not always visible', text: 'गम् appears as गच्छ- in the present tense, and कृ as करो-. [Lesson 4](lesson:lat-lakara) explains these special stems.' },
       ],
     },
     {
@@ -31,9 +31,9 @@ export default {
           type: 'table',
           head: ['लकारः', 'Use', 'Example', 'Lesson'],
           rows: [
-            ['लट्', 'present', '==पठति== — he reads', '[Lesson 2](lesson:lat-lakara)'],
-            ['लङ्', 'past', '==अपठत्== — he read', '[Lesson 3](lesson:lan-lakara)'],
-            ['लृट्', 'future', '==पठिष्यति== — he will read', '[Lesson 4](lesson:lrt-lakara)'],
+            ['लट्', 'present', '==पठति== — he reads', '[Lesson 4](lesson:lat-lakara)'],
+            ['लङ्', 'past', '==अपठत्== — he read', '[Lesson 5](lesson:lan-lakara)'],
+            ['लृट्', 'future', '==पठिष्यति== — he will read', '[Lesson 6](lesson:lrt-lakara)'],
           ],
         },
         {
@@ -69,8 +69,8 @@ export default {
         {
           type: 'list',
           items: [
-            '**पुरुषः (person)**: is it the speaker, the person spoken to, or someone else? See [Lesson 21](lesson:person).',
-            '**वचनम् (number)**: is it one, exactly two, or three or more? See [Lesson 20](lesson:number).',
+            '**पुरुषः (person)**: is it the speaker, the person spoken to, or someone else? See [Lesson 3](lesson:person).',
+            '**वचनम् (number)**: is it one, exactly two, or three or more? See [Lesson 2](lesson:number).',
           ],
         },
         { type: 'text', text: 'Three persons × three numbers = **nine forms** for each verb in each tense. Every verb table in these notes is a 3 × 3 grid.' },

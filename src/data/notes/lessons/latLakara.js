@@ -1,4 +1,4 @@
-// Lesson 2 — लट् लकारः (present tense).
+// लट् लकारः (present tense).
 import {
   agreementExamples,
   dualPronounExamples,
@@ -33,7 +33,7 @@ export default {
         { type: 'text', text: 'The three numbers, using बालक (boy):' },
         { type: 'examples', label: 'The three numbers', items: numberExamples },
         { type: 'callout', tone: 'warning', title: 'The dual is for exactly two', text: 'English says "two boys read" with a plural verb. Sanskrit always uses the dual for exactly two, in every person:', examples: dualPronounExamples },
-        { type: 'text', text: 'More detail: [Lesson 21 (person)](lesson:person) and [Lesson 20 (number)](lesson:number).' },
+        { type: 'text', text: 'More detail: [Lesson 3 (person)](lesson:person) and [Lesson 2 (number)](lesson:number).' },
       ],
     },
     {
@@ -84,7 +84,7 @@ export default {
       blocks: [
         // फलानि पतन्ति is already shown above, so its worked version is left out here.
         { type: 'worked', items: workedExamples.filter(({ subject }) => subject !== 'फलानि') },
-        { type: 'text', text: 'For a full method and the most common errors, see [Lesson 5](lesson:conjugation-guide).' },
+        { type: 'text', text: 'For a full method and the most common errors, see [Lesson 7](lesson:conjugation-guide).' },
       ],
     },
   ],

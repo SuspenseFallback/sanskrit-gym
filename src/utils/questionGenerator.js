@@ -99,19 +99,33 @@ export function shuffle(items, random) {
   return shuffled
 }
 
+// The questions of a bank that have not been asked yet, or the whole bank once too few are left.
+function unaskedQuestions(bank, asked, length) {
+  const askedIds = new Set(asked.map(({ id }) => id))
+  const unasked = bank.filter(({ id }) => !askedIds.has(id))
+  return unasked.length >= length ? unasked : bank
+}
+
 // Shares the questions out evenly between the tenses (4 + 3 + 3 for ten questions, with the
 // extra one going to a random tense), then mixes the order.
-function createMixedSession(length, random) {
+function createMixedSession(length, random, asked) {
   const lakaraIds = shuffle(practiceLakaraIds, random)
   const questions = lakaraIds.flatMap((lakaraId, index) => {
     const share = Math.floor(length / lakaraIds.length) + (index < length % lakaraIds.length ? 1 : 0)
-    return createPracticeSession(share, random, getQuestionBank(lakaraId))
+    return createPracticeSession(share, random, unaskedQuestions(getQuestionBank(lakaraId), asked, share))
   })
   return shuffle(questions, random)
 }
 
 // The questions for a session id: one लकार, or 'mixed' (see getPracticeSession in lakaras.js).
-export function createSessionQuestions(sessionId, length = 10, random = Math.random) {
-  if (sessionId === mixedPractice.id) return createMixedSession(length, random)
-  return createPracticeSession(length, random, getQuestionBank(sessionId))
+// `asked` holds the earlier questions of a session that is being continued.
+export function createSessionQuestions(sessionId, length = 10, random = Math.random, asked = []) {
+  if (sessionId === mixedPractice.id) return createMixedSession(length, random, asked)
+  return createPracticeSession(length, random, unaskedQuestions(getQuestionBank(sessionId), asked, length))
+}
+
+// The question with this id, or null.
+export function findVerbQuestion(id) {
+  const [lakaraId] = id.split(':')
+  return isPractisableLakara(lakaraId) ? getQuestionBank(lakaraId).find((question) => question.id === id) ?? null : null
 }

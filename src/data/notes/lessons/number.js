@@ -1,4 +1,4 @@
-// Lesson 20 — वचनम् (grammatical number).
+// वचनम् (grammatical number).
 import { agreementExamples, commonMistakes, dualPronounExamples, numberExamples } from '../latLakaraNotes.js'
 
 export default {

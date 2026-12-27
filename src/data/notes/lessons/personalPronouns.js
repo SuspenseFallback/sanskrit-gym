@@ -1,4 +1,4 @@
-// Lesson 17 — Personal pronouns (nominative).
+// Personal pronouns (nominative).
 
 export default {
   intro: 'Pronouns stand in for nouns: "I", "you", "he", "she", "it". This lesson covers their nominative forms and how they pair with verbs.',
@@ -74,7 +74,7 @@ export default {
         {
           type: 'callout',
           title: 'Polite "you" takes the third person',
-          text: 'The respectful pronoun भवान् (m.) / भवती (f.), "you, sir / madam", takes a प्रथमपुरुष verb: भवान् ==पठति== — "you read". See [Lesson 21](lesson:person).',
+          text: 'The respectful pronoun भवान् (m.) / भवती (f.), "you, sir / madam", takes a प्रथमपुरुष verb: भवान् ==पठति== — "you read". See [Lesson 3](lesson:person).',
         },
         {
           type: 'callout',

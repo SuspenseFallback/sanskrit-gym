@@ -1,4 +1,4 @@
-// Lesson 7 — प्रथमा विभक्तिः (nominative case).
+// प्रथमा विभक्तिः (nominative case).
 import { genderExamples, nominativeEndingRows, sameVerbAcrossGenders } from '../latLakaraNotes.js'
 
 export default {

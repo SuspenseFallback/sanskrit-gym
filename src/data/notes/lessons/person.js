@@ -1,4 +1,4 @@
-// Lesson 21 — पुरुषः (grammatical person).
+// पुरुषः (grammatical person).
 import { commonMistakes, personExamples, pronounsByPerson } from '../latLakaraNotes.js'
 
 export default {

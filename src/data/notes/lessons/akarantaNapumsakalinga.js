@@ -1,4 +1,4 @@
-// Lesson 11 — अकारान्त नपुंसकलिङ्गम् (neuter nouns in अ, like फल).
+// अकारान्त नपुंसकलिङ्गम् (neuter nouns in अ, like फल).
 import { aNeuterNouns } from '../../nouns/aNeuter.js'
 import { endingsNote, endingsTable } from '../nounLessonBlocks.js'
 
@@ -102,7 +102,7 @@ export default {
       id: 'natva',
       title: 'When न becomes ण',
       blocks: [
-        { type: 'text', text: 'The neuter plural -आनि also has a न, so the change shows up more often here than in the masculine. The rule is explained in [Lesson 9](lesson:akaranta-pumlinga).' },
+        { type: 'text', text: 'The neuter plural -आनि also has a न, so the change shows up more often here than in the masculine. The rule is explained in [Lesson 12](lesson:akaranta-pumlinga).' },
         {
           type: 'table',
           head: ['Noun', 'Cause', 'प्रथमा plural', 'तृतीया singular', 'षष्ठी plural'],
