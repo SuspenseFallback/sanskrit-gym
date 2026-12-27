@@ -4,7 +4,7 @@ import Sanscript from 'sanscript'
 import { natvaTrigger } from '../data/nouns/declensionRules.js'
 import { cases, exampleNounForms, nounDeclensions, pronounDeclensions } from '../data/nouns/declensions.js'
 import { nounClasses } from '../data/nouns/nounClasses.js'
-import { nounEndings } from '../data/nouns/nounEndings.js'
+import { alternativeNounEndings, nounEndings } from '../data/nouns/nounEndings.js'
 import { nounSubjects, pronounSubjects } from '../data/nouns/subjects.js'
 import { lessons, lessonsById, notesSections } from '../data/notes/curriculum.js'
 import { verbLakaras } from '../data/verbs/lakaras.js'
@@ -20,7 +20,7 @@ const verbForms = new Set([
 ].flatMap((verb) => [...flatForms(verb.forms), ...flatForms(verb.alternativeForms)]))
 
 const nounForms = new Set([
-  ...[...nounDeclensions, ...pronounDeclensions].flatMap((entry) => [...flatForms(entry.forms), ...flatForms(entry.shortForms)]),
+  ...[...nounDeclensions, ...pronounDeclensions].flatMap((entry) => [...flatForms(entry.forms), ...flatForms(entry.shortForms), ...flatForms(entry.alternativeForms)]),
   ...nounSubjects.flatMap((noun) => Object.values(noun.forms)),
   ...pronounSubjects.map(({ form }) => form),
   ...exampleNounForms.map(({ form }) => form),
@@ -58,10 +58,10 @@ function* lessonExamples(lesson) {
   }
 }
 
-test('the curriculum has 16 lessons in four sections, each with content', () => {
-  assert.equal(lessons.length, 16)
+test('the curriculum has 21 lessons in four sections, each with content', () => {
+  assert.equal(lessons.length, 21)
   assert.deepEqual(notesSections.map(({ id }) => id), ['verbs', 'nouns', 'pronouns', 'foundations'])
-  assert.equal(new Set(lessons.map(({ id }) => id)).size, 16)
+  assert.equal(new Set(lessons.map(({ id }) => id)).size, 21)
   for (const lesson of lessons) {
     assert.ok(notesSections.some(({ id }) => id === lesson.section), lesson.id)
     assert.ok(lesson.content.intro && lesson.content.summary.length >= 3, `${lesson.id} intro/summary`)
@@ -167,7 +167,7 @@ test('every tense that can be practised has a practice button in its lesson', ()
 
 const joinEnding = (stem, ending) => {
   // राम + एन → rām + ena, in IAST so that consonant and vowel simply join.
-  const base = Sanscript.t(stem, 'devanagari', 'iast').replace(/[aā]$/u, '')
+  const base = Sanscript.t(stem, 'devanagari', 'iast').replace(/[aāiīu]$/u, '')
   return Sanscript.t(base + Sanscript.t(ending, 'devanagari', 'iast'), 'iast', 'devanagari')
 }
 
@@ -176,9 +176,13 @@ test('the endings taught in the notes build every form of every noun in the clas
   assert.deepEqual(Object.keys(nounEndings).sort(), classes.map(({ id }) => id).sort())
   for (const { id, nouns } of classes) {
     for (const noun of nouns) {
-      for (const [caseKey, forms] of Object.entries(noun.forms)) {
+      const pairs = [...Object.entries(noun.forms).map((entry) => [...entry, nounEndings]), ...Object.entries(noun.alternativeForms ?? {}).map((entry) => [...entry, alternativeNounEndings])]
+      assert.deepEqual(Object.keys(noun.alternativeForms ?? {}), Object.keys(alternativeNounEndings[id] ?? {}))
+      for (const [caseKey, forms, endings] of pairs) {
         forms.forEach((form, index) => {
-          const joined = joinEnding(noun.stem, nounEndings[id][caseKey][index])
+          assert.equal(Boolean(form), Boolean(endings[id][caseKey][index]), `${noun.id} ${caseKey}`)
+          if (!form) return
+          const joined = joinEnding(noun.stem, endings[id][caseKey][index])
           // न् inside the ending becomes ण् when the stem requires it; a final न् never does.
           const expected = natvaTrigger(noun.stem) ? noun.stem.slice(0, -1) + joined.slice(noun.stem.length - 1).replace(/न(?!्$)/u, 'ण') : joined
           assert.equal(form, expected, `${noun.id} ${caseKey}`)
@@ -236,7 +240,7 @@ test('worked declensions give the form their prompt asks for, and wrong examples
       if (example.wrongSa) assert.notEqual(example.wrongSa, resolveExample(example).sanskrit.replace('।', ''), example.wrongSa)
     }
   }
-  assert.equal(worked, 9)
+  assert.equal(worked, 24)
 })
 
 test('neuter nouns differ from masculine ones exactly where the lesson says', () => {
@@ -246,4 +250,42 @@ test('neuter nouns differ from masculine ones exactly where the lesson says', ()
     .map((number, index) => [`${label} ${number}`, balaka.forms[key][index], phala.forms[key][index]])
     .filter(([, masculine, neuter]) => masculine.slice('बालक'.length) !== neuter.slice('फल'.length)))
   assert.deepEqual(rows.map(([place, ...forms]) => [place, ...forms.map((form) => markedForms(form)[0].form)]), differing)
+})
+
+test('the हरि lesson sorts every one of its forms by what happens to the इ', () => {
+  const rows = lessonsById.get('ikaranta-pumlinga').content.sections.find(({ id }) => id === 'changes').blocks.find(({ type }) => type === 'table').rows
+  const patterns = { 'stays इ': /^हरि/u, 'becomes long ई': /^हरी/u, 'becomes ए': /^हरे/u, 'becomes अय्': /^हरय/u, 'becomes य्': /^हर्य/u, 'gives way to औ': /^हरौ/u }
+  const listed = rows.flatMap(([change, forms]) => markedForms(forms).map(({ form }) => {
+    assert.match(form, patterns[change])
+    return form
+  }))
+  assert.deepEqual(listed.sort(), [...new Set(flatForms(nounDeclensions.find(({ id }) => id === 'hari').forms))].sort())
+})
+
+test('the lessons on गुरु, नदी, मति and मधु sort every form of their model noun by how the stem changes', () => {
+  const groups = {
+    'ukaranta-pumlinga': ['guru', { 'stays उ': /^गुरु/u, 'becomes long ऊ': /^गुरू/u, 'becomes ओ': /^गुरो/u, 'becomes अव्': /^गुरव/u, 'becomes व्': /^गुर्व/u, 'gives way to औ': /^गुरौ/u }],
+    'iikaranta-strilinga': ['nadi', { 'stays ई': /^नदी/u, 'becomes य्': /^नद्य/u, 'becomes short इ': /^नदि$/u }],
+    'ikaranta-strilinga': ['mati', { 'stays इ': /^मति/u, 'becomes long ई': /^मती/u, 'becomes ए': /^मते/u, 'becomes अय्': /^मतय/u, 'becomes य्': /^मत्य/u, 'gives way to औ': /^मतौ/u }],
+    'ukaranta-napumsakalinga': ['madhu', { 'stays the same': /^मधु(?!न[^ा])/u, 'adds न्': /^मधुन[^ा]/u, 'becomes long ऊ': /^मधू/u, 'becomes ओ': /^मधो/u }],
+  }
+  for (const [lessonId, [nounId, patterns]] of Object.entries(groups)) {
+    const rows = lessonsById.get(lessonId).content.sections.find(({ id }) => id === 'changes').blocks.find(({ type }) => type === 'table').rows
+    const listed = rows.flatMap(([change, forms]) => markedForms(forms).map(({ form }) => {
+      assert.match(form, patterns[change], `${lessonId}: ${form}`)
+      return form
+    }))
+    const noun = nounDeclensions.find(({ id }) => id === nounId)
+    const expected = new Set([...flatForms(noun.forms), ...flatForms(noun.alternativeForms)].filter(Boolean))
+    assert.deepEqual(listed.sort(), [...expected].sort(), lessonId)
+  }
+})
+
+test('मति differs from the masculine इ-nouns exactly where its lesson says', () => {
+  const rows = lessonsById.get('ikaranta-strilinga').content.sections.find(({ id }) => id === 'compare').blocks.find(({ type }) => type === 'table').rows
+  const [muni, mati] = ['muni', 'mati'].map((id) => nounDeclensions.find((noun) => noun.id === id))
+  const differing = cases.flatMap(({ key, label }) => ['singular', 'dual', 'plural']
+    .map((number, index) => [`${label} ${number}`, muni.forms[key][index], [mati.forms[key][index], mati.alternativeForms[key]?.[index]].filter(Boolean)])
+    .filter(([, masculine, [feminine]]) => masculine.slice('मुन'.length) !== feminine.slice('मत'.length)))
+  assert.deepEqual(rows.map(([place, masculine, feminine]) => [place, markedForms(masculine)[0].form, markedForms(feminine).map(({ form }) => form)]), differing)
 })

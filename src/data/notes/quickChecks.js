@@ -61,6 +61,31 @@ export const quickChecks = {
     { prompt: 'फल — पञ्चमी, एकवचनम्', options: ['फलात्', 'फलस्य', 'फलाय'], answer: 'फलात्', noun: ['phala', 'panchami', 'singular'], why: 'From तृतीया to सप्तमी the endings are the masculine ones, as in ++रामात्++.' },
     { prompt: 'Which of these can फले be?', options: ['प्रथमा plural', 'सप्तमी singular', 'तृतीया singular'], answer: 'सप्तमी singular', why: '++फले++ is सप्तमी singular, and also the dual of प्रथमा, द्वितीया and सम्बोधनम्.' },
   ],
+  'ikaranta-pumlinga': [
+    { prompt: 'हरि — चतुर्थी, एकवचनम्', options: ['हराय', 'हरेः', 'हरये'], answer: 'हरये', noun: ['hari', 'chaturthi', 'singular'], why: 'The इ becomes अय् before the ending ए.' },
+    { prompt: 'मुनि — प्रथमा, बहुवचनम्', options: ['मुनयः', 'मुनी', 'मुनीन्'], answer: 'मुनयः', noun: ['muni', 'prathama', 'plural'], why: '++मुनी++ is the dual, and ++मुनीन्++ is द्वितीया plural.' },
+    { prompt: 'Which form means "in Hari"?', options: ['हरे', 'हरौ', 'हरिणा'], answer: 'हरौ', noun: ['hari', 'saptami', 'singular'], why: '++हरे++ is used for calling out to Hari; it is not सप्तमी as ++रामे++ is.' },
+  ],
+  'ukaranta-pumlinga': [
+    { prompt: 'गुरु — चतुर्थी, एकवचनम्', options: ['गुरवे', 'गुरोः', 'गुरुणा'], answer: 'गुरवे', noun: ['guru', 'chaturthi', 'singular'], why: 'The उ becomes अव् before the ending ए.' },
+    { prompt: 'साधु — प्रथमा, बहुवचनम्', options: ['साधू', 'साधवः', 'साधून्'], answer: 'साधवः', noun: ['sadhu', 'prathama', 'plural'], why: '++साधू++ is the dual, and ++साधून्++ is द्वितीया plural.' },
+    { prompt: 'How do you call out to a teacher?', options: ['हे गुरु', 'हे गुरुः', 'हे गुरो'], answer: 'हे गुरो', why: 'In सम्बोधनम् singular the उ becomes ओ: हे ++गुरो++.' },
+  ],
+  'iikaranta-strilinga': [
+    { prompt: 'नदी — सप्तमी, एकवचनम्', options: ['नद्याः', 'नद्याम्', 'नदीम्'], answer: 'नद्याम्', noun: ['nadi', 'saptami', 'singular'], why: '++नद्याः++ is पञ्चमी or षष्ठी, and ++नदीम्++ is द्वितीया.' },
+    { prompt: 'देवी — द्वितीया, बहुवचनम्', options: ['देव्यः', 'देव्याः', 'देवीः'], answer: 'देवीः', noun: ['devi', 'dvitiya', 'plural'], why: '++देव्यः++ is प्रथमा plural, and ++देव्याः++ is singular.' },
+    { prompt: 'What is the प्रथमा singular of नदी?', options: ['नदी', 'नदीः', 'नदि'], answer: 'नदी', noun: ['nadi', 'prathama', 'singular'], why: 'The subject is the bare stem, with no visarga.' },
+  ],
+  'ikaranta-strilinga': [
+    { prompt: 'मति — तृतीया, एकवचनम्', options: ['मतिना', 'मत्या', 'मत्यै'], answer: 'मत्या', noun: ['mati', 'tritiya', 'singular'], why: 'The ending -इना is only for masculine nouns such as हरि.' },
+    { prompt: 'Which pair are both correct for चतुर्थी singular?', options: ['मत्यै and मतये', 'मत्याः and मतेः', 'मत्याम् and मतौ'], answer: 'मत्यै and मतये', why: '++मत्यै++ is like नदी, and ++मतये++ is like हरि.' },
+    { prompt: 'शक्ति — द्वितीया, बहुवचनम्', options: ['शक्तीन्', 'शक्तयः', 'शक्तीः'], answer: 'शक्तीः', noun: ['shakti', 'dvitiya', 'plural'], why: 'The ending -ईन् is only masculine. ++शक्तयः++ is प्रथमा plural.' },
+  ],
+  'ukaranta-napumsakalinga': [
+    { prompt: 'मधु — प्रथमा, बहुवचनम्', options: ['मधूनि', 'मधुनी', 'मधवः'], answer: 'मधूनि', noun: ['madhu', 'prathama', 'plural'], why: '++मधुनी++ is the dual, and -अवः is only for masculine nouns.' },
+    { prompt: 'मधु — चतुर्थी, एकवचनम्', options: ['मधवे', 'मधुने', 'मधुनः'], answer: 'मधुने', noun: ['madhu', 'chaturthi', 'singular'], why: 'A न् is added before the vowel ending. ++मधुनः++ is पञ्चमी or षष्ठी.' },
+    { prompt: 'Which case is the same as प्रथमा in every neuter noun?', options: ['तृतीया', 'षष्ठी', 'द्वितीया'], answer: 'द्वितीया', why: '++मधु++ and ++फलम्++ can each be a subject or an object.' },
+  ],
   'personal-pronouns': [
     { prompt: 'Which pronoun means "you two"?', options: ['यूयम्', 'त्वम्', 'युवाम्'], answer: 'युवाम्', noun: ['yushmad', 'prathama', 'dual'], why: 'त्वम् is one, युवाम् exactly two, यूयम् three or more.' },
     { prompt: 'Who reads in ते पठन्ति?', options: ['Three or more people', 'Two girls', 'You'], answer: 'Three or more people', why: 'The verb is plural, so ते is the masculine plural "they".' },

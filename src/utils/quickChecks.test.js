@@ -13,7 +13,7 @@ import { markedForms } from './richText.js'
 
 const declensions = new Map([...nounDeclensions, ...pronounDeclensions].map((entry) => [entry.id, entry]))
 const verbForms = new Set(['lat', 'lan', 'lrt'].flatMap((lakara) => verbsForLakara(lakara)).flatMap(({ forms }) => Object.values(forms).flat()))
-const nounForms = new Set([...declensions.values()].flatMap(({ forms }) => Object.values(forms).flat()))
+const nounForms = new Set([...declensions.values()].flatMap(({ forms, alternativeForms = {} }) => [...Object.values(forms), ...Object.values(alternativeForms)].flat()).filter(Boolean))
 const allQuestions = Object.entries(quickChecks).flatMap(([lessonId, questions]) => questions.map((question) => ({ lessonId, ...question })))
 
 test('every lesson has three well-formed questions', () => {

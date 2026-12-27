@@ -1,9 +1,15 @@
 import { aaFeminineNouns } from './aaFeminine.js'
 import { aMasculineNouns } from './aMasculine.js'
 import { aNeuterNouns } from './aNeuter.js'
+import { iFeminineNouns } from './iFeminine.js'
+import { iiFeminineNouns } from './iiFeminine.js'
+import { iMasculineNouns } from './iMasculine.js'
+import { uMasculineNouns } from './uMasculine.js'
+import { uNeuterNouns } from './uNeuter.js'
 
 // शब्दरूपाणि — complete declensions of model nouns and pronouns, written out in full.
 // Each row is [एकवचनम्, द्विवचनम्, बहुवचनम्]. Nouns used in the notes follow one of these models.
+// Where a noun has two equally correct forms (मत्यै / मतये), the second is in `alternativeForms`.
 
 export const cases = [
   { key: 'prathama', label: 'प्रथमा', english: 'Nominative', role: 'the subject' },
@@ -22,6 +28,11 @@ export const nounDeclensions = [
   ...aMasculineNouns,
   ...aaFeminineNouns,
   ...aNeuterNouns,
+  ...iMasculineNouns,
+  ...uMasculineNouns,
+  ...iiFeminineNouns,
+  ...iFeminineNouns,
+  ...uNeuterNouns,
 ]
 
 // Pronouns have no vocative. `shortForms` are the optional enclitic forms of अस्मद् and

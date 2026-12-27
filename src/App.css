@@ -119,6 +119,7 @@ button.topic-card:hover .card-cta { background: var(--green-dark); }
 .noun-gender h2 [lang="sa"] { margin-right: 4px; color: var(--ink); font: 700 20px/1.4 'Noto Sans Devanagari', sans-serif; }
 .noun-gender .lakara-upcoming { justify-content: flex-start; margin-top: 12px; }
 .noun-gender .lakara-upcoming ul { justify-content: flex-start; }
+.noun-class-card + .noun-class-card { margin-top: 16px; }
 .noun-class-card .topic-sanskrit { margin-bottom: 0; }
 .noun-choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 0; border: 0; }
 .noun-choices legend { margin-bottom: 8px; padding: 0; color: var(--text-secondary); font-size: var(--fs-small); font-weight: 700; }

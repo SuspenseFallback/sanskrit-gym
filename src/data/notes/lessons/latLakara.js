@@ -33,7 +33,7 @@ export default {
         { type: 'text', text: 'The three numbers, using बालक (boy):' },
         { type: 'examples', label: 'The three numbers', items: numberExamples },
         { type: 'callout', tone: 'warning', title: 'The dual is for exactly two', text: 'English says "two boys read" with a plural verb. Sanskrit always uses the dual for exactly two, in every person:', examples: dualPronounExamples },
-        { type: 'text', text: 'More detail: [Lesson 16 (person)](lesson:person) and [Lesson 15 (number)](lesson:number).' },
+        { type: 'text', text: 'More detail: [Lesson 21 (person)](lesson:person) and [Lesson 20 (number)](lesson:number).' },
       ],
     },
     {

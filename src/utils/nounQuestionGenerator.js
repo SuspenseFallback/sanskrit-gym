@@ -5,7 +5,11 @@ import { getNounSession } from '../data/nouns/nounClasses.js'
 import { shuffle } from './questionGenerator.js'
 
 function toQuestion(noun, caseInfo, number) {
-  const answer = noun.forms[caseInfo.key][numberKeys.indexOf(number)]
+  const index = numberKeys.indexOf(number)
+  const answer = noun.forms[caseInfo.key][index]
+  // Where Sanskrit allows two forms (मत्यै / मतये), both are accepted.
+  const alternative = noun.alternativeForms?.[caseInfo.key]?.[index]
+  const forms = alternative ? [answer, alternative] : [answer]
   return {
     id: `${noun.id}:${caseInfo.key}:${number}`,
     nounId: noun.id,
@@ -18,7 +22,7 @@ function toQuestion(noun, caseInfo, number) {
     number: numbers[number].label,
     answer,
     // The notes and most grammars print the vocative after हे, so "हे राम" is right too.
-    alternativeAnswers: caseInfo.key === 'sambodhana' ? [`हे ${answer}`] : [],
+    alternativeAnswers: [...forms.slice(1), ...(caseInfo.key === 'sambodhana' ? forms.map((form) => `हे ${form}`) : [])],
     note: formNote(noun, caseInfo.key, number),
   }
 }

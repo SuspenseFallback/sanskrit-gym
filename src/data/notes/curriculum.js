@@ -7,6 +7,9 @@ import akarantaStrilinga from './lessons/akarantaStrilinga.js'
 import conjugationGuide from './lessons/conjugationGuide.js'
 import eightCases from './lessons/eightCases.js'
 import gender from './lessons/gender.js'
+import iikarantaStrilinga from './lessons/iikarantaStrilinga.js'
+import ikarantaPumlinga from './lessons/ikarantaPumlinga.js'
+import ikarantaStrilinga from './lessons/ikarantaStrilinga.js'
 import lanLakara from './lessons/lanLakara.js'
 import latLakara from './lessons/latLakara.js'
 import lrtLakara from './lessons/lrtLakara.js'
@@ -16,6 +19,8 @@ import person from './lessons/person.js'
 import personalPronouns from './lessons/personalPronouns.js'
 import prathamaVibhakti from './lessons/prathamaVibhakti.js'
 import pronounDeclensions from './lessons/pronounDeclensions.js'
+import ukarantaNapumsakalinga from './lessons/ukarantaNapumsakalinga.js'
+import ukarantaPumlinga from './lessons/ukarantaPumlinga.js'
 import verbsIntroduction from './lessons/verbsIntroduction.js'
 
 export const notesSections = [
@@ -37,6 +42,11 @@ const lessonList = [
   { id: 'akaranta-pumlinga', section: 'nouns', title: 'Masculine nouns in -a (राम)', sanskrit: 'अकारान्त पुंलिङ्गम्', content: akarantaPumlinga, practice: true },
   { id: 'akaranta-strilinga', section: 'nouns', title: 'Feminine nouns in -ā (रमा)', sanskrit: 'आकारान्त स्त्रीलिङ्गम्', content: akarantaStrilinga, practice: true },
   { id: 'akaranta-napumsakalinga', section: 'nouns', title: 'Neuter nouns in -a (फल)', sanskrit: 'अकारान्त नपुंसकलिङ्गम्', content: akarantaNapumsakalinga, practice: true },
+  { id: 'ikaranta-pumlinga', section: 'nouns', title: 'Masculine nouns in -i (हरि)', sanskrit: 'इकारान्त पुंलिङ्गम्', content: ikarantaPumlinga, practice: true },
+  { id: 'ukaranta-pumlinga', section: 'nouns', title: 'Masculine nouns in -u (गुरु)', sanskrit: 'उकारान्त पुंलिङ्गम्', content: ukarantaPumlinga, practice: true },
+  { id: 'iikaranta-strilinga', section: 'nouns', title: 'Feminine nouns in -ī (नदी)', sanskrit: 'ईकारान्त स्त्रीलिङ्गम्', content: iikarantaStrilinga, practice: true },
+  { id: 'ikaranta-strilinga', section: 'nouns', title: 'Feminine nouns in -i (मति)', sanskrit: 'इकारान्त स्त्रीलिङ्गम्', content: ikarantaStrilinga, practice: true },
+  { id: 'ukaranta-napumsakalinga', section: 'nouns', title: 'Neuter nouns in -u (मधु)', sanskrit: 'उकारान्त नपुंसकलिङ्गम्', content: ukarantaNapumsakalinga, practice: true },
   { id: 'personal-pronouns', section: 'pronouns', title: 'Personal pronouns', sanskrit: 'सर्वनामानि', content: personalPronouns, practice: true },
   { id: 'pronoun-declensions', section: 'pronouns', title: 'Pronoun declensions', sanskrit: 'सर्वनामरूपाणि', content: pronounDeclensions },
   { id: 'gender', section: 'foundations', title: 'Grammatical gender', sanskrit: 'लिङ्गम्', content: gender },

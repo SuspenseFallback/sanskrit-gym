@@ -5,6 +5,11 @@ import { numberKeys } from '../data/grammar.js'
 import { aaFeminineNouns } from '../data/nouns/aaFeminine.js'
 import { aMasculineNouns } from '../data/nouns/aMasculine.js'
 import { aNeuterNouns } from '../data/nouns/aNeuter.js'
+import { iFeminineNouns } from '../data/nouns/iFeminine.js'
+import { iiFeminineNouns } from '../data/nouns/iiFeminine.js'
+import { iMasculineNouns } from '../data/nouns/iMasculine.js'
+import { uMasculineNouns } from '../data/nouns/uMasculine.js'
+import { uNeuterNouns } from '../data/nouns/uNeuter.js'
 import { caseKeys, nounDeclensions } from '../data/nouns/declensions.js'
 import { formNote, natvaTrigger } from '../data/nouns/declensionRules.js'
 import { nounSubjects } from '../data/nouns/subjects.js'
@@ -16,7 +21,10 @@ import { acceptedAnswers } from './questionGenerator.js'
 import { buildNounQuestions, createNounQuestions } from './nounQuestionGenerator.js'
 
 const at = (path) => routeFromLocation({ pathname: path, search: '', hash: '' })
-const allNouns = [...aMasculineNouns, ...aaFeminineNouns, ...aNeuterNouns]
+const allNouns = [
+  ...aMasculineNouns, ...aaFeminineNouns, ...aNeuterNouns, ...iMasculineNouns,
+  ...uMasculineNouns, ...iiFeminineNouns, ...iFeminineNouns, ...uNeuterNouns,
+]
 const questionFor = (nounId, caseKey, number) => buildNounQuestions(allNouns)
   .find((question) => question.nounId === nounId && question.caseKey === caseKey && question.numberKey === number)
 
@@ -42,6 +50,56 @@ const referenceTables = {
     saptami: 'ramāyām ramayoḥ ramāsu',
     sambodhana: 'rame rame ramāḥ',
   },
+  hari: {
+    prathama: 'hariḥ harī harayaḥ',
+    dvitiya: 'harim harī harīn',
+    tritiya: 'hariṇā haribhyām haribhiḥ',
+    chaturthi: 'haraye haribhyām haribhyaḥ',
+    panchami: 'hareḥ haribhyām haribhyaḥ',
+    shashthi: 'hareḥ haryoḥ harīṇām',
+    saptami: 'harau haryoḥ hariṣu',
+    sambodhana: 'hare harī harayaḥ',
+  },
+  guru: {
+    prathama: 'guruḥ gurū guravaḥ',
+    dvitiya: 'gurum gurū gurūn',
+    tritiya: 'guruṇā gurubhyām gurubhiḥ',
+    chaturthi: 'gurave gurubhyām gurubhyaḥ',
+    panchami: 'guroḥ gurubhyām gurubhyaḥ',
+    shashthi: 'guroḥ gurvoḥ gurūṇām',
+    saptami: 'gurau gurvoḥ guruṣu',
+    sambodhana: 'guro gurū guravaḥ',
+  },
+  nadi: {
+    prathama: 'nadī nadyau nadyaḥ',
+    dvitiya: 'nadīm nadyau nadīḥ',
+    tritiya: 'nadyā nadībhyām nadībhiḥ',
+    chaturthi: 'nadyai nadībhyām nadībhyaḥ',
+    panchami: 'nadyāḥ nadībhyām nadībhyaḥ',
+    shashthi: 'nadyāḥ nadyoḥ nadīnām',
+    saptami: 'nadyām nadyoḥ nadīṣu',
+    sambodhana: 'nadi nadyau nadyaḥ',
+  },
+  mati: {
+    prathama: 'matiḥ matī matayaḥ',
+    dvitiya: 'matim matī matīḥ',
+    tritiya: 'matyā matibhyām matibhiḥ',
+    chaturthi: 'matyai|mataye matibhyām matibhyaḥ',
+    panchami: 'matyāḥ|mateḥ matibhyām matibhyaḥ',
+    shashthi: 'matyāḥ|mateḥ matyoḥ matīnām',
+    saptami: 'matyām|matau matyoḥ matiṣu',
+    sambodhana: 'mate matī matayaḥ',
+  },
+  madhu: {
+    prathama: 'madhu madhunī madhūni',
+    dvitiya: 'madhu madhunī madhūni',
+    tritiya: 'madhunā madhubhyām madhubhiḥ',
+    chaturthi: 'madhune madhubhyām madhubhyaḥ',
+    panchami: 'madhunaḥ madhubhyām madhubhyaḥ',
+    shashthi: 'madhunaḥ madhunoḥ madhūnām',
+    saptami: 'madhuni madhunoḥ madhuṣu',
+    sambodhana: 'madhu|madho madhunī madhūni',
+  },
   phala: {
     prathama: 'phalam phale phalāni',
     dvitiya: 'phalam phale phalāni',
@@ -60,7 +118,11 @@ for (const [nounId, table] of Object.entries(referenceTables)) {
     let checked = 0
     for (const [caseKey, row] of Object.entries(table)) {
       row.split(' ').forEach((iast, index) => {
-        assert.equal(questionFor(nounId, caseKey, numberKeys[index]).answer, Sanscript.t(iast, 'iast', 'devanagari'))
+        // "a|b" lists two equally correct forms; the first is the one the app shows.
+        const forms = iast.split('|').map((form) => Sanscript.t(form, 'iast', 'devanagari'))
+        const question = questionFor(nounId, caseKey, numberKeys[index])
+        assert.equal(question.answer, forms[0])
+        assert.deepEqual(acceptedAnswers(question).filter((form) => !form.startsWith('हे ')), forms)
         checked += 1
       })
     }
@@ -68,28 +130,49 @@ for (const [nounId, table] of Object.entries(referenceTables)) {
   })
 }
 
-// Endings added to the stem (for आ-stems, to the stem without its final आ), by class.
+// Endings added to the stem (for the other stems, to the stem without its final vowel), by class.
 const classEndings = {
   'a-masculine': (n) => ({
     prathama: ['ः', 'ौ', 'ाः'], dvitiya: ['म्', 'ौ', 'ान्'], tritiya: [`े${n}`, 'ाभ्याम्', 'ैः'], chaturthi: ['ाय', 'ाभ्याम्', 'ेभ्यः'],
     panchami: ['ात्', 'ाभ्याम्', 'ेभ्यः'], shashthi: ['स्य', 'योः', `ा${n}ाम्`], saptami: ['े', 'योः', 'ेषु'], sambodhana: ['', 'ौ', 'ाः'],
   }),
+  'i-masculine': (n) => ({
+    prathama: ['िः', 'ी', 'यः'], dvitiya: ['िम्', 'ी', 'ीन्'], tritiya: [`ि${n}ा`, 'िभ्याम्', 'िभिः'], chaturthi: ['ये', 'िभ्याम्', 'िभ्यः'],
+    panchami: ['ेः', 'िभ्याम्', 'िभ्यः'], shashthi: ['ेः', '्योः', `ी${n}ाम्`], saptami: ['ौ', '्योः', 'िषु'], sambodhana: ['े', 'ी', 'यः'],
+  }),
   'aa-feminine': (n) => ({
     prathama: ['ा', 'े', 'ाः'], dvitiya: ['ाम्', 'े', 'ाः'], tritiya: ['या', 'ाभ्याम्', 'ाभिः'], chaturthi: ['ायै', 'ाभ्याम्', 'ाभ्यः'],
     panchami: ['ायाः', 'ाभ्याम्', 'ाभ्यः'], shashthi: ['ायाः', 'योः', `ा${n}ाम्`], saptami: ['ायाम्', 'योः', 'ासु'], sambodhana: ['े', 'े', 'ाः'],
+  }),
+  'u-masculine': (n) => ({
+    prathama: ['ुः', 'ू', 'वः'], dvitiya: ['ुम्', 'ू', 'ून्'], tritiya: [`ु${n}ा`, 'ुभ्याम्', 'ुभिः'], chaturthi: ['वे', 'ुभ्याम्', 'ुभ्यः'],
+    panchami: ['ोः', 'ुभ्याम्', 'ुभ्यः'], shashthi: ['ोः', '्वोः', `ू${n}ाम्`], saptami: ['ौ', '्वोः', 'ुषु'], sambodhana: ['ो', 'ू', 'वः'],
+  }),
+  'ii-feminine': (n) => ({
+    prathama: ['ी', '्यौ', '्यः'], dvitiya: ['ीम्', '्यौ', 'ीः'], tritiya: ['्या', 'ीभ्याम्', 'ीभिः'], chaturthi: ['्यै', 'ीभ्याम्', 'ीभ्यः'],
+    panchami: ['्याः', 'ीभ्याम्', 'ीभ्यः'], shashthi: ['्याः', '्योः', `ी${n}ाम्`], saptami: ['्याम्', '्योः', 'ीषु'], sambodhana: ['ि', '्यौ', '्यः'],
+  }),
+  'i-feminine': (n) => ({
+    prathama: ['िः', 'ी', 'यः'], dvitiya: ['िम्', 'ी', 'ीः'], tritiya: ['्या', 'िभ्याम्', 'िभिः'], chaturthi: ['्यै', 'िभ्याम्', 'िभ्यः'],
+    panchami: ['्याः', 'िभ्याम्', 'िभ्यः'], shashthi: ['्याः', '्योः', `ी${n}ाम्`], saptami: ['्याम्', '्योः', 'िषु'], sambodhana: ['े', 'ी', 'यः'],
+  }),
+  'u-neuter': (n) => ({
+    prathama: ['ु', `ु${n}ी`, `ू${n}ि`], dvitiya: ['ु', `ु${n}ी`, `ू${n}ि`], tritiya: [`ु${n}ा`, 'ुभ्याम्', 'ुभिः'], chaturthi: [`ु${n}े`, 'ुभ्याम्', 'ुभ्यः'],
+    panchami: [`ु${n}ः`, 'ुभ्याम्', 'ुभ्यः'], shashthi: [`ु${n}ः`, `ु${n}ोः`, `ू${n}ाम्`], saptami: [`ु${n}ि`, `ु${n}ोः`, 'ुषु'], sambodhana: ['ु', `ु${n}ी`, `ू${n}ि`],
   }),
   'a-neuter': (n) => ({
     prathama: ['म्', 'े', `ा${n}ि`], dvitiya: ['म्', 'े', `ा${n}ि`], tritiya: [`े${n}`, 'ाभ्याम्', 'ैः'], chaturthi: ['ाय', 'ाभ्याम्', 'ेभ्यः'],
     panchami: ['ात्', 'ाभ्याम्', 'ेभ्यः'], shashthi: ['स्य', 'योः', `ा${n}ाम्`], saptami: ['े', 'योः', 'ेषु'], sambodhana: ['', 'े', `ा${n}ि`],
   }),
 }
-const retroflex = new Set(['rama', 'nara', 'vrksha', 'ramaa', 'chatra-f', 'pushpa', 'patra', 'grha'])
+const retroflex = new Set(['rama', 'nara', 'vrksha', 'ramaa', 'chatra-f', 'pushpa', 'patra', 'grha', 'hari', 'rishi', 'giri',
+  'guru', 'shatru', 'taru', 'nari', 'nagari', 'ratri', 'ashru', 'daru'])
 
 test('every noun follows the endings of its own class, with ण exactly where the rule requires it', () => {
   for (const { id, nouns } of nounClasses.filter(({ available }) => available)) {
     for (const noun of nouns) {
       assert.equal(Boolean(natvaTrigger(noun.stem)), retroflex.has(noun.id), noun.stem)
-      const base = noun.stem.replace(/ा$/u, '')
+      const base = noun.stem.replace(/[ािीु]$/u, '')
       const endings = classEndings[id](retroflex.has(noun.id) ? 'ण' : 'न')
       assert.deepEqual(noun.forms, Object.fromEntries(caseKeys.map((key) => [key, endings[key].map((ending) => base + ending)])), noun.id)
     }
@@ -119,6 +202,83 @@ test('the णत्व rule gives the standard results for other words, and note
   assert.deepEqual(noted(aaFeminineNouns), ['रमाणाम्', 'छात्राणाम्'].sort())
   assert.deepEqual(noted(aNeuterNouns), ['गृहाणाम्', 'गृहाणि', 'गृहेण', 'पत्राणाम्', 'पत्राणि', 'पत्रेण', 'पुष्पाणाम्', 'पुष्पाणि', 'पुष्पेण'].sort())
   assert.equal(formNote(aMasculineNouns[0], 'dvitiya', 'plural'), null)
+})
+
+test('the notes on इकारान्त nouns describe the change each form really has', () => {
+  // What stands in the place of the stem's इ, read from the form itself.
+  const changeIn = (noun, form) => {
+    const rest = form.slice(noun.stem.length - 1)
+    if (rest.startsWith('ि')) return null
+    if (rest.startsWith('ी')) return 'becomes long ई'
+    if (rest.startsWith('े')) return 'becomes ए'
+    if (rest.startsWith('य')) return 'becomes अय्'
+    if (rest.startsWith('्य')) return 'becomes य्'
+    return rest.startsWith('ौ') ? 'औ replaces' : 'unexpected'
+  }
+  for (const noun of iMasculineNouns) {
+    for (const question of buildNounQuestions([noun])) {
+      const change = changeIn(noun, question.answer)
+      if (change) assert.ok(question.note.includes(change), `${question.id}: ${question.note}`)
+      else assert.ok(!/इ/u.test(question.note ?? ''), `${question.id}: ${question.note}`)
+      assert.equal(Boolean(question.note?.includes('ण्')), question.answer.slice(noun.stem.length).includes('ण'), question.id)
+    }
+  }
+  assert.equal(questionFor('hari', 'shashthi', 'plural').note, 'The इ becomes long ई. The र् in हरि turns न् into ण्.')
+})
+
+test('the notes on the other changing stems describe the change each form really has', () => {
+  // What follows the consonant before the stem's last vowel, and what the note must then say.
+  const changes = {
+    'उकारान्त पुंलिङ्गम्': [[/^ु/u, null], [/^ू/u, 'becomes long ऊ'], [/^ो/u, 'becomes ओ'], [/^व/u, 'becomes अव्'], [/^्व/u, 'becomes व्'], [/^ौ/u, 'औ replaces']],
+    'ईकारान्त स्त्रीलिङ्गम्': [[/^ी/u, null], [/^्य/u, 'becomes य्'], [/^ि$/u, 'becomes short इ']],
+    'इकारान्त स्त्रीलिङ्गम्': [[/^ि/u, null], [/^ी/u, 'becomes long ई'], [/^े/u, 'becomes ए'], [/^य/u, 'becomes अय्'], [/^्य/u, 'becomes य्']],
+    'उकारान्त नपुंसकलिङ्गम्': [[/^ु[नण](?!ा)/u, 'न् is added before'], [/^ू[नण]ि/u, 'long ऊ and a न् is added'], [/^ू/u, 'becomes long ऊ'], [/^ु/u, null]],
+  }
+  for (const noun of [...uMasculineNouns, ...iiFeminineNouns, ...iFeminineNouns, ...uNeuterNouns]) {
+    for (const question of buildNounQuestions([noun])) {
+      const rest = question.answer.slice(noun.stem.length - 1)
+      const [, expected] = changes[noun.type].find(([pattern]) => pattern.test(rest))
+      if (expected) assert.ok(question.note.includes(expected), `${question.id}: ${question.note}`)
+      else assert.ok(!/becomes|added|replaces/u.test(question.note ?? ''), `${question.id}: ${question.note}`)
+      assert.equal(Boolean(question.note?.includes('turns न् into ण्')), rest.includes('ण'), question.id)
+    }
+  }
+})
+
+test('both forms are accepted where Sanskrit allows two, and only there', () => {
+  const pairs = allNouns.flatMap((noun) => Object.entries(noun.alternativeForms ?? {})
+    .flatMap(([caseKey, forms]) => forms.flatMap((form, index) => (form ? [[noun, caseKey, numberKeys[index], form]] : []))))
+  assert.equal(pairs.length, iFeminineNouns.length * 4 + uNeuterNouns.length)
+  for (const [noun, caseKey, number, alternative] of pairs) {
+    for (const question of buildNounQuestions([noun])) {
+      const accepted = question.caseKey === caseKey && question.numberKey === number
+        // मतेः is the second form of both पञ्चमी and षष्ठी singular.
+        || (noun.alternativeForms[question.caseKey]?.[numberKeys.indexOf(question.numberKey)] === alternative)
+      assert.equal(checkAnswer(alternative, acceptedAnswers(question)), accepted, `${question.id}: ${alternative}`)
+      if (accepted) {
+        assert.match(question.note, new RegExp(`\\+\\+${alternative}\\+\\+ (is also|are both) correct`, 'u'), question.id)
+        assert.equal(checkAnswer(toItransPreview(alternative), acceptedAnswers(question)), true)
+      }
+    }
+  }
+  const vocative = acceptedAnswers(questionFor('madhu', 'sambodhana', 'singular'))
+  assert.deepEqual(vocative, ['मधु', 'मधो', 'हे मधु', 'हे मधो'])
+})
+
+test('neuter nouns have the same प्रथमा, द्वितीया and सम्बोधनम्, apart from the vocative singular', () => {
+  for (const noun of [...aNeuterNouns, ...uNeuterNouns]) {
+    const { prathama, dvitiya, sambodhana } = noun.forms
+    assert.deepEqual(dvitiya, prathama, noun.id)
+    assert.deepEqual(sambodhana.slice(1), prathama.slice(1), noun.id)
+    // The vocative singular is the bare stem: हे फल (not फलम्), हे मधु.
+    assert.equal(sambodhana[0], noun.stem, noun.id)
+  }
+})
+
+test('feminine इ-nouns do not take the masculine endings of हरि', () => {
+  for (const [caseKey, number, masculine] of [['tritiya', 'singular', 'मतिना'], ['dvitiya', 'plural', 'मतीन्']]) {
+    assert.equal(checkAnswer(masculine, acceptedAnswers(questionFor('mati', caseKey, number))), false, masculine)
+  }
 })
 
 test('the examples in the briefs have the expected answers', () => {
@@ -160,14 +320,16 @@ test('harmless spacing and invisible characters are ignored; real mistakes are n
 test('every form can be typed on the on-screen keyboard', () => {
   const keys = new Map([...vowelKeys.map((key) => [key.character, { ...key, isVowel: true }]),
     ...[...consonantRows.flat(), ...semivowelKeys, ...sibilantKeys].map((key) => [key.character, key])])
-  const signs = { 'ा': 'आ', 'ि': 'इ', 'े': 'ए', 'ै': 'ऐ', 'ो': 'ओ', 'ौ': 'औ', 'ु': 'उ', 'ृ': 'ऋ' }
-  for (const { answer } of buildNounQuestions(allNouns)) {
+  const signs = { 'ा': 'आ', 'ि': 'इ', 'ी': 'ई', 'े': 'ए', 'ै': 'ऐ', 'ो': 'ओ', 'ौ': 'औ', 'ु': 'उ', 'ू': 'ऊ', 'ृ': 'ऋ' }
+  const everyForm = allNouns.flatMap((noun) => [noun.forms, noun.alternativeForms ?? {}]).flatMap((forms) => Object.values(forms).flat()).filter(Boolean)
+  for (const answer of everyForm) {
     const pressed = []
     const letters = [...answer]
     letters.forEach((letter, index) => {
       if (letter === '्') return
       if (letter === 'ः') pressed.push('अः')
       else if (signs[letter]) pressed.push(signs[letter])
+      else if (keys.get(letter).isVowel) pressed.push(letter)
       else {
         pressed.push(letter)
         // A bare consonant needs the अ key, unless the अः key supplies it.
@@ -210,7 +372,7 @@ test('sessions are distinct, cover all eight cases, balance the numbers and stay
 
 test('nine noun classes are planned, and only those with data can be practised', () => {
   assert.equal(new Set(nounClasses.map(({ id }) => id)).size, 9)
-  assert.deepEqual(nounClasses.filter(({ available }) => available).map(({ id }) => id), ['a-masculine', 'aa-feminine', 'a-neuter'])
+  assert.deepEqual(nounClasses.filter(({ available }) => available).map(({ id }) => id), ['a-masculine', 'i-masculine', 'u-masculine', 'aa-feminine', 'ii-feminine', 'i-feminine', 'a-neuter', 'u-neuter'])
   assert.equal(new Set(nounDeclensions.map(({ id }) => id)).size, nounDeclensions.length)
   for (const nounClass of nounClasses) {
     assert.equal(Boolean(getNounSession(nounClass.id)), nounClass.available)
@@ -230,7 +392,7 @@ test('noun practice has its own URLs, separate from verb practice', () => {
     const route = at(url)
     assert.deepEqual([route.page, route.nounSession, route.lakara, route.known], ['noun-practice', id, null, true])
   }
-  for (const path of ['/practice/noun-forms/i-masculine', '/practice/noun-forms/a-masculine/ramaa']) {
+  for (const path of ['/practice/noun-forms/i-neuter', '/practice/noun-forms/a-masculine/ramaa']) {
     assert.deepEqual([at(path).page, at(path).known], ['nouns', false], path)
   }
 })

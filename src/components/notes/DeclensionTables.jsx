@@ -31,6 +31,9 @@ function DeclensionTable({ entry, onlyCases }) {
                 <td key={`${caseInfo.key}-${index}`}>
                   <span className="declension-form" lang="sa">{caseInfo.key === 'sambodhana' ? `हे ${form}` : form}</span>
                   <span className="conjugation-itrans"><ItransText text={toItransPreview(form)} /></span>
+                  {entry.alternativeForms?.[caseInfo.key]?.[index] && (
+                    <span className="conjugation-alternative">or <span lang="sa">{entry.alternativeForms[caseInfo.key][index]}</span></span>
+                  )}
                   {entry.shortForms?.[caseInfo.key] && (
                     <span className="declension-short">short: <span lang="sa">{entry.shortForms[caseInfo.key][index]}</span></span>
                   )}

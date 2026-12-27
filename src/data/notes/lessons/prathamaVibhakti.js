@@ -2,7 +2,7 @@
 import { genderExamples, nominativeEndingRows, sameVerbAcrossGenders } from '../latLakaraNotes.js'
 
 export default {
-  intro: 'The nominative (प्रथमा) is the case of the subject: the form you have used in every practice question so far. This lesson sets out its endings for the three noun types.',
+  intro: 'The nominative (प्रथमा) is the case of the subject: the form you have used in every practice question so far. This lesson sets out its endings for the three most common noun types.',
   sections: [
     {
       id: 'purpose',
@@ -44,7 +44,7 @@ export default {
     },
     {
       id: 'tables',
-      title: 'All nouns used in practice',
+      title: 'Nouns used in verb practice',
       blocks: [
         { type: 'text', text: 'Names (रामः, सीता, रमा) and the mass noun जलम् are shown in the singular only.' },
         { type: 'nominativeTable' },

@@ -69,8 +69,8 @@ export default {
         {
           type: 'list',
           items: [
-            '**पुरुषः (person)**: is it the speaker, the person spoken to, or someone else? See [Lesson 16](lesson:person).',
-            '**वचनम् (number)**: is it one, exactly two, or three or more? See [Lesson 15](lesson:number).',
+            '**पुरुषः (person)**: is it the speaker, the person spoken to, or someone else? See [Lesson 21](lesson:person).',
+            '**वचनम् (number)**: is it one, exactly two, or three or more? See [Lesson 20](lesson:number).',
           ],
         },
         { type: 'text', text: 'Three persons × three numbers = **nine forms** for each verb in each tense. Every verb table in these notes is a 3 × 3 grid.' },
