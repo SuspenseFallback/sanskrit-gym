@@ -1,74 +1,39 @@
+import { aaFeminineNouns } from './aaFeminine.js'
+import { aMasculineNouns } from './aMasculine.js'
+import { aNeuterNouns } from './aNeuter.js'
+import { iFeminineNouns } from './iFeminine.js'
+import { iiFeminineNouns } from './iiFeminine.js'
+import { iMasculineNouns } from './iMasculine.js'
+import { uMasculineNouns } from './uMasculine.js'
+import { uNeuterNouns } from './uNeuter.js'
+
 // शब्दरूपाणि — complete declensions of model nouns and pronouns, written out in full.
 // Each row is [एकवचनम्, द्विवचनम्, बहुवचनम्]. Nouns used in the notes follow one of these models.
+// Where a noun has two equally correct forms (मत्यै / मतये), the second is in `alternativeForms`.
 
+// सम्बोधनम् has no number: it is traditionally treated as a use of प्रथमा, not as an eighth विभक्तिः.
 export const cases = [
-  { key: 'prathama', label: 'प्रथमा', english: 'Nominative', role: 'the subject' },
-  { key: 'dvitiya', label: 'द्वितीया', english: 'Accusative', role: 'the object; "to" a place' },
-  { key: 'tritiya', label: 'तृतीया', english: 'Instrumental', role: '"with" / "by means of"' },
-  { key: 'chaturthi', label: 'चतुर्थी', english: 'Dative', role: '"to" / "for" someone or something' },
-  { key: 'panchami', label: 'पञ्चमी', english: 'Ablative', role: '"from"' },
-  { key: 'shashthi', label: 'षष्ठी', english: 'Genitive', role: '"of" / possession' },
-  { key: 'saptami', label: 'सप्तमी', english: 'Locative', role: '"in" / "on" / "at"' },
+  { key: 'prathama', label: 'प्रथमा', ordinal: '1st', english: 'Nominative', role: 'the subject' },
+  { key: 'dvitiya', label: 'द्वितीया', ordinal: '2nd', english: 'Accusative', role: 'the object; "to" a place' },
+  { key: 'tritiya', label: 'तृतीया', ordinal: '3rd', english: 'Instrumental', role: '"with" / "by means of"' },
+  { key: 'chaturthi', label: 'चतुर्थी', ordinal: '4th', english: 'Dative', role: '"to" / "for" someone or something' },
+  { key: 'panchami', label: 'पञ्चमी', ordinal: '5th', english: 'Ablative', role: '"from"' },
+  { key: 'shashthi', label: 'षष्ठी', ordinal: '6th', english: 'Genitive', role: '"of" / possession' },
+  { key: 'saptami', label: 'सप्तमी', ordinal: '7th', english: 'Locative', role: '"in" / "on" / "at"' },
   { key: 'sambodhana', label: 'सम्बोधनम्', english: 'Vocative', role: 'addressing someone' },
 ]
 
 export const caseKeys = cases.map(({ key }) => key)
 
 export const nounDeclensions = [
-  {
-    id: 'balaka',
-    stem: 'बालक',
-    meaning: 'boy',
-    gender: 'पुंलिङ्गम्',
-    type: 'अकारान्त पुंलिङ्गम्',
-    forms: {
-      prathama: ['बालकः', 'बालकौ', 'बालकाः'],
-      dvitiya: ['बालकम्', 'बालकौ', 'बालकान्'],
-      tritiya: ['बालकेन', 'बालकाभ्याम्', 'बालकैः'],
-      chaturthi: ['बालकाय', 'बालकाभ्याम्', 'बालकेभ्यः'],
-      panchami: ['बालकात्', 'बालकाभ्याम्', 'बालकेभ्यः'],
-      shashthi: ['बालकस्य', 'बालकयोः', 'बालकानाम्'],
-      saptami: ['बालके', 'बालकयोः', 'बालकेषु'],
-      sambodhana: ['बालक', 'बालकौ', 'बालकाः'],
-    },
-    note: 'Nouns like राम and वृक्ष follow this model, but an earlier र, ऋ or ष can turn न into ण: रामेण, रामाणाम्.',
-  },
-  {
-    id: 'balika',
-    stem: 'बालिका',
-    meaning: 'girl',
-    gender: 'स्त्रीलिङ्गम्',
-    type: 'आकारान्त स्त्रीलिङ्गम्',
-    forms: {
-      prathama: ['बालिका', 'बालिके', 'बालिकाः'],
-      dvitiya: ['बालिकाम्', 'बालिके', 'बालिकाः'],
-      tritiya: ['बालिकया', 'बालिकाभ्याम्', 'बालिकाभिः'],
-      chaturthi: ['बालिकायै', 'बालिकाभ्याम्', 'बालिकाभ्यः'],
-      panchami: ['बालिकायाः', 'बालिकाभ्याम्', 'बालिकाभ्यः'],
-      shashthi: ['बालिकायाः', 'बालिकयोः', 'बालिकानाम्'],
-      saptami: ['बालिकायाम्', 'बालिकयोः', 'बालिकासु'],
-      sambodhana: ['बालिके', 'बालिके', 'बालिकाः'],
-    },
-    note: 'लता, माला, सीता, रमा and कन्या follow this model.',
-  },
-  {
-    id: 'phala',
-    stem: 'फल',
-    meaning: 'fruit',
-    gender: 'नपुंसकलिङ्गम्',
-    type: 'अकारान्त नपुंसकलिङ्गम्',
-    forms: {
-      prathama: ['फलम्', 'फले', 'फलानि'],
-      dvitiya: ['फलम्', 'फले', 'फलानि'],
-      tritiya: ['फलेन', 'फलाभ्याम्', 'फलैः'],
-      chaturthi: ['फलाय', 'फलाभ्याम्', 'फलेभ्यः'],
-      panchami: ['फलात्', 'फलाभ्याम्', 'फलेभ्यः'],
-      shashthi: ['फलस्य', 'फलयोः', 'फलानाम्'],
-      saptami: ['फले', 'फलयोः', 'फलेषु'],
-      sambodhana: ['फल', 'फले', 'फलानि'],
-    },
-    note: 'From तृतीया to सप्तमी, neuter अ-nouns take the same endings as masculine ones (फलेन, बालकेन).',
-  },
+  ...aMasculineNouns,
+  ...aaFeminineNouns,
+  ...aNeuterNouns,
+  ...iMasculineNouns,
+  ...uMasculineNouns,
+  ...iiFeminineNouns,
+  ...iFeminineNouns,
+  ...uNeuterNouns,
 ]
 
 // Pronouns have no vocative. `shortForms` are the optional enclitic forms of अस्मद् and
@@ -175,6 +140,7 @@ export const exampleNounForms = [
   { form: 'जलम्', stem: 'जल', model: 'phala', case: 'dvitiya', number: 'singular' },
   { form: 'राम', stem: 'राम', model: 'balaka', case: 'sambodhana', number: 'singular' },
   { form: 'लक्ष्मणः', stem: 'लक्ष्मण', model: 'balaka', case: 'prathama', number: 'singular' },
+  { form: 'अर्जुनेन', stem: 'अर्जुन', model: 'balaka', case: 'tritiya', number: 'singular' },
   { form: 'ह्यः', indeclinable: true, meaning: 'yesterday' },
   { form: 'श्वः', indeclinable: true, meaning: 'tomorrow' },
   { form: 'प्रतिदिनम्', indeclinable: true, meaning: 'every day' },

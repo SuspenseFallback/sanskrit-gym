@@ -2,11 +2,20 @@ import Sanscript from 'sanscript'
 
 const DEVANAGARI = /[\u0900-\u097F]/u
 const LATIN = /[A-Za-z]/u
+// Joiners, zero-width spaces and byte-order marks that some keyboards and copied text add. They
+// affect how letters are drawn, never which letters they are.
+const INVISIBLE = /[\u200B-\u200D\u2060\uFEFF]/gu
+
+// One Unicode form, no invisible characters, no outer spaces, and single spaces between words.
+// A space inside a word is kept: it is a real mistake.
+function cleanInput(value) {
+  return value.replace(INVISIBLE, '').normalize('NFC').trim().replace(/\s+/gu, ' ')
+}
 
 export function toDevanagariPreview(value) {
   if (typeof value !== 'string') return ''
 
-  const trimmed = value.normalize('NFC').trim()
+  const trimmed = cleanInput(value)
   if (!trimmed || (DEVANAGARI.test(trimmed) && LATIN.test(trimmed))) return ''
   if (DEVANAGARI.test(trimmed)) return trimmed
 
@@ -16,7 +25,7 @@ export function toDevanagariPreview(value) {
 export function toItransPreview(value) {
   if (typeof value !== 'string') return ''
 
-  const trimmed = value.normalize('NFC').trim()
+  const trimmed = cleanInput(value)
   if (!trimmed) return ''
 
   return Sanscript.t(trimmed, 'devanagari', 'itrans').normalize('NFC')
@@ -25,7 +34,7 @@ export function toItransPreview(value) {
 export function normalizeAnswer(value) {
   if (typeof value !== 'string') return ''
 
-  const trimmed = value.normalize('NFC').trim()
+  const trimmed = cleanInput(value)
   if (!trimmed) return ''
 
   if (DEVANAGARI.test(trimmed)) {
@@ -41,7 +50,7 @@ export function normalizeAnswer(value) {
 export function matchAnswer(submitted, expected) {
   const accepted = (Array.isArray(expected) ? expected : [expected])
     .filter((form) => typeof form === 'string' && form.trim())
-    .map((form) => form.normalize('NFC').trim())
+    .map(cleanInput)
   const normalized = normalizeAnswer(submitted)
   if (normalized === '') return null
   return accepted.find((form) => form === normalized) ?? null

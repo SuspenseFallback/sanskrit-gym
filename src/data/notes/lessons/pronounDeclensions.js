@@ -1,4 +1,4 @@
-// Lesson 10 — Pronoun declensions.
+// Pronoun declensions.
 
 export default {
   intro: 'Pronouns change for case just as nouns do: "I, me, by me, for me, from me, my, in me". This lesson gives the full tables and shows where pronouns differ from nouns.',

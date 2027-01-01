@@ -1,4 +1,4 @@
-// Lesson 4 — लृट् लकारः (simple future).
+// लृट् लकारः (simple future).
 
 export default {
   intro: 'लृट् is the simple future. Its endings are exactly the लट् endings you already know; what is new is the future stem, which is built from the root itself.',

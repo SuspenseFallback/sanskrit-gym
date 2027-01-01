@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { getNounSession } from '../data/nouns/nounClasses.js'
+import { DEFAULT_LENGTH, parseLength } from '../data/practiceLengths.js'
 import { getPracticeSession } from '../data/verbs/lakaras.js'
 
 // Minimal History API routing: each page has a real URL, so the browser's back/forward buttons,
@@ -7,6 +9,8 @@ const paths = {
   home: '/',
   topics: '/practice',
   verbs: '/practice/verb-forms',
+  nouns: '/practice/noun-forms',
+  recent: '/practice/recent',
   notes: '/notes',
 }
 
@@ -21,6 +25,10 @@ const VERB_TABLES_LESSON = 'lat-lakara'
 const LESSON_PATH = /^\/notes\/([a-z0-9-]+)$/u
 // A practice session for one लकार (/practice/verb-forms/lrt) or all of them (/practice/verb-forms/mixed)
 const PRACTICE_PATH = /^\/practice\/verb-forms\/([a-z]+)$/u
+// Declension practice: every noun of a class (/practice/noun-forms/a-masculine), one (…/a-masculine/rama),
+// or a mix of them joined by + (…/a-masculine/rama+ii-feminine). A session of any kind may add its
+// length: ?questions=20 or ?questions=endless.
+const NOUN_PRACTICE_PATH = /^\/practice\/noun-forms\/([a-z-]+(?:\/[a-z-]+)?(?:\+[a-z-]+(?:\/[a-z-]+)?)*)$/u
 
 export function routeFromLocation(location) {
   const path = normalisePath(location.pathname)
@@ -28,19 +36,28 @@ export function routeFromLocation(location) {
   const lessonMatch = path.match(LESSON_PATH)
   const practiceMatch = path.match(PRACTICE_PATH)
   const lakara = practiceMatch && getPracticeSession(practiceMatch[1]) ? practiceMatch[1] : null
-  // A tense without practice data yet falls back to the tense picker.
-  const page = lessonMatch ? 'notes' : lakara ? 'practice' : practiceMatch ? 'verbs' : pageByPath[path] ?? null
-  const verbId = page === 'notes' ? new URLSearchParams(location.search).get('verb') || null : null
+  const nounMatch = path.replace(/%2B/giu, '+').match(NOUN_PRACTICE_PATH)
+  const nounSession = nounMatch ? getNounSession(nounMatch[1])?.id ?? null : null
+  // A tense or noun without practice data yet falls back to its picker.
+  const page = lessonMatch ? 'notes'
+    : practiceMatch ? (lakara ? 'practice' : 'verbs')
+      : nounMatch ? (nounSession ? 'noun-practice' : 'nouns')
+        : pageByPath[path] ?? null
+  const query = new URLSearchParams(location.search)
+  const verbId = page === 'notes' ? query.get('verb') || null : null
+  const length = lakara || nounSession ? parseLength(query.get('questions')) : null
   // Older links (/notes?verb=gam) open the verb tables in the present-tense lesson.
   const lessonId = lessonMatch?.[1] ?? (verbId ? VERB_TABLES_LESSON : null)
-  return { page: page ?? 'home', lessonId, verbId, lakara, hash, known: page !== null && (!practiceMatch || Boolean(lakara)) }
+  return { page: page ?? 'home', lessonId, verbId, lakara, nounSession, length, hash, known: page !== null && (!practiceMatch || Boolean(lakara)) && (!nounMatch || Boolean(nounSession)) }
 }
 
-export function urlForRoute(page, { lessonId = null, verbId = null, lakara = null, hash = null } = {}) {
+export function urlForRoute(page, { lessonId = null, verbId = null, lakara = null, nounSession = null, length = null, hash = null } = {}) {
   const lesson = page === 'notes' && (lessonId ?? (verbId ? VERB_TABLES_LESSON : null))
-  const practice = page === 'practice' && getPracticeSession(lakara) ? `${paths.verbs}/${lakara}` : null
+  const practice = page === 'practice' && getPracticeSession(lakara) ? `${paths.verbs}/${lakara}`
+    : page === 'noun-practice' && getNounSession(nounSession) ? `${paths.nouns}/${nounSession}` : null
   const path = lesson ? `${paths.notes}/${lesson}` : practice ?? paths[page] ?? '/'
-  const query = page === 'notes' && verbId ? `?verb=${encodeURIComponent(verbId)}` : ''
+  const query = page === 'notes' && verbId ? `?verb=${encodeURIComponent(verbId)}`
+    : practice && length && parseLength(length) !== DEFAULT_LENGTH ? `?questions=${parseLength(length)}` : ''
   return `${path}${query}${hash ? `#${hash}` : ''}`
 }
 
@@ -63,7 +80,7 @@ export default function useRoute() {
   const pendingScroll = useRef(null)
   const currentRoute = useRef(route)
 
-  // Unknown paths fall back to the home page (or, for an unknown tense, the tense picker) with a clean URL.
+  // Unknown paths fall back to the home page (or, for an unknown tense or noun, its picker) with a clean URL.
   useEffect(() => {
     if (!route.known) window.history.replaceState(null, '', urlForRoute(route.page))
     // Restore scroll positions ourselves: the page content changes after popstate, so the
@@ -75,7 +92,7 @@ export default function useRoute() {
     function handlePopState(event) {
       const nextRoute = routeFromLocation(window.location)
       const previous = currentRoute.current
-      const samePage = previous.page === nextRoute.page && previous.lessonId === nextRoute.lessonId && previous.verbId === nextRoute.verbId && previous.lakara === nextRoute.lakara
+      const samePage = previous.page === nextRoute.page && previous.lessonId === nextRoute.lessonId && previous.verbId === nextRoute.verbId && previous.lakara === nextRoute.lakara && previous.nounSession === nextRoute.nounSession && previous.length === nextRoute.length
       // Moving between in-page anchors (e.g. the notes contents list) is left to the browser.
       pendingScroll.current = samePage && typeof event.state?.scrollY !== 'number'
         ? null
@@ -98,7 +115,10 @@ export default function useRoute() {
   const navigate = useCallback((page, options = {}) => {
     const lessonId = page === 'notes' ? options.lessonId ?? (options.verbId ? VERB_TABLES_LESSON : null) : null
     const lakara = page === 'practice' && getPracticeSession(options.lakara) ? options.lakara : null
-    const nextRoute = { page: page === 'practice' && !lakara ? 'verbs' : page, lessonId, verbId: options.verbId ?? null, lakara, hash: options.hash ?? null, known: true }
+    const nounSession = page === 'noun-practice' ? getNounSession(options.nounSession)?.id ?? null : null
+    const length = lakara || nounSession ? parseLength(options.length) : null
+    const nextPage = page === 'practice' && !lakara ? 'verbs' : page === 'noun-practice' && !nounSession ? 'nouns' : page
+    const nextRoute = { page: nextPage, lessonId, verbId: options.verbId ?? null, lakara, nounSession, length, hash: options.hash ?? null, known: true }
     const url = urlForRoute(nextRoute.page, options)
     // Remember where the reader was, so Back returns to the same spot.
     window.history.replaceState({ ...window.history.state, scrollY: window.scrollY }, '')

@@ -1,70 +1,69 @@
 import { useEffect } from 'react'
-import { lessons, lessonsById, notesSections } from '../data/notes/curriculum.js'
+import { lessons, lessonsById } from '../data/notes/curriculum.js'
+import { pathSteps, stepStatus } from '../data/notes/learningPath.js'
+import { getNounSession, nounClasses } from '../data/nouns/nounClasses.js'
 import { verbLakaras } from '../data/verbs/lakaras.js'
-import useVisitedLessons from '../hooks/useVisitedLessons.js'
+import useReadLessons from '../hooks/useReadLessons.js'
+import LearningPath from '../components/notes/LearningPath.jsx'
 import LessonPage from '../components/notes/LessonPage.jsx'
 import NotesSidebar from '../components/notes/NotesSidebar.jsx'
 import { NotesNavigationContext } from '../components/notes/notesNavigation.js'
 
-function NotesOverview({ visited, onOpenLesson, missingLessonId }) {
-  const nextUnvisited = lessons.find(({ id }) => !visited.has(id)) ?? lessons[0]
-  const hasStarted = visited.size > 0
+// Where to start, what comes next, and how the lessons lead on to each other.
+function NotesOverview({ readLessons, onOpenLesson, missingLessonId, hasPracticeSession, onContinue }) {
+  const readCount = lessons.filter(({ id }) => readLessons.has(id)).length
+  const nextStep = pathSteps.find((step) => stepStatus(step, readLessons) === 'ready')
+  const nextLesson = lessonsById.get(nextStep?.id ?? pathSteps[0].id)
+  const action = !nextStep ? 'Read again from' : readCount > 0 ? 'Continue with' : 'Start with'
 
   return (
     <div className="notes-overview">
       <header className="lesson-header">
         <div className="eyebrow"><span className="eyebrow-line" /> NOTES · <span lang="sa">व्याकरणम्</span></div>
-        <h1 className="notes-overview-title">Sanskrit grammar notes</h1>
-        <p className="lesson-intro">A short textbook to read alongside practice: thirteen lessons on verbs, nouns, pronouns and the grammar that connects them. Each lesson has explanations, tables, examples and a summary.</p>
+        <h1 className="notes-overview-title">Your path through Sanskrit</h1>
+        <p className="lesson-intro">Start at the top and follow the lines down. Where the path splits, the branches can be learned in any order or side by side. Mark a lesson as read to see what it leads to; you can still open any lesson at any time.</p>
         {missingLessonId && <p className="notes-missing" role="status">There is no lesson called "{missingLessonId}". Choose one below.</p>}
-        <button type="button" className="button-primary" onClick={() => onOpenLesson(nextUnvisited.id)}>
-          {hasStarted ? 'Continue' : 'Start'} with lesson {nextUnvisited.number}: <span lang="sa">{nextUnvisited.sanskrit}</span> <span aria-hidden="true">→</span>
-        </button>
+        <div className="notes-overview-actions">
+          <button type="button" className="button-primary" onClick={() => onOpenLesson(nextLesson.id)}>
+            {action} <span lang="sa">{nextLesson.sanskrit}</span> <span aria-hidden="true">→</span>
+          </button>
+          {hasPracticeSession && <button type="button" className="button-secondary" onClick={onContinue}>Back to practice</button>}
+          <span className="notes-overview-count">{readCount} of {lessons.length} lessons read</span>
+        </div>
       </header>
-
-      <div className="notes-overview-sections">
-        {notesSections.map((section) => (
-          <section className="notes-overview-card" key={section.id} aria-labelledby={`overview-${section.id}`}>
-            <p className="notes-section-letter" aria-hidden="true">SECTION {section.letter}</p>
-            <h2 id={`overview-${section.id}`}>{section.title} <span lang="sa">{section.sanskrit}</span></h2>
-            <ol>
-              {lessons.filter((lesson) => lesson.section === section.id).map((lesson) => (
-                <li key={lesson.id}>
-                  <a href={`/notes/${lesson.id}`} onClick={(event) => { event.preventDefault(); onOpenLesson(lesson.id) }}>
-                    <span className="notes-nav-number">{lesson.number}</span>
-                    <span className="notes-nav-title"><span lang="sa">{lesson.sanskrit}</span><small>{lesson.title}</small></span>
-                    {visited.has(lesson.id) && <span className="notes-nav-visited is-visited" aria-label="visited">✓</span>}
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </section>
-        ))}
-      </div>
+      <LearningPath readLessons={readLessons} nextId={nextStep?.id ?? null} onOpenLesson={onOpenLesson} />
     </div>
   )
 }
 
-// The Notes section: a lesson sidebar plus either the overview or one lesson.
-export default function NotesPage({ lessonId, focusVerbId, onNavigate, practiceLakara }) {
-  const [visited, markVisited] = useVisitedLessons()
+// The Notes section: the learning path, or one lesson beside the lesson list. `session` is the
+// practice session in progress, if any.
+export default function NotesPage({ lessonId, focusVerbId, onNavigate, session, onStart, onContinue }) {
+  const [readLessons, toggleRead] = useReadLessons()
   const lesson = lessonId ? lessonsById.get(lessonId) : null
-
-  useEffect(() => {
-    if (lesson) markVisited(lesson.id)
-  }, [lesson, markVisited])
 
   useEffect(() => {
     document.title = lesson ? `${lesson.sanskrit} · ${lesson.title} — SanskritGym Notes` : 'Notes — SanskritGym'
   }, [lesson])
 
   const openLesson = (id) => onNavigate('notes', { lessonId: id })
-  // A tense lesson practises its own tense; other lessons open the tense picker.
+  const practiceLakara = session?.page === 'practice' ? session.id : null
+  const practiceNounClasses = session?.page === 'noun-practice' ? getNounSession(session.id).selections.map(({ nounClass }) => nounClass) : []
+  // A tense or declension lesson practises its own forms; other lessons open the noun or tense picker.
   const lessonLakara = verbLakaras.find((lakara) => lakara.available && lakara.notesLessonId === lesson?.id)
-  const practiseLesson = () => (lessonLakara ? onNavigate('practice', { lakara: lessonLakara.id }) : onNavigate('verbs'))
-  const practiseLabel = lessonLakara ? `Practise the ${lessonLakara.english.toLowerCase()}` : 'Practise verb forms'
-  // The sidebar button returns to a session in progress; without one it matches the lesson.
-  const backToPractice = () => onNavigate('practice', { lakara: practiceLakara })
+  const lessonNounClass = nounClasses.find((nounClass) => nounClass.available && nounClass.notes.lessonId === lesson?.id)
+  const isNounLesson = lesson?.section === 'nouns'
+  // This lesson's forms are already being practised, so its button returns to that session.
+  const isPractisingLesson = Boolean((lessonLakara && lessonLakara.id === practiceLakara) || practiceNounClasses.includes(lessonNounClass))
+  const practiseLesson = () => {
+    if (isPractisingLesson) onContinue()
+    else if (lessonLakara) onStart('practice', lessonLakara.id)
+    else if (lessonNounClass) onStart('noun-practice', lessonNounClass.id)
+    else onNavigate(isNounLesson ? 'nouns' : 'verbs')
+  }
+  const practiseLabel = lessonLakara ? `Practise the ${lessonLakara.english.toLowerCase()}`
+    : lessonNounClass ? 'Practise these nouns'
+      : isNounLesson ? 'Practise noun forms' : 'Practise verb forms'
 
   return (
     <NotesNavigationContext.Provider value={openLesson}>
@@ -73,22 +72,25 @@ export default function NotesPage({ lessonId, focusVerbId, onNavigate, practiceL
           <button onClick={() => onNavigate('home')}>Home</button><span>/</span>
           {lesson ? <><button onClick={() => onNavigate('notes')}>Notes</button><span>/</span><span>{lesson.title}</span></> : <span>Notes</span>}
         </div>
-        <div className="notes-layout">
-          <NotesSidebar
-            currentLessonId={lesson?.id ?? null}
-            visited={visited}
-            onOpenLesson={openLesson}
-            onOpenOverview={() => onNavigate('notes')}
-            hasPracticeSession={Boolean(practiceLakara)}
-            practiceLabel={practiceLakara ? 'Back to practice' : practiseLabel}
-            onPractice={practiceLakara ? backToPractice : practiseLesson}
-          />
-          <div className="notes-content">
-            {lesson
-              ? <LessonPage key={`${lesson.id}:${focusVerbId ?? ''}`} lesson={lesson} focusVerbId={focusVerbId} onOpenLesson={openLesson} practiceLabel={lessonLakara && lessonLakara.id === practiceLakara ? 'Back to practice' : practiseLabel} onPractice={practiseLesson} />
-              : <NotesOverview visited={visited} onOpenLesson={openLesson} missingLessonId={lessonId} />}
+        {lesson ? (
+          <div className="notes-layout">
+            <NotesSidebar
+              currentLessonId={lesson.id}
+              readLessons={readLessons}
+              onOpenLesson={openLesson}
+              onOpenOverview={() => onNavigate('notes')}
+              hasPracticeSession={Boolean(session)}
+              /* Returns to a session in progress; without one it matches the lesson. */
+              practiceLabel={session ? 'Back to practice' : practiseLabel}
+              onPractice={session ? onContinue : practiseLesson}
+            />
+            <div className="notes-content">
+              <LessonPage key={`${lesson.id}:${focusVerbId ?? ''}`} lesson={lesson} focusVerbId={focusVerbId} onOpenLesson={openLesson} onOpenPath={() => onNavigate('notes')} practiceLabel={isPractisingLesson ? 'Back to practice' : practiseLabel} onPractice={practiseLesson} isRead={readLessons.has(lesson.id)} onToggleRead={() => toggleRead(lesson.id)} />
+            </div>
           </div>
-        </div>
+        ) : (
+          <NotesOverview readLessons={readLessons} onOpenLesson={openLesson} missingLessonId={lessonId} hasPracticeSession={Boolean(session)} onContinue={onContinue} />
+        )}
       </main>
     </NotesNavigationContext.Provider>
   )

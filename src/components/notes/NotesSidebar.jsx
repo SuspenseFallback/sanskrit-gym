@@ -1,12 +1,23 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { lessons, lessonsById, notesSections } from '../../data/notes/curriculum.js'
 
-// The lesson list shown beside every Notes page. On narrow screens it collapses behind a
+// The lesson list shown beside every lesson. On narrow screens it collapses behind a
 // button that names the current lesson.
-export default function NotesSidebar({ currentLessonId, visited, onOpenLesson, onOpenOverview, practiceLabel, hasPracticeSession, onPractice }) {
+export default function NotesSidebar({ currentLessonId, readLessons, onOpenLesson, onOpenOverview, practiceLabel, hasPracticeSession, onPractice }) {
   const [isOpen, setIsOpen] = useState(false)
-  const current = currentLessonId ? lessonsById.get(currentLessonId) : null
-  const visitedCount = lessons.filter(({ id }) => visited.has(id)).length
+  const panelRef = useRef(null)
+  const current = lessonsById.get(currentLessonId)
+  const readCount = lessons.filter(({ id }) => readLessons.has(id)).length
+
+  // Keep the current lesson visible in the list, which scrolls separately from the page.
+  useEffect(() => {
+    const panel = panelRef.current
+    const link = panel.querySelector('.notes-nav-link.is-active')
+    if (!link) return
+    const top = link.getBoundingClientRect().top - panel.getBoundingClientRect().top + panel.scrollTop
+    const isVisible = top >= panel.scrollTop && top + link.offsetHeight <= panel.scrollTop + panel.clientHeight
+    if (!isVisible) panel.scrollTop = top - (panel.clientHeight - link.offsetHeight) / 2
+  }, [currentLessonId, isOpen])
 
   function open(lessonId) {
     setIsOpen(false)
@@ -24,14 +35,14 @@ export default function NotesSidebar({ currentLessonId, visited, onOpenLesson, o
       >
         <span className="notes-sidebar-toggle-label">Lessons</span>
         <span className="notes-sidebar-toggle-current">
-          {current ? <>{current.number}. <span lang="sa">{current.sanskrit}</span> · {current.title}</> : 'Overview'}
+          {current.number}. <span lang="sa">{current.sanskrit}</span> · {current.title}
         </span>
         <span className="notes-sidebar-toggle-icon" aria-hidden="true">{isOpen ? '−' : '+'}</span>
       </button>
 
-      <div className="notes-sidebar-panel" id="notes-lesson-list">
-        <button type="button" className={`notes-overview-link ${current ? '' : 'is-active'}`} aria-current={current ? undefined : 'page'} onClick={() => { setIsOpen(false); onOpenOverview() }}>
-          Notes overview
+      <div className="notes-sidebar-panel" ref={panelRef} id="notes-lesson-list">
+        <button type="button" className="notes-overview-link" onClick={() => { setIsOpen(false); onOpenOverview() }}>
+          <span aria-hidden="true">←</span> Learning path
         </button>
         <nav aria-label="Lessons">
           {notesSections.map((section) => (
@@ -44,7 +55,7 @@ export default function NotesSidebar({ currentLessonId, visited, onOpenLesson, o
               <ol>
                 {lessons.filter((lesson) => lesson.section === section.id).map((lesson) => {
                   const isCurrent = lesson.id === currentLessonId
-                  const isVisited = visited.has(lesson.id)
+                  const isRead = readLessons.has(lesson.id)
                   return (
                     <li key={lesson.id}>
                       <a
@@ -58,7 +69,7 @@ export default function NotesSidebar({ currentLessonId, visited, onOpenLesson, o
                           <span lang="sa">{lesson.sanskrit}</span>
                           <small>{lesson.title}</small>
                         </span>
-                        <span className={`notes-nav-visited ${isVisited ? 'is-visited' : ''}`} aria-label={isVisited ? 'visited' : undefined}>{isVisited ? '✓' : ''}</span>
+                        <span className="notes-nav-read">{isRead && <><span aria-hidden="true">✓</span><span className="visually-hidden">read</span></>}</span>
                       </a>
                     </li>
                   )
@@ -67,8 +78,8 @@ export default function NotesSidebar({ currentLessonId, visited, onOpenLesson, o
             </div>
           ))}
         </nav>
-        <p className="notes-progress-text">{visitedCount} of {lessons.length} lessons visited</p>
-        <div className="notes-progress-bar" aria-hidden="true"><span style={{ width: `${(visitedCount / lessons.length) * 100}%` }} /></div>
+        <p className="notes-progress-text">{readCount} of {lessons.length} lessons read</p>
+        <div className="notes-progress-bar" aria-hidden="true"><span style={{ width: `${(readCount / lessons.length) * 100}%` }} /></div>
       </div>
 
       <button className={`button-primary notes-practice-button ${hasPracticeSession ? 'is-return' : ''}`} type="button" onClick={onPractice}>

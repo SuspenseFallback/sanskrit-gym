@@ -1,4 +1,4 @@
-// Lesson 5 — Verb conjugation practice guide.
+// Verb conjugation practice guide.
 import { commonMistakes, nominativeEndingRows } from '../latLakaraNotes.js'
 
 const nominativeRows = nominativeEndingRows.map((row) => [

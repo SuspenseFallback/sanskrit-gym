@@ -1,6 +1,6 @@
 // Feedback for the current question. The container always renders at a fixed height so the
 // layout does not shift as the status changes.
-export default function AnswerFeedback({ id, status, correctAnswer, correctTransliteration, submittedAnswer, alternativeAnswers = [], inputHint = 'gachChati' }) {
+export default function AnswerFeedback({ id, status, isPartial = false, correctAnswer, correctTransliteration, submittedAnswer, alternativeAnswers = [], inputHint = 'gachChati' }) {
   return (
     <div id={id} className={`answer-feedback is-${status} ${status === 'revealed' && alternativeAnswers.length ? 'has-alternative' : ''}`} role="status" aria-live="polite">
       {status === 'answering' && (
@@ -10,14 +10,14 @@ export default function AnswerFeedback({ id, status, correctAnswer, correctTrans
       {status === 'incorrect' && (
         <p className="feedback-line">
           <span className="feedback-icon" aria-hidden="true">✕</span>
-          <span><strong>Not quite.</strong> Edit your answer and try again, or show the answer.</span>
+          <span><strong>Not quite.</strong> Try again for a partial, or show the answer.</span>
         </p>
       )}
 
       {status === 'correct' && (
         <p className="feedback-line">
           <span className="feedback-icon" aria-hidden="true">✓</span>
-          <span><strong>Correct!</strong> <span className="feedback-form" lang="sa">{correctAnswer}</span></span>
+          <span><strong>{isPartial ? 'You worked it out!' : 'Correct!'}</strong> <span className="feedback-form" lang="sa">{correctAnswer}</span>{isPartial && ' (partial)'}</span>
         </p>
       )}
 

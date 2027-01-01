@@ -1,4 +1,4 @@
-// Lesson 8 — The eight विभक्तयः.
+// The eight विभक्तयः.
 
 export default {
   intro: 'Each of the eight cases gives a noun a different role in the sentence. This lesson shows the main use of each case with an example, and the complete declensions of the three model nouns.',
@@ -71,8 +71,9 @@ export default {
       id: 'tables',
       title: 'Complete declensions',
       blocks: [
-        { type: 'text', text: 'All 24 forms of each model noun. The first table is open; tap the others to expand them.' },
-        { type: 'declensions', ids: ['balaka', 'balika', 'phala'] },
+        { type: 'text', text: 'All 24 forms of each model noun, with राम and रमा to show the change from न to ण. The first table is open; tap the others to expand them.' },
+        { type: 'declensions', ids: ['balaka', 'rama', 'balika', 'ramaa', 'phala'] },
+        { type: 'text', text: 'Each type has its own lesson with endings, more nouns and examples: [Lesson 12](lesson:akaranta-pumlinga) (masculine), [Lesson 13](lesson:akaranta-strilinga) (feminine) and [Lesson 14](lesson:akaranta-napumsakalinga) (neuter). The lessons after those cover stems in इ, ई and उ: [Lesson 15](lesson:ikaranta-pumlinga) (हरि), [Lesson 16](lesson:ukaranta-pumlinga) (गुरु), [Lesson 17](lesson:ukaranta-napumsakalinga) (मधु), [Lesson 18](lesson:iikaranta-strilinga) (नदी) and [Lesson 19](lesson:ikaranta-strilinga) (मति).' },
         {
           type: 'callout',
           title: 'Patterns that save effort',
